@@ -384,6 +384,19 @@ details.dq .ans li+li{margin-top:4px}
   .stall .crew img{width:32px;height:32px}
 }
 .score{font-family:var(--f-disp);font-weight:700;letter-spacing:.02em}
+.ex.cls2{background:#3a3120;border-style:dashed}
+.ex.cls2 .tag{background:var(--gold)}
+.ex.cls2 .tag img{width:18px;height:18px;margin:-3px 0}
+.ex.cls2 .q{font-family:var(--f-disp);font-weight:600;color:var(--gold)}
+.ex.cls2 ul{margin:6px 0 0;padding-left:20px}
+.ex.cls2 li+li{margin-top:3px}
+.chat{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.chat span{align-self:flex-start;max-width:85%;background:var(--sunken);border:2.5px solid var(--ink);border-radius:12px 12px 12px 4px;padding:4px 10px;font-size:15px}
+.chat span.me{align-self:flex-end;background:#26324a;border-radius:12px 12px 4px 12px}
+.chat span.lec{background:#46263a}
+.chat small{font-family:var(--f-px);font-size:11px;color:var(--gold);display:block}
+.brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.brief{grid-template-columns:1fr}}
 .dot{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:3px;vertical-align:middle}
 </style>
 
@@ -391,7 +404,7 @@ details.dq .ans li+li{margin-top:4px}
   <div class="wrap">
     <a class="logo" href="../" style="text-decoration:none" aria-label="Back to all chapters"><img class="px" data-s="pin" width="22" height="22" alt="">ECON QUEST · CH.3</a>
     <nav aria-label="Sections">
-      <a href="../">All chapters</a><a href="#map">Map</a><a href="#kilang">Factory</a><a href="#tamu">Market</a><a href="#agihan">Shares</a><a href="#tangan">Hand</a><a href="#compare">VS</a><a href="#tutorial">Tutorial</a><a href="#boss">Boss</a>
+      <a href="../">All chapters</a><a href="#map">Map</a><a href="#kilang">Factory</a><a href="#tamu">Market</a><a href="#agihan">Shares</a><a href="#tangan">Hand</a><a href="#compare">VS</a><a href="#assignment">Assignment</a><a href="#tutorial">Tutorial</a><a href="#boss">Boss</a>
     </nav>
   </div>
   <div class="xp" aria-hidden="true"><i id="xp"></i></div>
@@ -403,7 +416,7 @@ details.dq .ans li+li{margin-top:4px}
     <div>
       <div class="kicker">HISTORY OF ECONOMIC THOUGHT · CHAPTER 3</div>
       <h1 class="stroke-lg">The Classical School: Adam Smith</h1>
-      <p class="lead">One Scottish professor, one giant book in 1776, one new answer: <b>a nation gets rich from what its people can make</b>, not from a pile of gold. Clear four worlds, practise the tutorial questions, then beat the boss.</p>
+      <p class="lead">One Scottish professor, one giant book in 1776, one new answer: <b>a nation gets rich from what its people can make</b>, not from a pile of gold. Clear four worlds, practise the tutorial questions, then beat the boss. Look for the dashed <b style="color:var(--gold)">IN OUR CLASS</b> boxes: moments from our own lecture.</p>
       <div class="question">
         <a class="slab go" href="#kilang">Start World 1</a>
         <a class="slab pr" href="#tutorial">Tutorial questions</a>
@@ -477,7 +490,8 @@ details.dq .ans li+li{margin-top:4px}
         </div>
         <div class="ex warn" style="background:#2c3a52"><span class="tag" style="background:var(--prHi)">FROM YOUR LECTURE</span>
           <p><b>The self-adjusting economy failed its big test.</b> Classical economists said that if there is unemployment, wages fall, firms hire again, and the economy returns to full employment on its own. Then came the <b>Great Depression</b> (from 1929): mass unemployment lasted for years. <b>John Maynard Keynes</b> explained why: when nobody is buying, cheaper workers don't make firms produce more, so the government must <b>boost demand</b>. (That's a later chapter.)</p>
-          <p><b>Perfect competition isn't perfect either.</b> Joseph Schumpeter argued that perfectly competitive markets don't innovate much, so they may not grow. After the classical school came the marginalists, such as Alfred Marshall.</p></div>
+          <p><b>Perfect competition isn't perfect either.</b> Joseph Schumpeter argued that perfectly competitive markets don't innovate much, so they may not grow. After the classical school came the marginalists, such as Alfred Marshall.</p>
+          <p><b>Link to your macro class:</b> the idea of a “natural” level of GDP the economy returns to in the long run is classical. The Keynesian cross, with MPC and MPS, is Keynes.</p></div>
       </div>
     </article>
 
@@ -576,6 +590,7 @@ details.dq .ans li+li{margin-top:4px}
           <div class="ex local"><span class="tag">MALAYSIA EXAMPLE</span><p>A glove-line worker who only strips gloves, 12 hours a day. When glove demand crashed after the COVID boom, makers shut production lines, and a worker with one narrow skill had nowhere easy to go.</p></div>
           <div class="ex real"><span class="tag">REAL WORLD</span><p>Charlie Chaplin's film <i>Modern Times</i> (1936) shows a factory worker who tightens the same bolts so long that he keeps twisting anything that looks like a bolt, even after work.</p></div>
         </div>
+<div class="ex cls2"><span class="tag"><img class="px" data-s="student" alt="">IN OUR CLASS</span><p>Remember the lecturer's example for <b>immobility of labour</b>? In government jobs, and in public universities, you get rotated to another department every few years, so you pick up several skills. In the private sector you usually do the same job until you're promoted. If that one job disappears, you have nothing else to fall back on.</p></div>
         <div class="ex warn"><span class="tag">HEADS UP</span><p>Your slides say Smith “was not aware” of these disadvantages. In fact, later in the same book (Book V) Smith warned that repetitive work can leave a worker “as stupid and ignorant as it is possible” to become, and wanted public schooling to fix it. Write the slide's version if your lecturer marks by it, but now you know.</p></div>
       </div>
     </article>
@@ -740,6 +755,12 @@ details.dq .ans li+li{margin-top:4px}
           </svg>
           <figcaption>So any extra output goes to <b>capitalists</b>, who save it and invest in machines, which allows more division of labour and technological progress.</figcaption>
         </figure>
+<div class="ex cls2"><span class="tag"><img class="px" data-s="student" alt="">FROM THE LECTURES</span><p>Your lecturer's own verdict: <b>“today, this is definitely wrong.”</b> Here's why, so you can use it in Tutorial Q4:</p><ul>
+<li><b>Wages kept rising</b> for 250 years, and living standards with them. They never got pulled back to subsistence.</li>
+<li><b>Richer doesn't mean more babies.</b> Japan has high wages, but its population stopped growing. Rich countries have small families.</li>
+<li><b>The timing is off.</b> Population doesn't jump overnight. A baby takes about 18 years to join the workforce, so the swings would be long and big, not a quick snap back.</li>
+<li>In class, China came up too: countries have tried to control population on purpose, which Smith's model doesn't allow for.</li>
+<li>Smith's followers each took one part of his work: <b>Malthus</b> took wages and population, and <b>Ricardo</b> took value (and later comparative advantage).</li></ul></div>
         <div class="g2">
           <div class="card tile"><h4><img class="px" data-s="towkay" alt="">Wages by bargaining</h4><p>The wage rate also depends on <b>bargaining power</b>. Employers are few and can plan together. Workers are many. In Smith's Britain, employers could agree among themselves, but <b>unions were not allowed</b>, and there were laws against raising wages but none against lowering them.</p></div>
           <div class="card tile"><h4><img class="px" data-s="scroll" alt="">So, iron law or not?</h4><p>Tutorial Q4 asks this. Smith used <b>more than one</b> wage theory, so the honest answer is “partly”. The name “Iron Law of Wages” came decades later, from Ferdinand Lassalle in the 1860s.</p></div>
@@ -758,7 +779,7 @@ details.dq .ans li+li{margin-top:4px}
         <div class="g2">
           <div class="card tile"><h4><img class="px" data-s="towkay" alt="">Profit = reward for risk</h4><p>Profit is what the entrepreneur gets for <b>taking risk</b>. Workers must be paid before the goods are sold, so the boss is really a <b>moneylender</b> to the workers. That's why profit also <b>includes interest</b>.</p></div>
           <div class="card tile"><h4><img class="px" data-s="coin" alt="">Interest</h4><p>Interest is what the <b>borrower pays the lender</b> for the chance to make a profit with the money. So interest <b>rises and falls with profit</b>.</p></div>
-          <div class="card tile"><h4><img class="px" data-s="gear" alt="">Falling rate of profit</h4><p>Economic progress depends on profits. But as more capital piles up, owners compete in the same trades, so the <b>rate of profit falls</b> over time, and growth slows.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="gear" alt="">Falling rate of profit</h4><p>Economic progress depends on profits. But as more capital piles up, owners compete in the same trades, so the <b>rate of profit falls</b> over time, and growth slows.</p><p class="lc">Lecturer's version: before, 3 firms shared the market. Now there are 4, so you share the cake with 4. Same as perfect competition in micro: firms keep entering until only <b>normal profit</b> is left.</p></div>
           <div class="card tile"><h4><img class="px" data-s="worker" alt="">Wages vs profit</h4><p>Usually they move in <b>opposite directions</b>. Exceptions: in <b>new colonies</b> both can be high; in a <b>stationary state</b> both can be low.</p></div>
         </div>
         <div class="loot">
@@ -798,6 +819,9 @@ details.dq .ans li+li{margin-top:4px}
           <div class="card tile"><h4><img class="px" data-s="gear" alt="">2 · Fixed capital</h4><p>Earns money <b>without changing hands</b>. Machines, improved land.</p></div>
           <div class="card tile"><h4><img class="px" data-s="coin" alt="">3 · Circulating capital</h4><p>Earns money only by <b>circulating</b> (changing owners). Cash, materials, finished goods not yet sold.</p></div>
         </div>
+<div class="ex cls2"><span class="tag"><img class="px" data-s="student" alt="">IN OUR CLASS</span><p class="q">The lecturer asked: what's the difference between fixed and circulating capital? Hint: “don't give me a formula”.</p>
+<div class="chat"><span><small>CLASS</small>Cash reserve? Short run is within a year?</span><span class="lec"><small>LECTURER</small>Think in theory, not policy.</span><span class="me"><small>THE ANSWER</small>Short run = at least one factor of production is <b>fixed</b>. Long run = <b>all</b> factors can change. Fixed capital (the oven, the machine) is what stays put in the short run.</span></div>
+<p style="margin-top:8px">And why did Smith prefer <b>labour-intensive</b> investment? In his day there was no AI and barely any machines, just early inventions like the spinning jenny. Labour was the main thing you could add.</p></div>
         <div class="card narr sorter" data-sort="cap" aria-live="polite"></div>
         <div class="g2">
           <div class="card tile"><h4><img class="px" data-s="chest" alt="">Saving = investment</h4><p>Income not consumed becomes investment: “an act of saving is at once an act of investment”. Smith didn't worry much about <b>hoarding</b> (Keynes would, 150 years later).</p></div>
@@ -840,6 +864,9 @@ details.dq .ans li+li{margin-top:4px}
       <div class="lvl-body">
         <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
           <p>Every individual “intends only his own gain, and he is in this, as in many other cases, <b>led by an invisible hand</b> to promote an end which was no part of his intention.”</p></div></div>
+<div class="ex cls2"><span class="tag"><img class="px" data-s="student" alt="">IN OUR CLASS</span><p class="q">“Where have you heard of the invisible hand before?”</p>
+<div class="chat"><span><small>CLASS</small>Conspiracy theories? American politics? 😂</span><span><small>CLASS</small>Something that controls things without touching them?</span><span class="lec"><small>LECTURER</small>Yes. But where did we first see it?</span><span class="me"><small>CLASS</small>Demand and supply!</span></div>
+<p style="margin-top:8px">That's the one: nobody sets the price, but buyers and sellers push it to where <b>demand meets supply</b>. Your lecturer added the macro version: after fiscal or monetary policy shakes the economy, classical economists believe it drifts back to its <b>natural level</b> in the long run, as if an invisible hand guided it.</p></div>
         <div class="card cut" data-cut="pasar"></div>
         <div class="chain" aria-label="Self-interest plus consumer sovereignty plus competition gives a good social outcome">
           <div class="card c"><img class="px" data-s="worker" alt="">Self-interest</div><div class="arr">+</div>
@@ -862,6 +889,12 @@ details.dq .ans li+li{margin-top:4px}
           <p>What if all of us sellers just… agree on one high price? No more competing.</p></div></div>
         <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
           <p>Exactly what I feared. Given the chance, businessmen will do anything to <b>reduce competition</b>, gang up on consumers and charge <b>more than the competitive price</b>. They also lobby the government for favours. The invisible hand only works when there's real competition.</p></div></div>
+<div class="ex cls2"><span class="tag"><img class="px" data-s="student" alt="">IN OUR CLASS</span><p>This is where we did the “oligo… oligomoli… <b>oligopoly</b>” moment. What the lecturer wanted:</p><ul>
+<li><b>Oligopoly:</b> a few big firms that can act like one and set the price together, which is a <b>cartel</b>. Classic example: <b>OPEC</b> fixing oil output.</li>
+<li>Result for buyers: higher prices, because the firms behave as one monopoly.</li>
+<li><b>Non-price competition:</b> firms compete with advertising, or with payment options instead of price: “we accept e-wallets”, “pay in instalments”.</li>
+<li><b>Lobbying:</b> firms putting money into politics to shape policy. The lecturer's example was big corporate donors in US presidential elections.</li></ul>
+<p>Smith saw all of this coming in 1776.</p></div>
         <div class="loot">
           <div class="ex local"><span class="tag">MALAYSIA EXAMPLE</span><p>Malaysia's <b>Competition Act 2010</b> created the Malaysia Competition Commission (<b>MyCC</b>), which can fine firms that fix prices or share markets. It's Smith's worry turned into law.</p></div>
           <div class="ex real"><span class="tag">WHY IT MATTERS</span><p>Your slides call Smith a pioneer of the modern study of the <b>politics of lobbying</b>: firms using government to protect themselves from competition.</p></div>
@@ -876,12 +909,19 @@ details.dq .ans li+li{margin-top:4px}
         <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
           <p>“It is the maxim of every prudent master of a family, never to attempt to make at home what it will cost him more to make than to buy.” What's wise for a family is wise for a nation.</p>
           <p>Free trade makes the market bigger, which allows more division of labour. And unlike the mercantilists, I say a rich neighbour is <b>good</b> for trade, just as a rich man is a better customer than a poor one.</p></div></div>
+<div class="ex cls2"><span class="tag"><img class="px" data-s="student" alt="">IN OUR CLASS</span><p>The lecturer pointed out that the “prudent master of a family” line is basically <b>comparative advantage</b>: if another country makes it cheaper, buy it instead of making it yourself. (The term itself is Ricardo's, later.)</p>
+<p class="q" style="margin-top:6px">Quick quiz from class: what tools do countries use to protect their industries?</p>
+<div class="chat"><span><small>CLASS</small>Tariff! Quota!</span><span class="lec"><small>LECTURER</small>And the non-tariff ones?</span><span><small>CLASS</small>Regulations… sanctions… embargo!</span></div></div>
         <p style="font-family:var(--f-disp);color:var(--hi);font-size:19px">When Smith accepted tariffs (strategic trade policy)</p>
         <div class="g4">
           <div class="card tile"><h4><img class="px" data-s="shield" alt="">Defence</h4><p>For <b>national security</b>.</p></div>
           <div class="card tile"><h4><img class="px" data-s="scroll" alt="">Equal tax</h4><p>To tax imports the same as home goods that are already taxed.</p></div>
           <div class="card tile"><h4><img class="px" data-s="ship" alt="">Retaliation</h4><p>To pressure other governments into cutting their tariffs.</p></div>
           <div class="card tile"><h4><img class="px" data-s="worker" alt="">Go slowly</h4><p>Remove protection gradually, so workers in threatened industries aren't all jobless at once.</p></div>
+        </div>
+        <div class="g2">
+<div class="ex cls2"><span class="tag"><img class="px" data-s="student" alt="">LECTURER'S EXAMPLE: DURIAN IN JAPAN</span><p>Japan protects its farmers hard, for food security and culture. Send Malaysian durian to Japan and look at the shelf price: very expensive. That's Smith's <b>national security</b> exception in action, stretched to food.</p></div>
+<div class="ex cls2"><span class="tag"><img class="px" data-s="student" alt="">OUR CLASS DEBATE: FOREIGN INVESTMENT</span><p>Malaysia relies heavily on foreign investment. Points raised: foreign firms often keep the <b>top posts</b> and Malaysia gets many lower-paid jobs; some come for the <b>tax holiday</b> and leave when it ends; and a lot of new money, even in education, now comes from <b>China</b>. <b>“What happens if China pulls out?”</b></p><p class="lc">Smith link: his famous invisible-hand line is actually about investors <b>preferring to invest at home</b>, where they can keep an eye on their capital. He'd say home capital accumulation matters.</p></div>
         </div>
         <div class="loot">
           <div class="ex local"><span class="tag">MALAYSIA EXAMPLE</span><p>Malaysia is in <b>AFTA, RCEP and CPTPP</b>, three big free trade deals. But rice imports are still managed (through BERNAS) for <b>food security</b>, a cousin of Smith's national-security exception.</p></div>
@@ -897,6 +937,13 @@ details.dq .ans li+li{margin-top:4px}
         <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
           <p>Governments are often wasteful, corrupt and incompetent, so keep the state small. It has <b>three major duties</b>: (1) protect society from foreign attack, (2) run a system of justice, (3) build and keep up <b>public works</b> and institutions that private businesses can't run profitably.</p>
           <p>I also accepted legal limits on <b>interest rates</b>, a state <b>Post Office</b>, control over bankers issuing <b>paper money</b>, and compulsory <b>elementary education</b>.</p></div></div>
+<div class="ex cls2"><span class="tag"><img class="px" data-s="student" alt="">OUR CLASS DISCUSSION</span><p class="q">“How do government decisions shape a country's growth and development?”</p>
+<ul>
+<li>Push <b>innovation</b>.</li>
+<li><b>Cut taxes</b> so more industries come in. Meanwhile, Nordic countries charge <b>high</b> taxes but spend them on people.</li>
+<li><b>Developing</b> countries focus on <b>physical</b> infrastructure (roads, buildings). <b>Developed</b> countries focus on <b>social</b> infrastructure (schools, health services).</li></ul>
+<div class="chat"><span><small>CLASSMATE</small>We mostly use other countries' technology.</span><span class="lec"><small>LECTURER</small>Do we have our own technology?</span><span><small>CLASS</small>AI? ChatGPT?</span><span class="lec"><small>LECTURER</small>Are you sure? That's not ours.</span><span class="me"><small>CLASS</small>Our strongest tech is keyboard warriors 😂</span></div>
+<p style="margin-top:8px"><b>Smith lens:</b> the joke has a real point. Smith's duty 3 is public works and institutions, and he wanted the state to pay for <b>education</b>. Building our own technology means schools, universities and research: social infrastructure, not just roads.</p></div>
         <div class="card narr sorter" data-sort="gov" aria-live="polite"></div>
       </div>
     </article>
@@ -908,7 +955,7 @@ details.dq .ans li+li{margin-top:4px}
         <div class="g4">
           <div class="card tile"><h4><img class="px" data-s="star" alt="">Equity</h4><p>Pay according to your <b>ability to pay</b>. Justice.</p><p class="lc">LHDN's income tax rates rise as income rises.</p></div>
           <div class="card tile"><h4><img class="px" data-s="scroll" alt="">Certainty</h4><p>How much, when and how to pay must be <b>clear</b>, not arbitrary.</p><p class="lc">Published tax rates and a fixed e-Filing deadline.</p></div>
-          <div class="card tile"><h4><img class="px" data-s="clock" alt="">Convenience</h4><p>Collected in a way that is <b>convenient for the taxpayer</b>.</p><p class="lc">PCB: tax taken from your salary each month, when you have the money.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="clock" alt="">Convenience</h4><p>Collected in a way that is <b>convenient for the taxpayer</b>.</p><p class="lc">Lecturer's phrasing: “when you can pay, you pay.” PCB takes tax from your salary each month, when you have the money.</p></div>
           <div class="card tile"><h4><img class="px" data-s="coin" alt="">Economy</h4><p>Collected at <b>minimum cost</b> to the government.</p><p class="lc">Online e-Filing instead of armies of clerks.</p></div>
         </div>
         <div class="card narr sorter" data-sort="tax" aria-live="polite"></div>
@@ -973,6 +1020,28 @@ details.dq .ans li+li{margin-top:4px}
         <li>“Iron Law of Wages” is a later label (Lassalle, 1860s). Smith's own view mixed subsistence, bargaining and growth. Useful for Tutorial Q4.</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- ================= ASSIGNMENT ================= -->
+<section class="world w-lag" id="assignment">
+  <div class="wrap">
+    <div class="world-banner">
+      <img class="px" data-s="book" width="80" height="80" alt="">
+      <div>
+        <div class="tag">SIDE QUEST · FROM THE END OF CLASS</div>
+        <h2 class="stroke-lg">Assignment HQ</h2>
+        <p>What the lecturer said about the group assignment, as heard in our recording. Check the official brief for exact marks and dates.</p>
+      </div>
+    </div>
+    <div class="brief">
+      <div class="card tile"><h4><img class="px" data-s="scroll" alt="">1 · Pick a school</h4><p>Each group takes a <b>school of thought</b>. Named in class: <b>Classical, Neoclassical, Austrian, Marxist</b>, and <b>Chicago</b> (not in the notes, so you'd lean on outside sources).</p></div>
+      <div class="card tile"><h4><img class="px" data-s="star" alt="">2 · Make 3 things</h4><p>A <b>video presentation</b> (recorded is fine, so “use your own creativity”), a <b>report</b> (a magazine-style report is allowed) and an <b>infographic</b>.</p></div>
+      <div class="card tile"><h4><img class="px" data-s="clock" alt="">3 · Next week</h4><p>Show your <b>sketch / draft</b> idea. “You are the architect of your assignment.” Use the <b>book</b> the lecturer gave for deeper discussion.</p></div>
+    </div>
+    <div class="ex warn" style="margin-top:14px"><span class="tag">THE LECTURER'S RULE</span><p>“Don't just ask AI to do it.” Use this page to <b>understand</b> the topic, then write, draw and record it yourselves. A rough hand sketch next week beats a polished AI one.</p></div>
+    <div class="ex local" style="margin-top:14px"><span class="tag">IF YOUR GROUP HAS CLASSICAL</span><p>This chapter is your head start. A possible structure for the report and video, all in your own words:</p>
+      <ul><li><b>Who and when:</b> the World map and level 1-2.</li><li><b>Core ideas:</b> 1-1 (the 7 features), 1-3 (pin factory), 2-2 and 2-3 (value and price), 4-1 (invisible hand).</li><li><b>Role of government:</b> 4-3 to 4-5, plus our class debate on growth and technology.</li><li><b>Critique:</b> 1-5, 2-4, the Great Depression and Keynes (1-1), the iron-law problems (3-1).</li><li><b>Malaysia today:</b> pick 2 or 3 examples from the coloured boxes, like glove factories, the durian in Japan or foreign investment.</li><li><b>Infographic idea:</b> the 1 → 4,800 pin jump, or the Mercantilists vs Physiocrats vs Smith table.</li></ul></div>
   </div>
 </section>
 
@@ -1090,7 +1159,7 @@ details.dq .ans li+li{margin-top:4px}
 </section>
 </main>
 
-<footer class="wrap"><p style="margin-bottom:8px"><a class="slab sm" href="../">◀ Back to all chapters</a></p>Made from your Chapter 3 slides and discussion questions (Classical School of Economic Thought). Pixel art drawn in code; LihFolk Ink &amp; Candy style.</footer>
+<footer class="wrap"><p style="margin-bottom:8px"><a class="slab sm" href="../">◀ Back to all chapters</a></p>Made from the Chapter 3 slides, discussion questions, lecture videos and our class recordings (Classical School of Economic Thought). Pixel art drawn in code; LihFolk Ink &amp; Candy style.</footer>
 
 <script>
 (function(){
