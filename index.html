@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Econ Quest</title>
+<meta name="description" content="History of Economic Thought, studied like a game. Pixel-art chapters with Malaysian examples, demos and quizzes.">
+<meta property="og:title" content="Econ Quest · History of Economic Thought">
+<meta property="og:description" content="Study each chapter like a game: watch the demo, play the levels, beat the boss quiz.">
+<meta property="og:image" content="media/tableau-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Silkscreen:wght@400;700&display=swap">
+<style>
+/* Layout: a game "chapter select" screen. Header with progress, how-it-works strip, 8 chapter cards (locked/unlocked), featured demo video. LihFolk Ink & Candy, single dusk theme by choice. */
+:root{color-scheme:dark;
+  --ink:#160F2B;--dusk:#2D2852;--raised:#3B3566;--raisedHi:#4A437A;--sunken:#1F1B3D;
+  --hi:#fff;--mid:#D6D0F5;--low:#B0A9DD;--gold:#FFD24A;
+  --goHi:#7BF5A6;--go:#25C773;--goLip:#12804A;--prHi:#FFE27A;--pr:#FFB224;--prLip:#B06B00;
+  --inHi:#7CC8FF;--in:#3D93F0;--inLip:#1D58A8;--neHi:#9C94DB;--ne:#6E66B3;--neLip:#40397A;
+  --tang1:#FFB54D;--tang2:#FF7B22;--lag1:#5DEBDB;--lag2:#18B5C6;--orc1:#CF9BFF;--orc2:#9257F2;--bub1:#FF9ACD;--bub2:#F25AA2;
+  --f-disp:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --f-px:"Silkscreen","Courier New",monospace;
+  --pad-x:max(16px,env(safe-area-inset-left,0px));--pad-r:max(16px,env(safe-area-inset-right,0px));}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--dusk);color:var(--mid);font:600 17px/1.6 var(--f-body);
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 30px,transparent 30px 60px);
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--pad-x);padding-right:var(--pad-r)}
+h1,h2,h3,h4{font-family:var(--f-disp);color:var(--hi);margin:0;line-height:1.12;text-wrap:balance;font-weight:700}
+p{margin:0} b{color:var(--hi);font-weight:800}
+a{color:var(--inHi)}
+.stroke{color:#fff;text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 4px 0 var(--ink)}
+.stroke-lg{color:#fff;text-shadow:-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),3px 3px 0 var(--ink),0 6px 0 var(--ink)}
+img.px{image-rendering:pixelated;display:block}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+.card{background:linear-gradient(var(--raisedHi),var(--raised));border:3px solid var(--ink);border-radius:16px}
+.slab{--a:var(--neHi);--b:var(--ne);--l:var(--neLip);display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 17px var(--f-disp);color:#fff;text-decoration:none;
+  background:linear-gradient(var(--a),var(--b));border:3px solid var(--ink);border-radius:12px;padding:8px 18px;min-height:48px;cursor:pointer;
+  box-shadow:0 6px 0 var(--l),0 9px 0 var(--ink);text-shadow:-1.5px -1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),1.5px 1.5px 0 var(--ink);transition:transform .05s,box-shadow .05s}
+.slab:hover{filter:brightness(1.06)}
+.slab:active{transform:translateY(4px);box-shadow:0 2px 0 var(--l),0 5px 0 var(--ink)}
+.slab.go{--a:var(--goHi);--b:var(--go);--l:var(--goLip)}
+.slab.in{--a:var(--inHi);--b:var(--in);--l:var(--inLip)}
+.slab.lock{--a:#4F4980;--b:#3A3466;--l:#221D42;color:var(--low);cursor:default}
+.slab.lock:active{transform:none;box-shadow:0 6px 0 var(--l),0 9px 0 var(--ink)}
+
+/* header */
+.top{padding-block:34px 26px}
+.top-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}
+.kicker{font-family:var(--f-px);color:var(--gold);font-size:16px;margin-bottom:8px}
+h1{font-size:clamp(40px,7vw,64px)}
+.lead{font-size:19px;margin-top:12px;max-width:38ch}
+.prog{margin-top:20px;max-width:420px}
+.prog .lbl{display:flex;justify-content:space-between;font-family:var(--f-disp);font-weight:700;letter-spacing:.04em;font-size:14px;color:var(--low);margin-bottom:6px}
+.prog .bar{height:22px;background:var(--sunken);border:3px solid var(--ink);border-radius:999px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--goHi),var(--go))}
+.party{padding:18px;display:flex;justify-content:space-around;align-items:flex-end;gap:6px;min-height:200px;position:relative;overflow:hidden}
+.party::before{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:repeating-linear-gradient(0deg,#3fae5a 0 10px,#35994e 10px 20px);border-top:3px solid var(--ink)}
+.party figure{margin:0;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.party figcaption{font-family:var(--f-px);font-size:12px;color:#fff;text-shadow:0 2px 0 var(--ink)}
+.party img{width:clamp(48px,9vw,84px);height:auto}
+.bob{animation:bob 1.2s steps(2) infinite}.bob2{animation:bob 1.2s steps(2) infinite .4s}.bob3{animation:bob 1.2s steps(2) infinite .8s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.step{padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.step .n{flex:none;width:40px;height:40px;display:grid;place-items:center;font:700 18px var(--f-disp);color:var(--ink);background:var(--gold);border:3px solid var(--ink);border-radius:10px}
+.step h3{font-size:19px}
+.step p{font-size:15.5px}
+
+/* chapters */
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-h h2{font-size:clamp(26px,4vw,34px)}
+.sec-h p{font-size:15px;color:var(--low)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ch{display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.ch .art{height:104px;display:grid;place-items:center;border-bottom:3px solid var(--ink);position:relative;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 14px,transparent 14px 28px),linear-gradient(var(--c1),var(--c2))}
+.ch .art img{width:64px;height:64px}
+.ch .num{position:absolute;top:8px;left:8px;font-family:var(--f-disp);font-weight:700;font-size:13px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 8px}
+.ch .badge{position:absolute;top:8px;right:8px;font-family:var(--f-disp);font-weight:700;font-size:12px;color:var(--ink);background:var(--goHi);border:2px solid var(--ink);border-radius:999px;padding:0 8px}
+.ch .body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ch h3{font-size:19px}
+.ch .meta{font-size:14.5px;color:var(--low)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:12.5px;font-weight:800;color:var(--mid);background:var(--sunken);border:2px solid var(--ink);border-radius:999px;padding:0 8px}
+.ch .slab{margin-top:auto;width:100%}
+.ch.locked .art{filter:saturate(.25) brightness(.7)}
+.ch.locked h3{color:var(--low)}
+.ch.feature .art{height:140px}
+.ch.feature .art img{width:84px;height:84px}
+
+/* video */
+.vid{margin-top:36px;padding:16px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:center}
+.vid video{width:100%;aspect-ratio:16/9;border:3px solid var(--ink);border-radius:12px;background:#000;display:block}
+.vid h2{font-size:26px}
+.vid p{font-size:16px;margin-top:8px}
+.vid .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+
+.tip{margin-top:28px;padding:14px 16px;background:#26324a;border:3px solid var(--ink);border-radius:14px;font-size:15.5px}
+.tip .tag{display:inline-block;font-family:var(--f-px);font-size:13px;color:var(--ink);background:var(--lag1);border:2px solid var(--ink);border-radius:999px;padding:0 10px;margin-right:6px}
+footer{padding-block:34px 44px;text-align:center;color:var(--low);font-size:14px}
+
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top-grid,.vid{grid-template-columns:1fr}}
+@media (max-width:640px){.how{grid-template-columns:1fr}}
+@media (max-width:460px){.grid{grid-template-columns:1fr}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-grid">
+    <div>
+      <div class="kicker">HISTORY OF ECONOMIC THOUGHT</div>
+      <h1 class="stroke-lg">Econ Quest</h1>
+      <p class="lead">Study every chapter like a game. Watch a short demo with a Malaysian example, play through the levels, then beat the boss quiz.</p>
+      <div class="prog" aria-label="Chapters available">
+        <div class="lbl"><span>CHAPTERS READY</span><span id="readyTxt"></span></div>
+        <div class="bar"><i id="readyBar"></i></div>
+      </div>
+    </div>
+    <div class="card party" role="img" aria-label="Pixel characters from the game: a farmer, Thomas Mun, Quesnay and a student">
+      <figure><img class="px bob" data-s="farmer" alt=""><figcaption>PAK MAT</figcaption></figure>
+      <figure><img class="px bob2" data-s="mun" alt=""><figcaption>MUN</figcaption></figure>
+      <figure><img class="px bob3" data-s="quesnay" alt=""><figcaption>QUESNAY</figcaption></figure>
+      <figure><img class="px bob" data-s="student" alt=""><figcaption>YOU</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="how" aria-label="How to study with Econ Quest">
+    <div class="card step"><span class="n">1</span><div><h3>Watch the demo</h3><p>Each big idea starts with a 30-second scene set somewhere real, like Port Klang or Sekinchan.</p></div></div>
+    <div class="card step"><span class="n">2</span><div><h3>Play the levels</h3><p>Short levels in plain English, with infographics, kampung examples and real-world cases.</p></div></div>
+    <div class="card step"><span class="n">3</span><div><h3>Beat the boss</h3><p>A quiz at the end. Every wrong answer tells you why. Your best score shows up here.</p></div></div>
+  </section>
+
+  <section aria-labelledby="chTitle">
+    <div class="sec-h"><h2 id="chTitle" class="stroke">Choose a chapter</h2><p>New chapters unlock as they're added.</p></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="card vid" aria-labelledby="vidTitle">
+    <video controls preload="metadata" playsinline poster="media/tableau-poster.jpg">
+      <source src="media/tableau-sekinchan.mp4" type="video/mp4">
+    </video>
+    <div>
+      <div class="kicker" style="margin-bottom:4px">CHAPTER 2 · 43-SECOND DEMO</div>
+      <h2 id="vidTitle" class="stroke">One year in Sekinchan</h2>
+      <p>Quesnay's <b>Tableau Économique</b>, the hardest slide in Chapter 2, acted out by a padi farmer, a landlord and a town shop. Watch it once, then try the trading game yourself.</p>
+      <div class="row"><a class="slab go" href="ch2/#tableau">Play the Tableau game ▶</a></div>
+    </div>
+  </section>
+
+  <p class="tip"><span class="tag">STUDY TIP</span>Your progress is saved in your own browser only, so use the same phone or laptop each time. Slides are the official source: if this site and your lecturer's notes disagree, go with the notes and tell us.</p>
+</main>
+
+<footer class="wrap">Econ Quest · a class study project · pixel art drawn in code</footer>
+
+<script>
+{
+const CHAPTERS=[
+ {n:1,ready:false},
+ {n:2,ready:true,href:"ch2/",title:"Mercantilism & the Physiocrats",meta:"~1500 to 1780 · England & France",sprite:"chest",c1:"#FFB54D",c2:"#FF7B22",
+  chips:["Trade surplus","Thomas Mun","Neo-mercantilism","Net product","Tableau Économique","Single tax"],levels:"14 levels · 3 demos · 10-question boss"},
+ {n:3,ready:false},{n:4,ready:false},{n:5,ready:false},{n:6,ready:false},{n:7,ready:false},{n:8,ready:false}
+];
+const PAL={k:"#160F2B",w:"#FFFFFF",c:"#ECE9FA",y:"#FFD24A",o:"#FFB224",b:"#A0682F",d:"#6B4220",s:"#F5C9A0",u:"#3D93F0",r:"#EE3D66",R:"#9A1838",p:"#9257F2",q:"#3a2a1c",t:"#F2CE6B",h:"#12804A",x:"#9C94DB"};
+function person(o){const R=["................","................","................","................","....kkkkkkkk....","....kssssssk....","....kskssksk....","....ksskkssk....",".....kssssk.....","....kAAAAAAk....","...kAAAAAAAAk...","..ksAAAAAAAAsk..","..ksAAAAAAAAsk..","...kBBBBBBBBk...","....kBBkkBBk....","....kkk..kkk...."].map(r=>r.split(""));
+ for(const r of R)for(let i=0;i<16;i++){if(r[i]==="A")r[i]=o.A;if(r[i]==="B")r[i]=o.B}
+ if(o.hat)o.hat.forEach((row,i)=>{if(row)R[i]=row.padEnd(16,".").split("")});
+ if(o.px)o.px.forEach(([y,x,c])=>{R[y][x]=c});return R.map(r=>r.join(""))}
+const S={
+ farmer:person({A:"u",B:"b",hat:[".......kk.......","......kttk......","....kkttttkk....","..kkttttttttkk..",".kkkkkkkkkkkkkk."]}),
+ mun:person({A:"q",B:"q",hat:[".....kkkkkk.....",".....kqqqqk.....",".....kqqqqk.....","...kkkkkkkkkk..."],px:[[9,4,"w"],[9,5,"w"],[9,6,"w"],[9,7,"w"],[9,8,"w"],[9,9,"w"],[9,10,"w"],[9,11,"w"]]}),
+ quesnay:person({A:"r",B:"R",hat:["","",".....kkkkkk.....","....kcccccck....","...kcccccccck..."],px:[[5,3,"c"],[6,3,"c"],[7,3,"c"],[8,3,"c"],[5,12,"c"],[6,12,"c"],[7,12,"c"],[8,12,"c"],[9,7,"w"],[9,8,"w"]]}),
+ student:person({A:"w",B:"h",hat:["","","....kkkkkkk.....","...kuuuuuuuk....","...kkkkkkkkkkk.."]}),
+ chest:["................","....ky.yyk.yk...","...kkkkkkkkkk...","..kbbbbbbbbbbk..",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kkkkkkyykkkkkk.",".kbbbbbkykbbbbk.",".kbbbbbbkbbbbbk.",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kbbbbbbbbbbbbk.",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kkkkkkkkkkkkkk.","................"],
+ lock:["................","................",".....kkkkkk.....","....kxxxxxxk....","...kxk....kxk...","...kxk....kxk...","...kxk....kxk...","..kkkkkkkkkkkk..","..kyyyyyyyyyyk..","..kyyyykkyyyyk..","..kyyyykkyyyyk..","..kyyyyykyyyyk..","..kyyyyyyyyyyk..","..kooooooooook..","..kkkkkkkkkkkk..","................"]
+};
+PAL.o="#FFB224";
+function url(name,sc=4){const rows=S[name];if(!rows)return"";const c=document.createElement("canvas");c.width=c.height=16*sc;const x=c.getContext("2d");
+ rows.forEach((row,yy)=>row.padEnd(16,".").slice(0,16).split("").forEach((ch,xx)=>{if(PAL[ch]){x.fillStyle=PAL[ch];x.fillRect(xx*sc,yy*sc,sc,sc)}}));return c.toDataURL()}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let best=null;try{const v=localStorage.getItem("eq-ch2-best");if(v!==null)best=+v}catch(e){}
+const grid=document.getElementById("grid");
+grid.innerHTML=CHAPTERS.map(c=>{
+ if(!c.ready)return `<article class="card ch locked" style="--c1:#9C94DB;--c2:#6E66B3"><div class="art"><span class="num">CH ${c.n}</span><img class="px" data-s="lock" alt=""></div><div class="body"><h3>Chapter ${c.n}</h3><p class="meta">Coming soon</p><span class="slab lock" aria-disabled="true">Locked</span></div></article>`;
+ const done=c.n===2&&best!==null;
+ return `<article class="card ch feature" style="--c1:${c.c1};--c2:${c.c2}"><div class="art"><span class="num">CH ${c.n}</span>${done?`<span class="badge">BEST ${best}/10${best>=7?" ✓":""}</span>`:""}<img class="px" data-s="${esc(c.sprite)}" alt=""></div>
+  <div class="body"><h3 class="stroke">${esc(c.title)}</h3><p class="meta">${esc(c.meta)} · ${esc(c.levels)}</p><div class="chips">${c.chips.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+  <a class="slab go" href="${esc(c.href)}">${done?"Play again ▶":"Start chapter ▶"}</a></div></article>`;
+}).join("");
+const ready=CHAPTERS.filter(c=>c.ready).length;
+document.getElementById("readyTxt").textContent=ready+" / "+CHAPTERS.length;
+document.getElementById("readyBar").style.width=(ready/CHAPTERS.length*100)+"%";
+document.querySelectorAll("img[data-s]").forEach(i=>{i.src=url(i.dataset.s)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Econ Quest Chapter 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&family=Silkscreen:wght@400;700&display=swap">
+<style>
+/* Layout: one long quest map. Two "worlds" (gold port, padi valley), each a stack of level panels in LihFolk Ink & Candy style with pixel sprites. Single dusk theme by choice. */
+:root{
+  color-scheme: dark;
+  --ink:#160F2B; --dusk:#2D2852; --raised:#3B3566; --raisedHi:#4A437A; --sunken:#1F1B3D;
+  --hi:#FFFFFF; --mid:#D6D0F5; --low:#B0A9DD; --gold:#FFD24A;
+  --goHi:#7BF5A6; --go:#25C773; --goLip:#12804A;
+  --prHi:#FFE27A; --pr:#FFB224; --prLip:#B06B00;
+  --dgHi:#FF7A98; --dg:#EE3D66; --dgLip:#9A1838;
+  --inHi:#7CC8FF; --in:#3D93F0; --inLip:#1D58A8;
+  --neHi:#9C94DB; --ne:#6E66B3; --neLip:#40397A;
+  --tang1:#FFB54D; --tang2:#FF7B22;
+  --lag1:#5DEBDB; --lag2:#18B5C6;
+  --orc1:#CF9BFF; --orc2:#9257F2;
+  --bub1:#FF9ACD; --bub2:#F25AA2;
+  --f-disp:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --f-px:"Silkscreen","Courier New",monospace;
+  --band: rgba(255,255,255,.028);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--dusk);color:var(--mid);font-family:var(--f-body);font-size:17px;line-height:1.6;font-weight:600;
+  background-image:repeating-linear-gradient(135deg,var(--band) 0 30px,transparent 30px 60px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-disp);color:var(--hi);margin:0;line-height:1.15;text-wrap:balance;font-weight:700}
+p{margin:0}
+b,strong{color:var(--hi);font-weight:800}
+.stroke{color:var(--hi);text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 4px 0 var(--ink)}
+.stroke-lg{color:var(--hi);text-shadow:-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),3px 3px 0 var(--ink),0 6px 0 var(--ink)}
+img.px{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.pxf{font-family:var(--f-px);letter-spacing:.04em}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px;border-radius:8px}
+
+/* HUD */
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);border-bottom:3px solid #000}
+.hud .wrap{display:flex;align-items:center;gap:12px;padding-block:8px;flex-wrap:wrap}
+.hud .logo{display:flex;align-items:center;gap:8px;font-family:var(--f-px);color:var(--gold);font-size:15px}
+.hud nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.hud nav a{font-family:var(--f-disp);font-weight:600;font-size:14px;color:var(--hi);text-decoration:none;padding:4px 10px;border-radius:999px;border:2px solid var(--raisedHi);background:var(--sunken)}
+.hud nav a:hover{border-color:var(--gold)}
+.xp{height:8px;background:var(--sunken);border-top:2px solid #000}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--goHi),var(--go))}
+
+/* slabs */
+.slab{--a:var(--neHi);--b:var(--ne);--l:var(--neLip);display:inline-flex;align-items:center;gap:8px;font-family:var(--f-disp);font-weight:700;font-size:17px;color:var(--hi);
+  background:linear-gradient(var(--a),var(--b));border:3px solid var(--ink);border-radius:12px;padding:8px 16px;cursor:pointer;
+  box-shadow:0 6px 0 var(--l),0 9px 0 var(--ink);transform:translateY(0);transition:transform .05s,box-shadow .05s;
+  text-shadow:-1.5px -1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),1.5px 1.5px 0 var(--ink);min-height:48px;text-decoration:none}
+.slab:hover{filter:brightness(1.06)}
+.slab:active{transform:translateY(4px);box-shadow:0 2px 0 var(--l),0 5px 0 var(--ink)}
+.slab:disabled{--a:#4F4980;--b:#3A3466;--l:#221D42;cursor:not-allowed;color:var(--low)}
+.slab.go{--a:var(--goHi);--b:var(--go);--l:var(--goLip)}
+.slab.pr{--a:var(--prHi);--b:var(--pr);--l:var(--prLip)}
+.slab.in{--a:var(--inHi);--b:var(--in);--l:var(--inLip)}
+.slab.dg{--a:var(--dgHi);--b:var(--dg);--l:var(--dgLip)}
+
+.card{background:linear-gradient(var(--raisedHi),var(--raised));border:3px solid var(--ink);border-radius:14px}
+.sunk{background:var(--sunken);border:2.5px solid var(--ink);border-radius:10px}
+.pill{display:inline-block;font-family:var(--f-px);font-size:13px;color:var(--ink);background:var(--gold);border:2px solid var(--ink);border-radius:999px;padding:1px 10px;letter-spacing:.05em}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:40px}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,58px)}
+.hero .kicker{font-family:var(--f-px);color:var(--gold);font-size:16px;margin-bottom:10px}
+.hero p.lead{font-size:19px;margin-top:14px;max-width:34ch;color:var(--mid)}
+.versus{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:6px;padding:18px 14px 14px;position:relative;overflow:hidden}
+.versus .side{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
+.versus .say{font-family:var(--f-disp);font-weight:700;font-size:17px;color:var(--ink);background:var(--hi);border:3px solid var(--ink);border-radius:12px;padding:6px 10px;position:relative}
+.versus .say::after{content:"";position:absolute;left:50%;bottom:-10px;width:12px;height:12px;background:var(--hi);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.versus .vs{font-family:var(--f-disp);font-size:34px;padding-bottom:40px}
+.versus .who{font-family:var(--f-px);font-size:13px;color:var(--low)}
+.bob{animation:bob 1.2s steps(2) infinite}
+.bob2{animation:bob 1.2s steps(2) infinite .6s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.question{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* world map */
+.map{padding:18px;margin-top:8px}
+.map h2{font-size:22px;margin-bottom:12px}
+.road{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:relative}
+.stop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;position:relative;z-index:1;min-width:0}
+.stop .node{width:56px;height:56px;border:3px solid var(--ink);border-radius:12px;display:grid;place-items:center;background:var(--sunken)}
+.stop .yr{font-family:var(--f-px);color:var(--gold);font-size:15px}
+.stop .what{font-size:13.5px;line-height:1.35;color:var(--mid)}
+.road::before{content:"";position:absolute;top:27px;left:8%;right:8%;height:6px;background:repeating-linear-gradient(90deg,var(--low) 0 10px,transparent 10px 18px);opacity:.5}
+.stop.m .node{background:linear-gradient(var(--prHi),var(--pr))}
+.stop.p .node{background:linear-gradient(var(--goHi),var(--go))}
+
+/* worlds */
+.world{padding-block:34px 10px}
+.world-banner{display:flex;gap:16px;align-items:center;padding:18px 20px;border:4px solid var(--ink);border-radius:22px;margin-bottom:26px;position:relative;overflow:hidden}
+.world-banner::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 18px,transparent 18px 36px);pointer-events:none}
+.w-gold .world-banner{background:linear-gradient(var(--tang1),var(--tang2))}
+.w-green .world-banner{background:linear-gradient(var(--goHi),var(--go))}
+.w-lag .world-banner{background:linear-gradient(var(--lag1),var(--lag2))}
+.w-orc .world-banner{background:linear-gradient(var(--orc1),var(--orc2))}
+.w-bub .world-banner{background:linear-gradient(var(--bub1),var(--bub2))}
+.world-banner .tag{font-family:var(--f-px);color:var(--ink);font-size:15px;font-weight:700}
+.world-banner h2{font-size:clamp(28px,5vw,44px)}
+.world-banner p{color:var(--ink);font-weight:800;max-width:52ch;margin-top:4px}
+.world-banner > div{position:relative;z-index:1;min-width:0}
+.world-banner img{position:relative;z-index:1;flex:none}
+
+.level{margin-bottom:28px;padding:0 0 18px;overflow:hidden}
+.lvl-head{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:8px 8px 16px;border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.w-gold .lvl-head{background:linear-gradient(var(--tang1),var(--tang2))}
+.w-green .lvl-head{background:linear-gradient(var(--goHi),var(--go))}
+.w-lag .lvl-head{background:linear-gradient(var(--lag1),var(--lag2))}
+.w-orc .lvl-head{background:linear-gradient(var(--orc1),var(--orc2))}
+.lvl-no{font-family:var(--f-px);font-size:15px;color:var(--ink);background:var(--hi);border:2.5px solid var(--ink);border-radius:8px;padding:0 8px;flex:none}
+.lvl-head h3{font-size:clamp(20px,3.2vw,26px)}
+.lvl-body{padding:0 18px;display:flex;flex-direction:column;gap:16px}
+
+.talk{display:flex;gap:12px;align-items:flex-start}
+.talk img{flex:none;width:72px;height:72px;background:var(--sunken);border:3px solid var(--ink);border-radius:12px;padding:4px}
+.bubble{flex:1;min-width:0;background:var(--sunken);border:3px solid var(--ink);border-radius:14px;padding:12px 14px;position:relative}
+.bubble .who{display:block;font-family:var(--f-px);color:var(--gold);font-size:14px;margin-bottom:2px}
+.bubble p{max-width:68ch}
+.bubble p+p{margin-top:8px}
+
+.fig{margin:0;padding:14px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:520px}
+.fig figcaption{font-size:14px;color:var(--low);margin-top:8px;text-align:center}
+svg text{font-family:var(--f-disp);font-weight:600;fill:var(--hi)}
+svg .t-ink{fill:var(--ink)} svg .t-low{fill:var(--low)} svg .t-gold{fill:var(--gold)} svg .t-go{fill:var(--goHi)} svg .t-dg{fill:var(--dgHi)}
+svg .halo{paint-order:stroke;stroke:var(--ink);stroke-width:5px;stroke-linejoin:round}
+
+.loot{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ex{padding:14px 16px;border:3px solid var(--ink);border-radius:14px;min-width:0}
+.ex .tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-px);font-size:13px;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.ex.local{background:#26324a;}
+.ex.local .tag{background:var(--lag1)}
+.ex.real{background:#3a2b45}
+.ex.real .tag{background:var(--bub1)}
+.ex.warn{background:#46263a}
+.ex.warn .tag{background:var(--dgHi)}
+.ex p+p{margin-top:6px}
+.ex ul{margin:4px 0 0;padding-left:20px}
+
+/* chain */
+.chain{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.chain .c{flex:1 1 130px;min-width:0;padding:10px 12px;text-align:center;font-family:var(--f-disp);font-weight:600;color:var(--hi);font-size:16px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:center}
+.chain .c img{width:40px;height:40px}
+.chain .arr{align-self:center;font-family:var(--f-px);color:var(--gold);font-size:22px}
+.chain .c.bad{background:linear-gradient(#5a2a40,#46213a)}
+.side-effect{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+
+/* grids */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{padding:12px 14px;min-width:0}
+.tile h4{font-size:18px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.tile h4 img{width:32px;height:32px;flex:none}
+.tile p{font-size:15.5px}
+.tile .lc{font-size:14.5px;color:var(--low);margin-top:6px}
+.bug{display:flex;gap:10px}
+.bug .n{flex:none;width:34px;height:34px;display:grid;place-items:center;font-family:var(--f-px);color:var(--ink);background:var(--dgHi);border:2.5px solid var(--ink);border-radius:8px}
+
+/* route */
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.route .r{padding:12px;text-align:center;min-width:0}
+.route .r .yr{font-family:var(--f-px);font-size:20px;color:var(--gold)}
+.route .r img{margin:4px auto;width:48px;height:48px}
+.route .r p{font-size:14.5px;line-height:1.4}
+
+/* crafting */
+.craft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.recipe{padding:14px;min-width:0}
+.recipe h4{font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.recipe h4 img{width:36px;height:36px}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.slot{width:44px;height:44px;display:grid;place-items:center;background:var(--sunken);border:2.5px solid var(--ink);border-radius:8px;position:relative}
+.slot img{width:34px;height:34px}
+.slot.glow{border-color:var(--gold);box-shadow:0 0 0 3px var(--ink),0 0 14px var(--gold)}
+.op{font-family:var(--f-px);font-size:22px;color:var(--gold);padding:0 2px}
+.recipe .res{margin-top:10px;font-family:var(--f-disp);font-weight:700;font-size:18px}
+.res.plus{color:var(--goHi)} .res.zero{color:var(--low)}
+
+/* classes */
+.cls{padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.cls img{width:80px;height:80px;background:var(--sunken);border:3px solid var(--ink);border-radius:14px;padding:6px}
+.cls .letter{font-family:var(--f-px);font-size:13px;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:0 10px}
+.cls h4{font-size:20px}
+.cls p{font-size:15px}
+.cls .who{font-size:14px;color:var(--low)}
+
+/* tableau */
+.tab-wrap{padding:14px}
+.tab-wrap svg{display:block;width:100%;height:auto;min-width:560px}
+.tab-controls{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.dots{display:flex;gap:6px}
+.dots button{width:30px;height:30px;border-radius:8px;border:2.5px solid var(--ink);background:var(--sunken);color:var(--low);font-family:var(--f-px);cursor:pointer;font-size:13px}
+.dots button[aria-current="step"]{background:var(--gold);color:var(--ink)}
+.narr{margin-top:12px;padding:12px 14px}
+.narr h4{font-size:19px;margin-bottom:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;margin-top:10px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend img{width:24px;height:24px}
+.flow{fill:none;stroke:var(--raisedHi);stroke-width:4;stroke-dasharray:2 10;stroke-linecap:round;transition:stroke .2s}
+.flow.on{stroke-dasharray:none;stroke-width:6}
+.flow.money{stroke:var(--gold)} .flow.padi{stroke:var(--goHi)} .flow.tool{stroke:var(--inHi)}
+.flab{font-size:15px;opacity:0;transition:opacity .2s}
+.flab.on{opacity:1}
+
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto}
+.tbl table{min-width:520px}
+th,td{padding:9px 12px;text-align:center;border-bottom:2px solid var(--ink)}
+th{font-family:var(--f-disp);color:var(--hi);font-weight:600;background:var(--sunken)}
+td:first-child,th:first-child{text-align:left}
+td.hot{color:var(--ink);background:var(--gold);font-weight:900}
+td.tot{color:var(--hi);font-weight:900}
+
+/* compare */
+.vs-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fighter{padding:0 0 12px;overflow:hidden;min-width:0}
+.fighter .top{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:3px solid var(--ink)}
+.fighter.m .top{background:linear-gradient(var(--tang1),var(--tang2))}
+.fighter.p .top{background:linear-gradient(var(--goHi),var(--go))}
+.fighter .top img{width:64px;height:64px;background:var(--sunken);border:3px solid var(--ink);border-radius:12px;padding:4px}
+.fighter h3{font-size:24px}
+.fighter .sub{font-family:var(--f-px);font-size:13px;color:var(--ink)}
+.stat{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:8px 14px;border-bottom:2px dashed var(--raisedHi);font-size:15.5px}
+.stat:last-child{border-bottom:0}
+.stat .k{font-family:var(--f-px);color:var(--low);font-size:13.5px;padding-top:2px}
+.pips{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}
+.pips i{width:14px;height:14px;border:2px solid var(--ink);border-radius:3px;background:var(--sunken)}
+.pips i.f{background:var(--gold)}
+
+/* boss */
+.boss{padding:16px}
+.boss-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.boss-top img{width:96px;height:96px}
+.hp{flex:1;min-width:200px}
+.hp .bar{height:26px;background:var(--sunken);border:3px solid var(--ink);border-radius:999px;overflow:hidden}
+.hp .bar i{display:block;height:100%;width:100%;background:linear-gradient(var(--dgHi),var(--dg));transition:width .35s ease-out}
+.hp .lbl{display:flex;justify-content:space-between;font-family:var(--f-px);font-size:14px;color:var(--low);margin-bottom:4px}
+.qbox{margin-top:16px;padding:14px}
+.qbox .q{font-family:var(--f-disp);font-weight:600;font-size:20px;color:var(--hi)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.opts .slab{justify-content:flex-start;text-align:left;font-size:16px;white-space:normal;line-height:1.25;width:100%}
+.fb{margin-top:16px;padding:10px 14px;border-radius:12px;border:3px solid var(--ink);display:none}
+.fb.ok{display:block;background:#1f4a35}
+.fb.no{display:block;background:#4d2236}
+.fb b{font-family:var(--f-px)}
+.qnav{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.score{font-family:var(--f-px);color:var(--gold)}
+
+.cheat{padding:16px}
+.cheat h3{font-size:22px;margin-bottom:10px}
+.power{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;min-width:0}
+.power .pu{flex:none;font-family:var(--f-px);font-size:12px;color:var(--ink);background:var(--goHi);border:2px solid var(--ink);border-radius:6px;padding:2px 6px;margin-top:2px}
+.power p{font-size:15.5px}
+[hidden]{display:none!important}
+/* cutscene player */
+.cut{padding:12px}
+.stage{position:relative;aspect-ratio:16/9;width:100%;border:4px solid var(--ink);border-radius:16px;overflow:hidden;container-type:inline-size;background:#9fd8ff}
+.stage .layer{position:absolute;inset:0}
+.stage img.a{position:absolute;transform:translate(-50%,-50%);image-rendering:pixelated;height:auto;display:block}
+.stage img.fly{width:5.5%}
+.stage .tx{position:absolute;transform:translate(-50%,-50%);font-family:var(--f-disp);font-weight:700;font-size:clamp(13px,3.4cqw,30px);color:#fff;white-space:nowrap;text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 3px 0 var(--ink)}
+.stage .tx.sm{font-family:var(--f-px);font-size:clamp(9px,1.9cqw,16px);font-weight:500}
+.stage .tx.gold{color:var(--gold)} .stage .tx.red{color:var(--dgHi)}
+.cap{position:absolute;left:2.5%;right:2.5%;bottom:3%;display:flex;gap:2%;align-items:center;background:rgba(22,15,43,.93);border:3px solid var(--ink);border-radius:12px;padding:1.3cqw 2cqw;opacity:0}
+.cap.on{opacity:1}
+.cap img{width:8.5cqw;height:8.5cqw;flex:none;background:var(--raised);border-radius:8px;border:2px solid var(--ink);padding:2px}
+.cap .nm{font-family:var(--f-px);color:var(--gold);font-size:clamp(9px,1.9cqw,15px)}
+.cap .tt{color:#fff;font-size:clamp(11px,2.5cqw,20px);line-height:1.3;font-weight:700}
+.banner{position:absolute;left:50%;top:11%;transform:translate(-50%,-50%);font-family:var(--f-disp);font-weight:700;font-size:clamp(15px,4.6cqw,40px);color:#fff;white-space:nowrap;opacity:0;text-shadow:-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),3px 3px 0 var(--ink),0 5px 0 var(--ink);z-index:2}
+.ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(22,15,43,.6);z-index:5;padding:12px}
+.ov .in{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.ov h4{font-size:clamp(18px,4.4cqw,38px)}
+.ov p{font-family:var(--f-px);color:var(--gold);font-size:clamp(10px,2cqw,16px)}
+.ov .row{justify-content:center;gap:12px}
+.cut-bar{display:flex;gap:10px;align-items:center;margin-top:12px}
+.cut-bar .track{flex:1;min-width:0;height:14px;background:var(--sunken);border:2.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.cut-bar .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--inHi),var(--in))}
+.slab.sm{min-height:40px;font-size:15px;padding:4px 12px}
+.stage.bg-port{background:linear-gradient(#9fd8ff 0 52%,#2f7fc4 52% 100%)}
+.stage.bg-port::before{content:"";position:absolute;left:0;top:46%;width:34%;height:12%;background:repeating-linear-gradient(90deg,#a0682f 0 6%,#6b4220 6% 7%);border-block:4px solid var(--ink)}
+.stage.bg-port::after,.stage.bg-sawah::after,.stage.bg-kampung::after{content:"";position:absolute;right:6%;top:8%;width:7%;aspect-ratio:1;background:#FFD24A;border:3px solid var(--ink);border-radius:50%}
+.stage.bg-sawah{background:linear-gradient(#bfe6ff 0 34%,#7ed67e 34% 36%,transparent 36%),repeating-linear-gradient(0deg,#3fae5a 0 5%,#35994e 5% 10%)}
+.stage.bg-shop{background:linear-gradient(#5b3a2a 0 58%,var(--ink) 58% 59.5%,transparent 59.5%),repeating-linear-gradient(90deg,#8a5a3a 0 9%,#7a4e32 9% 10%)}
+.stage.bg-kampung{background:linear-gradient(#a8dcff 0 28%,#7ed67e 28% 30%,transparent 30%),repeating-linear-gradient(0deg,#4cb865 0 4%,#44a85b 4% 8%)}
+.glow{animation:glw .7s steps(2) infinite}
+@keyframes glw{50%{filter:drop-shadow(0 0 6px #FFD24A) brightness(1.25)}}
+footer{padding-block:30px 50px;text-align:center;color:var(--low);font-size:14px}
+
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr}
+  .loot,.craft,.vs-cards{grid-template-columns:1fr}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .road{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+  .road::before{display:none}
+  .route{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr}
+  .talk img{width:56px;height:56px}
+  .lvl-body{padding:0 12px}
+  .stat{grid-template-columns:96px minmax(0,1fr)}
+  .chain{flex-direction:column}
+  .chain .arr{transform:rotate(90deg)}
+  .hud nav a{font-size:13px;padding:3px 8px}
+  .world-banner img{width:56px;height:56px}
+}
+</style>
+
+<header class="hud">
+  <div class="wrap">
+    <a class="logo" href="../" style="text-decoration:none" aria-label="Back to all chapters"><img class="px" data-s="coin" width="22" height="22" alt="">ECON QUEST · CH.2</a>
+    <nav aria-label="Sections">
+      <a href="../">All chapters</a><a href="#map">Map</a><a href="#merc">Gold Port</a><a href="#phys">Padi Valley</a><a href="#tableau">Tableau</a><a href="#compare">VS</a><a href="#boss">Boss</a>
+    </nav>
+  </div>
+  <div class="xp" aria-hidden="true"><i id="xp"></i></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">HISTORY OF ECONOMIC THOUGHT · CHAPTER 2</div>
+      <h1 class="stroke-lg">Mercantilism &amp; the Physiocrats</h1>
+      <p class="lead">Two old teams, one big question: <b>where does a country's wealth actually come from?</b> Clear both worlds, then beat the exam boss.</p>
+      <div class="question">
+        <a class="slab go" href="#merc">Start World 1</a>
+        <a class="slab in" href="#boss">Skip to quiz</a>
+      </div>
+    </div>
+    <div class="card versus" role="img" aria-label="Thomas Mun says wealth is gold, Quesnay says wealth is the land">
+      <div class="side">
+        <div class="say">“GOLD!”</div>
+        <img class="px bob" data-s="mun" width="96" height="96" alt="">
+        <img class="px" data-s="chest" width="56" height="56" alt="">
+        <div class="who">THOMAS MUN<br>Mercantilist</div>
+      </div>
+      <div class="vs stroke-lg">VS</div>
+      <div class="side">
+        <div class="say">“THE LAND!”</div>
+        <img class="px bob2" data-s="quesnay" width="96" height="96" alt="">
+        <img class="px" data-s="padi" width="56" height="56" alt="">
+        <div class="who">FRANÇOIS QUESNAY<br>Physiocrat</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="map">
+    <div class="card map">
+      <h2 class="stroke">World map: the timeline</h2>
+      <div class="road">
+        <div class="stop m"><div class="node"><img class="px" data-s="ship" width="40" height="40" alt=""></div><div class="yr">~1500</div><div class="what">Mercantilism starts. Europe chases gold.</div></div>
+        <div class="stop m"><div class="node"><img class="px" data-s="coin" width="40" height="40" alt=""></div><div class="yr">1500–1650</div><div class="what">Prices in Europe roughly triple.</div></div>
+        <div class="stop m"><div class="node"><img class="px" data-s="mun" width="40" height="40" alt=""></div><div class="yr">1571–1641</div><div class="what">Thomas Mun defends the East India Company.</div></div>
+        <div class="stop p"><div class="node"><img class="px" data-s="padi" width="40" height="40" alt=""></div><div class="yr">1750–1780</div><div class="what">Physiocrats rise in France.</div></div>
+        <div class="stop p"><div class="node"><img class="px" data-s="scroll" width="40" height="40" alt=""></div><div class="yr">1758</div><div class="what">Quesnay's <i>Tableau Économique</i>.</div></div>
+        <div class="stop"><div class="node"><img class="px" data-s="scroll" width="40" height="40" alt=""></div><div class="yr">1776</div><div class="what">Adam Smith, <i>Wealth of Nations</i>. Classical era begins.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORLD 1 ================= -->
+<section class="world w-gold" id="merc">
+  <div class="wrap">
+    <div class="world-banner">
+      <img class="px" data-s="ship" width="80" height="80" alt="">
+      <div>
+        <div class="tag">WORLD 1 · GOLD PORT · ~1500 to 1776</div>
+        <h2 class="stroke-lg">Mercantilism</h2>
+        <p>Also called the commercial system, the mercantile system, or bullionism. The main idea: a country is rich when it has lots of gold and silver.</p>
+      </div>
+    </div>
+
+    <!-- 1-1 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">1-1</span><h3 class="stroke">The country is a tabung</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="mun" alt="Thomas Mun sprite"><div class="bubble"><span class="who">THOMAS MUN</span>
+          <p>Think of the whole country as one big <b>tabung</b> (money box). Gold is the score. When we <b>sell</b> to foreigners, gold comes in. When we <b>buy</b> from foreigners, gold goes out.</p>
+          <p>So the rule is simple: <b>export more than you import.</b> That gap is called a <b>favourable balance of trade</b> (a trade surplus).</p></div></div>
+        <div class="card cut" data-cut="port"></div>
+        <figure class="card fig" style="background:var(--sunken)">
+          <svg viewBox="0 0 640 270" role="img" aria-label="Exports bring 500 in, imports take 300 out, 200 stays in the country's money box">
+            <defs>
+              <marker id="ah-go" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--goHi)"/></marker>
+              <marker id="ah-dg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--dgHi)"/></marker>
+            </defs>
+            <text x="110" y="40" text-anchor="middle" style="font-size:18px" class="t-go">EXPORTS</text>
+            <text x="110" y="62" text-anchor="middle" style="font-size:14px" class="t-low">we sell to foreigners</text>
+            <path d="M40 130 L245 130" style="stroke:var(--goHi);stroke-width:10;fill:none" marker-end="url(#ah-go)"/>
+            <text x="140" y="115" text-anchor="middle" class="halo" style="font-size:22px">+RM500</text>
+            <text x="530" y="40" text-anchor="middle" style="font-size:18px" class="t-dg">IMPORTS</text>
+            <text x="530" y="62" text-anchor="middle" style="font-size:14px" class="t-low">we buy from foreigners</text>
+            <path d="M395 175 L600 175" style="stroke:var(--dgHi);stroke-width:10;fill:none" marker-end="url(#ah-dg)"/>
+            <text x="500" y="160" text-anchor="middle" class="halo" style="font-size:22px">−RM300</text>
+            <path d="M270 70 h100 v14 q32 22 32 64 v60 q0 26 -26 26 h-112 q-26 0 -26 -26 v-60 q0 -42 32 -64z" style="fill:var(--raisedHi);stroke:var(--ink);stroke-width:4"/>
+            <rect x="262" y="58" width="116" height="18" rx="6" style="fill:var(--neHi);stroke:var(--ink);stroke-width:4"/>
+            <rect x="300" y="61" width="40" height="6" rx="3" style="fill:var(--ink)"/>
+            <g style="stroke:var(--ink);stroke-width:3;fill:var(--gold)">
+              <ellipse cx="290" cy="215" rx="20" ry="8"/><ellipse cx="290" cy="205" rx="20" ry="8"/><ellipse cx="290" cy="195" rx="20" ry="8"/>
+              <ellipse cx="335" cy="215" rx="20" ry="8"/><ellipse cx="335" cy="205" rx="20" ry="8"/><ellipse cx="335" cy="195" rx="20" ry="8"/><ellipse cx="335" cy="185" rx="20" ry="8"/>
+              <ellipse cx="312" cy="175" rx="20" ry="8"/>
+            </g>
+            <text x="320" y="130" text-anchor="middle" style="font-size:15px" class="t-low">TABUNG NEGARA</text>
+            <text x="320" y="262" text-anchor="middle" class="t-gold" style="font-size:20px">500 − 300 = +RM200 kept → “favourable balance of trade”</text>
+          </svg>
+        </figure>
+        <div class="loot">
+          <div class="ex local"><span class="tag">KAMPUNG EXAMPLE</span>
+            <p><b>Kak Ros's kuih stall.</b> She sells RM500 of kuih a month to people from outside the kampung and buys RM300 of flour and sugar from the town. Her tabung grows by RM200. A mercantilist thinks a whole country should run like Kak Ros's tabung, and only the tabung matters.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD</span>
+            <p>Countries still announce their <b>trade balance</b> every month, and a surplus is reported as good news. Malaysia has run a trade surplus for many years in a row, selling electronics, palm oil and LNG. The difference today: nobody thinks the surplus <i>is</i> the wealth.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 1-2 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">1-2</span><h3 class="stroke">Why did this idea appear?</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="student" alt="Student sprite"><div class="bubble"><span class="who">YOU</span>
+          <p>So what was going on in Europe around 1500 that made everyone obsessed with gold?</p></div></div>
+        <div class="g4">
+          <div class="card tile"><h4><img class="px" data-s="ship" alt="">Gold flood</h4><p>Huge amounts of gold and silver poured into Europe from the Americas and trade with colonies.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="coin" alt="">Prices ×3</h4><p>Prices in Europe tripled from 1500 to 1650. More money chasing the same goods.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="landlord" alt="">Nobles get poorer</h4><p>Aristocrats and the church had incomes fixed by custom. Prices rose, their income didn't, so they slowly got poorer.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="mun" alt="">Merchants rise</h4><p>The merchant class got rich and powerful, and the policy started to serve <b>their</b> interests.</p></div>
+        </div>
+        <figure class="card fig" style="background:var(--sunken)">
+          <svg viewBox="0 0 560 250" role="img" aria-label="Price index rising from about 100 in 1500 to about 300 in 1650">
+            <g style="stroke:var(--raisedHi);stroke-width:2">
+              <line x1="60" y1="40" x2="520" y2="40"/><line x1="60" y1="100" x2="520" y2="100"/><line x1="60" y1="160" x2="520" y2="160"/>
+            </g>
+            <line x1="60" y1="220" x2="520" y2="220" style="stroke:var(--low);stroke-width:3"/>
+            <text x="50" y="45" text-anchor="end" class="t-low" style="font-size:14px">300</text>
+            <text x="50" y="105" text-anchor="end" class="t-low" style="font-size:14px">200</text>
+            <text x="50" y="165" text-anchor="end" class="t-low" style="font-size:14px">100</text>
+            <text x="60" y="242" text-anchor="middle" class="t-low" style="font-size:14px">1500</text>
+            <text x="213" y="242" text-anchor="middle" class="t-low" style="font-size:14px">1550</text>
+            <text x="367" y="242" text-anchor="middle" class="t-low" style="font-size:14px">1600</text>
+            <text x="520" y="242" text-anchor="middle" class="t-low" style="font-size:14px">1650</text>
+            <polyline points="60,160 137,148 213,130 290,106 367,76 443,52 520,40" style="fill:none;stroke:var(--gold);stroke-width:6;stroke-linejoin:round"/>
+            <circle cx="60" cy="160" r="8" style="fill:var(--gold);stroke:var(--ink);stroke-width:3"/>
+            <circle cx="520" cy="40" r="8" style="fill:var(--gold);stroke:var(--ink);stroke-width:3"/>
+            <text x="300" y="60" text-anchor="middle" class="halo t-gold" style="font-size:24px">prices ≈ ×3</text>
+            <text x="68" y="190" class="t-low" style="font-size:13px">price level (1500 = 100)</text>
+          </svg>
+          <figcaption>The start and end points follow your slides (prices tripled). The curve between them is a sketch, not exact data.</figcaption>
+        </figure>
+        <div class="loot">
+          <div class="ex local"><span class="tag">KAMPUNG EXAMPLE</span>
+            <p>Imagine everyone in your kampung suddenly finds RM1,000 under the floor. Next week, Pak Abu's nasi lemak goes from RM3 to RM9, because everyone can pay. People hold more money but aren't any richer. That's the <b>price-inflationary effect</b>.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD</span>
+            <p><b>Spain</b> shipped mountains of silver from the Potosí mine in Bolivia in the 1500s. It got inflation, not lasting wealth, and King Philip II's government still went bankrupt several times. Lots of gold did not make Spain rich.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 1-3 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">1-3</span><h3 class="stroke">The gold → jobs machine</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="mun" alt="Thomas Mun sprite"><div class="bubble"><span class="who">THOMAS MUN</span>
+          <p>Gold isn't just for showing off. More gold means more money in the country, and that pushes the <b>interest rate down</b>. Cheap loans mean businesses expand and hire. We care more about this <b>trade-boosting</b> effect than about prices rising.</p></div></div>
+        <div class="chain" aria-label="Chain: trade surplus, more gold, more money, lower interest, more borrowing, more jobs">
+          <div class="card c"><img class="px" data-s="ship" alt="">Trade surplus</div><div class="arr">▶</div>
+          <div class="card c"><img class="px" data-s="coin" alt="">Gold flows in</div><div class="arr">▶</div>
+          <div class="card c"><img class="px" data-s="chest" alt="">Money supply ↑</div><div class="arr">▶</div>
+          <div class="card c"><img class="px" data-s="scroll" alt="">Interest rate ↓</div><div class="arr">▶</div>
+          <div class="card c"><img class="px" data-s="blacksmith" alt="">More production &amp; jobs</div>
+        </div>
+        <div class="side-effect"><span class="pill" style="background:var(--dgHi)">SIDE EFFECT</span><span>Prices also go up. Most mercantilists knew this, but they focused on the jobs part.</span></div>
+
+        <div class="g2">
+          <div class="card tile"><h4><img class="px" data-s="scroll" alt="">Interest = price of money</h4><p>Some mercantilists said the interest rate is a <b>monetary thing</b>: the price you pay to use money. More money means a cheaper price, so lower interest.</p><p class="lc">Like a pasar malam at closing time: lots of durian left over, so the price drops.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="blacksmith" alt="">Low wage policy</h4><p>Keep wages low → costs low → our goods are cheap abroad → foreigners buy more → more exports → more gold. They believed full employment comes from a bigger, more productive workforce.</p><p class="lc">Real: in the 1970s Penang's Bayan Lepas free trade zone pulled in electronics makers like Intel, partly with cheap, skilled labour.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 1-4 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">1-4</span><h3 class="stroke">Boss NPC: Thomas Mun (1571–1641)</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="mun" alt="Thomas Mun sprite"><div class="bubble"><span class="who">THOMAS MUN · DIRECTOR, EAST INDIA COMPANY</span>
+          <p>My three rules: <b>gold</b> is the measure of a country's wealth. <b>Colonies</b> are there to be used. <b>Protect</b> home industry with tariffs.</p>
+          <p>People complained my company sent silver out of England to buy Asian spices. I argued that's fine, as long as the <b>overall</b> trade balance is a surplus, because we re-sell the spices to Europe for more. So I didn't ask to ban exports of silver; I cared about the total balance. (Yes, I was also defending my own company.)</p></div></div>
+        <p style="font-family:var(--f-disp);color:var(--hi);font-size:19px">Mercantilism came to Malaysia: the Melaka storyline</p>
+        <div class="route">
+          <div class="card r"><div class="yr">1511</div><img class="px" data-s="ship" alt=""><p>Portugal captures <b>Melaka</b> to control the spice trade.</p></div>
+          <div class="card r"><div class="yr">1641</div><img class="px" data-s="ship" alt=""><p>The Dutch East India Company (VOC) takes Melaka. Mun dies the same year.</p></div>
+          <div class="card r"><div class="yr">1786</div><img class="px" data-s="ship" alt=""><p>Francis Light sets up <b>Penang</b> for the British East India Company, Mun's old company.</p></div>
+          <div class="card r"><div class="yr">1800s</div><img class="px" data-s="chest" alt=""><p>Malaya's <b>tin and rubber</b> feed British industry. That's what “exploitation of colonies” looks like.</p></div>
+        </div>
+        <div class="ex local"><span class="tag">WHY THIS MATTERS FOR YOU</span><p>When your slides say “exploitation of colonies”, picture Melaka. European powers fought over it because whoever controlled the Straits controlled the spice trade, and so the gold.</p></div>
+      </div>
+    </article>
+
+    <!-- 1-5 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">1-5</span><h3 class="stroke">The fixed-cake mistake (zero-sum)</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="mun" alt="Thomas Mun sprite"><div class="bubble"><span class="who">THOMAS MUN</span>
+          <p>The world has only so much gold. If England gets a bigger slice, someone else gets a smaller one. <b>My gain is your loss.</b></p></div></div>
+        <figure class="card fig" style="background:var(--sunken)">
+          <svg viewBox="0 0 600 260" role="img" aria-label="Left: a fixed cake split between countries. Right: trade makes the cake bigger">
+            <g style="stroke:var(--ink);stroke-width:4">
+              <path d="M150 130 L150 40 A90 90 0 0 1 207.9 198.9Z" style="fill:var(--gold)"/>
+              <path d="M150 130 L207.9 198.9 A90 90 0 0 1 92.1 198.9Z" style="fill:var(--dgHi)"/>
+              <path d="M150 130 L92.1 198.9 A90 90 0 0 1 72.1 85Z" style="fill:var(--inHi)"/>
+              <path d="M150 130 L72.1 85 A90 90 0 0 1 150 40Z" style="fill:var(--orc1)"/>
+            </g>
+            <text x="198" y="115" text-anchor="middle" class="t-ink" style="font-size:14px">England</text>
+            <text x="150" y="182" text-anchor="middle" class="t-ink" style="font-size:14px">Spain</text>
+            <text x="98" y="146" text-anchor="middle" class="t-ink" style="font-size:13px">Dutch</text>
+            <text x="124" y="84" text-anchor="middle" class="t-ink" style="font-size:12px">Fr.</text>
+            <text x="150" y="245" text-anchor="middle" style="font-size:16px">Mercantilist view: one fixed cake</text>
+            <circle cx="440" cy="125" r="95" style="fill:none;stroke:var(--goHi);stroke-width:4;stroke-dasharray:8 8"/>
+            <circle cx="440" cy="125" r="62" style="fill:var(--gold);stroke:var(--ink);stroke-width:4"/>
+            <text x="440" y="122" text-anchor="middle" class="t-ink" style="font-size:15px">cake before</text>
+            <text x="440" y="140" text-anchor="middle" class="t-ink" style="font-size:15px">trade</text>
+            <text x="440" y="45" text-anchor="middle" class="t-go halo" style="font-size:15px">cake after trade</text>
+            <text x="440" y="245" text-anchor="middle" style="font-size:16px">Reality: trade can grow the cake</text>
+          </svg>
+        </figure>
+        <div class="loot">
+          <div class="ex local"><span class="tag">KAMPUNG EXAMPLE</span><p>Pak Mat grows padi, Ah Seng makes cangkul. If they trade, Pak Mat farms faster with a good cangkul and Ah Seng eats well. <b>Both</b> are better off. Nobody had to lose.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD</span><p>Malaysia sells palm oil and chips to China and buys machinery from China. Both economies grew. That's why the zero-sum belief is listed as a criticism.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 1-6 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">1-6</span><h3 class="stroke">7 bugs in the mercantilist game (criticisms)</h3></div>
+      <div class="lvl-body">
+        <div class="g2">
+          <div class="card tile bug"><span class="n">1</span><div><p><b>Gold-only vision.</b> Too much weight on gold and silver, not enough on real goods.</p><p class="lc">You can't eat gold. Rice, houses and medicine are the real stuff.</p></div></div>
+          <div class="card tile bug"><span class="n">2</span><div><p><b>Trade worship.</b> Overrated commerce, looked down on farming and other work.</p><p class="lc">A nation of only traders and no farmers starves.</p></div></div>
+          <div class="card tile bug"><span class="n">3</span><div><p><b>One road to riches.</b> Wrong to think a trade surplus is the <i>only</i> source of prosperity.</p><p class="lc">Skills, technology and factories matter too.</p></div></div>
+          <div class="card tile bug"><span class="n">4</span><div><p><b>Zero-sum thinking.</b> One nation's gain isn't always another's loss.</p><p class="lc">See level 1-5: the cake can grow.</p></div></div>
+          <div class="card tile bug"><span class="n">5</span><div><p><b>Fuzzy “utility” and “value”.</b> Their ideas were vague and abstract.</p><p class="lc">They never clearly explained why things are worth what they are.</p></div></div>
+          <div class="card tile bug"><span class="n">6</span><div><p><b>Weak on capital and interest.</b> Their ideas here were incomplete.</p><p class="lc">They mixed up money (cash) with capital (tools, machines).</p></div></div>
+          <div class="card tile bug"><span class="n">7</span><div><p><b>Narrow-minded.</b> Mostly served one class: merchants.</p><p class="lc">Good for the trading company, not for everyone.</p></div></div>
+          <div class="card tile" style="display:flex;align-items:center;gap:10px"><img class="px" data-s="star" width="40" height="40" alt=""><p><b>Memory trick:</b> <span class="pxf" style="color:var(--gold)">G-T-O-Z-V-C-N</span> → “<b>G</b>old <b>T</b>raders <b>O</b>nly <b>Z</b>ap <b>V</b>illage <b>C</b>ows <b>N</b>ightly”.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 1-7 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">1-7</span><h3 class="stroke">Remastered edition: neo-mercantilism</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="student" alt="Student sprite"><div class="bubble"><span class="who">YOU</span>
+          <p>Adam Smith killed mercantilism in 1776, right? <b>Nope.</b> It kept going after 1776, just upgraded. IPE (international political economy) people call that version <b>neo-mercantilism</b>.</p></div></div>
+        <div class="vs-cards">
+          <div class="card fighter m"><div class="top"><img class="px" data-s="chest" alt=""><div><div class="sub">CLASSIC · before 1776</div><h3 class="stroke">Mercantilism</h3></div></div>
+            <div class="stat"><span class="k">WEALTH =</span><span>The amount of <b>bullion</b> (gold and silver).</span></div>
+            <div class="stat"><span class="k">ERA</span><span>Before <i>Wealth of Nations</i> (1776).</span></div>
+            <div class="stat"><span class="k">GOAL</span><span>Fill the national tabung.</span></div></div>
+          <div class="card fighter p" style="--x:0"><div class="top" style="background:linear-gradient(var(--lag1),var(--lag2))"><img class="px" data-s="blacksmith" alt=""><div><div class="sub">NEO · after 1776 to now</div><h3 class="stroke">Neo-mercantilism</h3></div></div>
+            <div class="stat"><span class="k">WEALTH =</span><span>The nation's <b>productive capacity</b>: factories, skills, technology.</span></div>
+            <div class="stat"><span class="k">ERA</span><span>After 1776, still alive today.</span></div>
+            <div class="stat"><span class="k">GOAL</span><span>Build strong industries, protect them, export a lot.</span></div></div>
+        </div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">MALAYSIA EXAMPLE</span><p><b>Proton (1985).</b> The government put heavy import and excise duties on foreign cars so the national car could grow. That's protecting your productive capacity, the neo-mercantilist move. Malaysia's 2024 National Semiconductor Strategy, which tries to move from packaging chips to designing them, is the same idea.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD</span><p>Post-war <b>Japan</b> and <b>South Korea</b>, then <b>China</b>, grew by protecting and pushing export industries. The US tariffs on China from 2018, and the wider tariffs of 2025 that also hit Malaysia, are neo-mercantilism too.</p></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= WORLD 2 ================= -->
+<section class="world w-green" id="phys">
+  <div class="wrap">
+    <div class="world-banner">
+      <img class="px" data-s="padi" width="80" height="80" alt="">
+      <div>
+        <div class="tag">WORLD 2 · PADI VALLEY · France, 1750 to 1780</div>
+        <h2 class="stroke-lg">Physiocracy</h2>
+        <p>Also called the Agricultural System. Leader: François Quesnay. They're called the founders of economic science, because they tried to build a proper system of how the economy works.</p>
+      </div>
+    </div>
+
+    <!-- 2-1 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">2-1</span><h3 class="stroke">“Rule of Nature”</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="quesnay" alt="Quesnay sprite"><div class="bubble"><span class="who">FRANÇOIS QUESNAY · doctor to King Louis XV</span>
+          <p>I'm a medical doctor. Just like blood circulates through a body, <b>wealth circulates through an economy</b>. And the heart of it all is <b>agriculture</b>.</p>
+          <p>France has followed mercantilism for years: protect the factories, tax the farmers. The countryside is poor and the treasury is in debt. Let's go back to nature.</p></div></div>
+        <div class="g3">
+          <div class="card tile" style="text-align:center"><p class="pxf" style="font-size:28px;color:var(--goHi)">PHYSIS</p><p>Greek: <b>nature</b></p></div>
+          <div class="card tile" style="text-align:center"><p class="pxf" style="font-size:28px;color:var(--gold)">+ KRATOS</p><p>Greek: <b>rule</b> (like demo<b>cracy</b>)</p></div>
+          <div class="card tile" style="text-align:center"><p class="pxf" style="font-size:28px;color:var(--hi)">= RULE OF NATURE</p><p>Let nature's laws run the economy.</p></div>
+        </div>
+        <p style="font-family:var(--f-disp);color:var(--hi);font-size:19px">Quesnay's 4 beliefs</p>
+        <div class="g4">
+          <div class="card tile"><h4><img class="px" data-s="padi" alt="">Farming</h4><p>Agriculture is the origin of wealth.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="landlord" alt="">Property</h4><p>People should own private property.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="scroll" alt="">Hands off</h4><p>No government interference, except to make laws.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="ship" alt="">Free trade</h4><p>Let goods move freely.</p></div>
+        </div>
+        <div class="ex real"><span class="tag">CONCEPT LIST TO MEMORISE</span><p>Their philosophy covers: natural order · net product · circulation of wealth (the Economic Table) · taxation · trade &amp; laissez-faire · value · wages · money &amp; interest.</p></div>
+      </div>
+    </article>
+
+    <!-- 2-2 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">2-2</span><h3 class="stroke">Net product: the crafting recipe</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="quesnay" alt="Quesnay sprite"><div class="bubble"><span class="who">QUESNAY</span>
+          <p>Look at the two recipes below. Only the farm gives you back <b>more than you put in</b>. That extra is the <b>produit net</b> (net product): the <b>gift of nature</b>. The landlord gets it as rent.</p>
+          <p>The workshop just changes the <i>shape</i> of things. Padi becomes a cangkul, but no extra value appears. So we call industry and trade <b>sterile</b>.</p></div></div>
+        <div class="card cut" data-cut="sawah"></div>
+        <div class="craft">
+          <div class="card recipe">
+            <h4><img class="px" data-s="farmer" alt="">Pak Mat's sawah (farm)</h4>
+            <div class="row" aria-label="2 padi plus 1 tool plus land makes 5 padi">
+              <span class="slot"><img class="px" data-s="sack" alt="padi"></span><span class="slot"><img class="px" data-s="sack" alt="padi"></span><span class="slot"><img class="px" data-s="hoe" alt="tool"></span>
+              <span class="op">+</span><span class="slot"><img class="px" data-s="padi" alt="land"></span><span class="op">=</span>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <span class="slot"><img class="px" data-s="sack" alt=""></span><span class="slot"><img class="px" data-s="sack" alt=""></span><span class="slot"><img class="px" data-s="sack" alt=""></span><span class="slot glow"><img class="px" data-s="sack" alt=""></span><span class="slot glow"><img class="px" data-s="sack" alt=""></span>
+            </div>
+            <p class="res plus">In: 3 · Out: 5 · Surplus +2 ✦ net product</p>
+          </div>
+          <div class="card recipe">
+            <h4><img class="px" data-s="blacksmith" alt="">Ah Seng's workshop</h4>
+            <div class="row" aria-label="2 padi as food and raw material makes 2 tools">
+              <span class="slot"><img class="px" data-s="sack" alt="padi"></span><span class="slot"><img class="px" data-s="sack" alt="padi"></span>
+              <span class="op">+</span><span class="slot"><img class="px" data-s="blacksmith" alt="work"></span><span class="op">=</span>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <span class="slot"><img class="px" data-s="hoe" alt=""></span><span class="slot"><img class="px" data-s="hoe" alt=""></span>
+            </div>
+            <p class="res zero">In: 2 · Out: 2 · Surplus 0 → “sterile”</p>
+          </div>
+        </div>
+        <div class="g3">
+          <div class="card tile"><p>Net product = the <b>real revenue</b> of the nation. A bigger net product means a better-off community.</p></div>
+          <div class="card tile"><p>Commerce and industry are just <b>branches of agriculture</b>. They depend on what the farm produces.</p></div>
+          <div class="card tile"><p>This is the first clear idea of an <b>economic surplus</b>, which later economists (Smith, Ricardo, Marx) all built on.</p></div>
+        </div>
+        <div class="ex local"><span class="tag">KAMPUNG EXAMPLE</span><p>Plant one gantang of padi seed in a Kedah sawah, and months later you harvest many gantang. The soil, sun and rain did extra work for free. That's what “gift of nature” means. A tailor who sews baju kurung from RM50 of cloth and sells it for RM50 plus her meals created nothing extra, in Quesnay's eyes.</p></div>
+      </div>
+    </article>
+
+    <!-- 2-3 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">2-3</span><h3 class="stroke">Natural order &amp; laissez-faire</h3></div>
+      <div class="lvl-body">
+        <div class="g2">
+          <div class="card tile"><h4><img class="px" data-s="padi" alt="">Natural order</h4><p>Rules made by <b>God / nature</b> for the welfare of mankind. They let people live together without giving up their important freedoms. Each person has a natural right to enjoy the fruits of their own work, as long as it doesn't hurt others' rights.</p><p class="lc">Like gravity: nobody voted for it, it just works.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="scroll" alt="">Positive law</h4><p>Laws <b>made by humans</b>: parliaments, kings, governments. Physiocrats said good positive laws should simply follow the natural order.</p><p class="lc">Like JPJ traffic rules: people wrote them, and they can be changed.</p></div>
+        </div>
+        <div class="talk"><img class="px" data-s="quesnay" alt="Quesnay sprite"><div class="bubble"><span class="who">QUESNAY</span>
+          <p><b>Laissez-faire</b> means “let it be, let it go”. If everyone chases their own interest, society's interest is served automatically, because the two are the <b>same thing</b>. So the state should step back.</p></div></div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">KAMPUNG EXAMPLE</span><p>Laissez-faire: Pak Mat sells his padi to whoever pays most, at whatever price they agree. No permit, no fixed price, no middleman forced on him.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD · plot twist</span><p>Malaysia's rice sector is the opposite: guaranteed prices for farmers, subsidies, price controls on local rice, and BERNAS holding the rice import rights for decades. A physiocrat would love that Malaysia cares about farmers, but would hate all the control.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2-4 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">2-4</span><h3 class="stroke">Choose your class: Quesnay's 3 classes</h3></div>
+      <div class="lvl-body">
+        <div class="g3">
+          <div class="card cls"><span class="letter" style="background:var(--goHi)">PRODUCTIVE</span><img class="px" data-s="farmer" alt="Farmer sprite"><h4 class="stroke">Pak Mat</h4><p class="who">farmers</p><p>Work the soil, create <b>all</b> the wealth, and pay rent to landlords.</p></div>
+          <div class="card cls"><span class="letter" style="background:var(--gold)">PROPRIETARY</span><img class="px" data-s="landlord" alt="Landlord sprite"><h4 class="stroke">Tok Ngah</h4><p class="who">landlords + the king</p><p>Own the land. Receive the rent, which is the net product.</p></div>
+          <div class="card cls"><span class="letter" style="background:var(--neHi)">STERILE</span><img class="px" data-s="blacksmith" alt="Blacksmith sprite"><h4 class="stroke">Ah Seng</h4><p class="who">everyone else</p><p>Merchants, industrialists, artisans, servants, civil servants, doctors, lawyers, <b>teachers</b>. Useful, but they make no net product.</p></div>
+        </div>
+        <div class="ex local"><span class="tag">MEMORY TRICK · P-P-S</span><p><b>P</b>esawah (productive) · <b>P</b>emilik tanah (proprietary) · <b>S</b>emua yang lain (sterile). Fun fact: by this logic your lecturer is “sterile”. Don't tell them.</p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= TABLEAU ================= -->
+<section class="world w-lag" id="tableau">
+  <div class="wrap">
+    <div class="world-banner">
+      <img class="px" data-s="scroll" width="80" height="80" alt="">
+      <div>
+        <div class="tag">BONUS STAGE · THE MOST IMPORTANT PART</div>
+        <h2 class="stroke-lg">Tableau Économique</h2>
+        <p>Quesnay's Economic Table (1758): how one year's harvest circulates between the 3 classes, like a circular flow. Step through it.</p>
+      </div>
+    </div>
+
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">T-1</span><h3 class="stroke">Watch, then play: one year in Sekinchan</h3></div>
+      <div class="lvl-body">
+        <div class="card cut" data-cut="tableau"></div>
+        <div class="card tab-wrap" style="background:var(--sunken)">
+          <div style="overflow-x:auto">
+          <svg id="tab" viewBox="0 0 640 450" role="img" aria-label="Circular flow between farmers, landlords and artisans">
+            <defs>
+              <marker id="mk-money" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--gold)"/></marker>
+              <marker id="mk-padi" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--goHi)"/></marker>
+              <marker id="mk-tool" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--inHi)"/></marker>
+            </defs>
+            <path id="LF1" class="flow" d="M205 150 Q120 190 100 282"/>
+            <path id="LF2" class="flow" d="M170 282 Q200 210 250 156"/>
+            <path id="LA1" class="flow" d="M435 150 Q520 190 540 282"/>
+            <path id="LA2" class="flow" d="M470 282 Q440 210 390 156"/>
+            <path id="FA1" class="flow" d="M276 330 L364 330"/>
+            <path id="FA2" class="flow" d="M364 395 L276 395"/>
+            <text id="lLF1" class="flab halo" x="138" y="196" text-anchor="end"></text>
+            <text id="lLF2" class="flab halo" x="214" y="226" text-anchor="start"></text>
+            <text id="lLA1" class="flab halo" x="502" y="196" text-anchor="start"></text>
+            <text id="lLA2" class="flab halo" x="426" y="226" text-anchor="end"></text>
+            <text id="lFA1" class="flab halo" x="320" y="318" text-anchor="middle"></text>
+            <text id="lFA2" class="flab halo" x="320" y="422" text-anchor="middle"></text>
+            <g id="nodes"></g>
+          </svg>
+          </div>
+          <div class="legend">
+            <span><img class="px" data-s="sack" alt="">padi (farm goods)</span>
+            <span><img class="px" data-s="hoe" alt="">tools (made goods)</span>
+            <span><img class="px" data-s="coin" alt="">RM (money)</span>
+            <span class="pxf" style="color:var(--low)">1 item = 1 milliard livres in Quesnay's original</span>
+          </div>
+          <div class="card narr" id="tabPlay" aria-live="polite"><span class="pill" style="background:var(--goHi)">YOUR TURN · make the trades</span><h4 id="nT" class="stroke" style="margin-top:8px"></h4><p id="nP"></p>
+            <div class="opts" id="tOpts"></div><div class="fb" id="tFb"></div>
+            <div class="qnav"><span class="score" id="tScore">Mistakes: 0</span><span class="row"><button class="slab" id="tReset" type="button">Restart year</button><button class="slab go" id="tNext" type="button" hidden>Next step ▶</button></span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">T-2</span><h3 class="stroke">The same thing as an input-output table</h3></div>
+      <div class="lvl-body">
+        <p>Each cell = how much of the <b>row</b> sector's output gets used by the <b>column</b> sector. Read the Agriculture row: 5 made → 2 kept as seed and food, 2 sold to industry as raw material, 1 eaten by landlords.</p>
+        <div class="card tbl" style="background:var(--sunken)">
+          <table>
+            <thead><tr><th>From ↓ / Used by →</th><th>Agriculture (Pak Mat)</th><th>Industry (Ah Seng)</th><th>Final demand (Tok Ngah)</th><th>Total output</th></tr></thead>
+            <tbody>
+              <tr><td>Agriculture</td><td>2</td><td>2</td><td>1</td><td class="tot">5</td></tr>
+              <tr><td>Industry</td><td>1</td><td>0</td><td>1</td><td class="tot">2</td></tr>
+              <tr><td>Rent = net product</td><td class="hot">2</td><td>0</td><td>–</td><td class="tot">2</td></tr>
+              <tr><td><b>Total input</b></td><td class="tot">5</td><td class="tot">2</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="g2">
+          <div class="card tile"><h4><img class="px" data-s="landlord" alt="">Landlords MUST spend</h4><p>Quesnay assumes landlords spend the whole net product. That 2 of rent is the <b>final demand</b> that keeps the cycle going. The level of final demand decides how wealthy society is.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="chest" alt="">What if they hoard?</h4><p>If Tok Ngah hides the RM2 under his bantal, Pak Mat sells less padi and Ah Seng gets fewer orders. Less goes back to the farms, and the economy shrinks year after year.</p></div>
+        </div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">MALAYSIA EXAMPLE</span><p>The Department of Statistics Malaysia (DOSM) publishes <b>Input-Output Tables</b> for the Malaysian economy, showing how sectors like palm oil, manufacturing and services buy from each other. Same idea as Quesnay's, with about 100 sectors instead of 3.</p></div>
+          <div class="ex real"><span class="tag">LEGACY</span><p>The Tableau inspired <b>Marx's</b> reproduction schemes, <b>Walras's</b> general equilibrium, and <b>Leontief's</b> input-output economics (Nobel Prize 1973). It's the ancestor of national income accounting (GDP) and mathematical economics.</p></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= WORLD 2 continued ================= -->
+<section class="world w-green">
+  <div class="wrap">
+    <!-- 2-5 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">2-5</span><h3 class="stroke">The single tax</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="quesnay" alt="Quesnay sprite"><div class="bubble"><span class="who">QUESNAY</span>
+          <p>Only land makes a surplus, so only land rent can really pay tax. Scrap all the other taxes and charge <b>one tax on the rental value of land</b>.</p></div></div>
+        <div class="g2">
+          <div class="card tile"><h4><img class="px" data-s="star" alt="">Why they liked it</h4><ul style="margin:0;padding-left:20px"><li>Easy to impose: land can't hide or run away</li><li>Predictable</li><li>Lowest cost to collect</li><li>Landlords and society both better off</li></ul></div>
+          <div class="card tile" style="background:linear-gradient(#5a2a40,#46213a)"><h4><img class="px" data-s="slime" alt="">What went wrong</h4><ul style="margin:0;padding-left:20px"><li>The tax came out of rents, which cut what landlords and farmers could invest</li><li>Less demand for farm goods, so a smaller net product</li><li>Not enough to pay for the government</li><li>The state borrowed more, which led to debt problems</li></ul></div>
+        </div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">MALAYSIA EXAMPLE</span><p>Malaysia does tax land: <b>cukai tanah</b> (quit rent) paid yearly to the state, and <b>cukai pintu</b> (assessment rates) to the local council. But they're small next to income tax, SST and petroleum money. Land tax alone could never fund a modern government, which proves the physiocrats' problem.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD</span><p>The American economist <b>Henry George</b> revived the idea in <i>Progress and Poverty</i> (1879), and “single tax” clubs spread worldwide. Some places use land value taxes today, such as Estonia, but always alongside other taxes.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2-6 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">2-6</span><h3 class="stroke">Side quests: other physiocrat ideas</h3></div>
+      <div class="lvl-body">
+        <div class="g2">
+          <div class="card tile"><h4><img class="px" data-s="coin" alt="">Interest</h4><p>Money and capital are different. Capital comes from <b>saving</b>, so interest on it is fair. Interest on <b>farm loans</b> is fine because those loans are productive.</p><p class="lc">Local: Agrobank lending to farmers to buy a tractor is the kind of loan they approved.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="student" alt="">Population</h4><p>A big population is good: more people → more consumption → more production → more wealth.</p><p class="lc">Like a busy pasar tani: more shoppers, more farmers come to sell.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="tree" alt="">Private property</h4><p>Property is a <b>tree</b>. Society's institutions are its branches. Landlords should get <b>2/5</b> of the surplus, because they made the land ready to farm and gave the farmer funds.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="ship" alt="">Foreign trade</h4><p>Trade makes <b>no real wealth</b>, but they weren't against it. Trade only what you <b>can't produce</b>, or what's <b>extra</b>. Still: free trade, minimum state interference. They blamed France's poverty on government meddling.</p><p class="lc">Local: Malaysia can't grow wheat, so it imports nearly all of it (yes, your roti canai). It exports extra palm oil. That's the physiocrat trade rule.</p></div>
+        </div>
+        <div class="ex real"><span class="tag">WEALTH ≠ MONEY</span><p>For physiocrats, wealth is <b>physical stuff</b>, real goods. Money is only a medium of exchange. Welfare comes from <b>consuming</b> real goods and services. Compare with mercantilists: for them, money (gold) <i>was</i> the wealth.</p></div>
+      </div>
+    </article>
+
+    <!-- 2-7 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">2-7</span><h3 class="stroke">Achievements unlocked &amp; flaws</h3></div>
+      <div class="lvl-body">
+        <div class="g4">
+          <div class="card tile"><h4><img class="px" data-s="star" alt="">Science</h4><p>Put economics on a <b>scientific</b> basis.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="star" alt="">Surplus</h4><p>The <b>net product</b> idea.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="star" alt="">Capital</h4><p>Showed the true nature of <b>capital</b> as a factor of production.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="star" alt="">Tax</h4><p>Big contribution to the theory of <b>taxation</b>.</p></div>
+        </div>
+        <div class="g3">
+          <div class="card tile"><p>Other features: they wanted <b>capital accumulation</b> and were against spending on <b>luxury goods</b>.</p></div>
+          <div class="card tile"><p>The economy is <b>inclusive</b>: wealth circulates from one sector to another.</p></div>
+          <div class="card tile"><p>The first school to analyse <b>distribution</b>: who gets what share.</p></div>
+        </div>
+        <div class="ex warn"><span class="tag">THEIR BIG FLAW</span><p>Calling industry “sterile” is wrong. <b>Singapore</b> has almost no farmland and is one of the richest countries on earth. A chip from a Penang factory is worth far more than the sand and metal in it. Adam Smith later fixed this: labour in industry creates value too.</p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section class="world w-orc" id="compare">
+  <div class="wrap">
+    <div class="world-banner">
+      <img class="px" data-s="star" width="80" height="80" alt="">
+      <div>
+        <div class="tag">CHARACTER SELECT</div>
+        <h2 class="stroke-lg">Mercantilists VS Physiocrats</h2>
+        <p>The one table to remember for the exam.</p>
+      </div>
+    </div>
+    <div class="vs-cards">
+      <div class="card fighter m"><div class="top"><img class="px" data-s="mun" alt=""><div><div class="sub">~1500 to 1776 · England, Spain, Portugal, Netherlands…</div><h3 class="stroke">Mercantilists</h3></div></div>
+        <div class="stat"><span class="k">WEALTH IS</span><span>Gold and silver (bullion)</span></div>
+        <div class="stat"><span class="k">HERO SECTOR</span><span>Foreign trade / commerce</span></div>
+        <div class="stat"><span class="k">GOV ROLE</span><span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i></span>Heavy: tariffs, colonies, monopolies</span></div>
+        <div class="stat"><span class="k">TRADE</span><span>Export more than you import; protectionism</span></div>
+        <div class="stat"><span class="k">WAGES</span><span>Keep them low to export cheaply</span></div>
+        <div class="stat"><span class="k">SERVES</span><span>The merchant class</span></div>
+        <div class="stat"><span class="k">WORLD VIEW</span><span>Zero-sum: my gain = your loss</span></div>
+        <div class="stat"><span class="k">FACE</span><span>Thomas Mun, <i>England's Treasure by Forraign Trade</i></span></div>
+      </div>
+      <div class="card fighter p"><div class="top"><img class="px" data-s="quesnay" alt=""><div><div class="sub">1750 to 1780 · France</div><h3 class="stroke">Physiocrats</h3></div></div>
+        <div class="stat"><span class="k">WEALTH IS</span><span>Real goods from the land</span></div>
+        <div class="stat"><span class="k">HERO SECTOR</span><span>Agriculture (the only productive one)</span></div>
+        <div class="stat"><span class="k">GOV ROLE</span><span><span class="pips"><i class="f"></i><i></i><i></i></span>Minimal: laissez-faire, laws only</span></div>
+        <div class="stat"><span class="k">TRADE</span><span>Free trade; trade is sterile anyway</span></div>
+        <div class="stat"><span class="k">TAX</span><span>One single tax on land rent</span></div>
+        <div class="stat"><span class="k">SERVES</span><span>Landowners and farmers</span></div>
+        <div class="stat"><span class="k">WORLD VIEW</span><span>Natural order; wealth circulates</span></div>
+        <div class="stat"><span class="k">FACE</span><span>François Quesnay, <i>Tableau Économique</i></span></div>
+      </div>
+    </div>
+    <div class="card cheat" style="margin-top:18px">
+      <h3 class="stroke">Power-ups (memory tricks)</h3>
+      <div class="g2">
+        <div class="sunk power"><span class="pu">M</span><p><b>M</b>ercantilism = <b>M</b>erchants + <b>M</b>etal + <b>M</b>ore exports.</p></div>
+        <div class="sunk power"><span class="pu">P</span><p><b>Physio</b> = physis = nature. Physiocrats = nature people = farm people.</p></div>
+        <div class="sunk power"><span class="pu">5-2-2-1</span><p>Tableau: <b>5</b> padi made · <b>2</b> kept · <b>2</b> to artisans · <b>1</b> to landlords. Rent <b>2</b> = net product.</p></div>
+        <div class="sunk power"><span class="pu">P-P-S</span><p>Pesawah, Pemilik tanah, Semua yang lain = Productive, Proprietary, Sterile.</p></div>
+        <div class="sunk power"><span class="pu">NEO</span><p>Neo-mercantilism: wealth = <b>productive capacity</b>, not bullion. Think Proton, Korea, chip strategy.</p></div>
+        <div class="sunk power"><span class="pu">1-TAX</span><p>Single tax = tax land rent only. Simple, but not enough money, so debt.</p></div>
+      </div>
+    </div>
+    <div class="ex warn" style="margin-top:18px"><span class="tag">PATCH NOTES · 2 BUGS IN YOUR SLIDES</span>
+      <ul>
+        <li>Quesnay's dates are <b>1694–1774</b>, not 1694–1744. He published the Tableau in 1758, so he couldn't have died in 1744.</li>
+        <li>The summary slide says the physiocrats “lasted for three centuries”. Physiocracy lasted about <b>three decades</b> (1750s to 1780s). Three centuries describes mercantilism. Use your slides' wording if your lecturer marks by it, but know the real fact.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOSS ================= -->
+<section class="world w-bub" id="boss">
+  <div class="wrap">
+    <div class="world-banner">
+      <img class="px" data-s="slime" width="80" height="80" alt="">
+      <div>
+        <div class="tag">FINAL BOSS</div>
+        <h2 class="stroke-lg">Si Peperiksaan</h2>
+        <p>Every right answer hits the exam slime. Wrong answers show you why.</p>
+      </div>
+    </div>
+    <div class="card boss">
+      <div class="boss-top">
+        <img class="px bob" data-s="slime" alt="Exam slime boss">
+        <div class="hp"><div class="lbl"><span>SI PEPERIKSAAN</span><span id="hpTxt">HP 10/10</span></div><div class="bar"><i id="hpBar"></i></div></div>
+      </div>
+      <div class="sunk qbox">
+        <div class="qnav" style="margin-top:0"><span class="score" id="qNo">Q1 / 10</span><span class="score" id="qScore">Hits: 0</span></div>
+        <p class="q" id="qText" style="margin-top:8px"></p>
+        <div class="opts" id="qOpts"></div>
+        <div class="fb" id="qFb"></div>
+        <div class="qnav"><button class="slab" id="qRestart" type="button">Restart</button><button class="slab go" id="qNext" type="button" disabled>Next question ▶</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><p style="margin-bottom:8px"><a class="slab sm" href="../">◀ Back to all chapters</a></p>Made from your Chapter 2 slides (Mercantilism &amp; Physiocracy). Pixel art drawn in code; LihFolk Ink &amp; Candy style.</footer>
+
+<script>
+(function(){
+const PAL={k:"#160F2B",w:"#FFFFFF",c:"#ECE9FA",y:"#FFD24A",o:"#FFB224",O:"#B06B00",b:"#A0682F",d:"#6B4220",s:"#F5C9A0",S:"#D99A6C",g:"#25C773",G:"#7BF5A6",h:"#12804A",u:"#3D93F0",U:"#7CC8FF",r:"#EE3D66",R:"#9A1838",p:"#9257F2",P:"#CF9BFF",n:"#2D2852",q:"#3a2a1c",x:"#9C94DB",X:"#6E66B3",t:"#F2CE6B",T:"#C9962E"};
+function person(o){
+  const R=["................","................","................","................",
+  "....kkkkkkkk....","....kssssssk....","....kskssksk....","....ksskkssk....",".....kssssk.....",
+  "....kAAAAAAk....","...kAAAAAAAAk...","..ksAAAAAAAAsk..","..ksAAAAAAAAsk..",
+  "...kBBBBBBBBk...","....kBBkkBBk....","....kkk..kkk...."].map(r=>r.split(""));
+  for(const r of R)for(let i=0;i<16;i++){if(r[i]==="A")r[i]=o.A;if(r[i]==="B")r[i]=o.B}
+  if(o.hat)o.hat.forEach((row,i)=>{if(row)R[i]=row.padEnd(16,".").split("")});
+  if(o.px)o.px.forEach(([y,x,c])=>{R[y][x]=c});
+  return R.map(r=>r.join(""));
+}
+const S={
+coin:["................",".....kkkkkk.....","...kkyyyyyykk...","..kyywwyyyyyok..","..kywyyyyyyyok..",".kyywyykkyyyyok.",".kyyyykyykyyyok.",".kyyyykyyyyyyok.",".kyyyyykkyyyyok.",".kyyyyyyykyyyok.",".kyyyykyykyyyok.","..kyyyykkyyyok..","..kyyyyyyyyook..","...kkooooookk...",".....kkkkkk.....","................"],
+chest:["................","....ky.yyk.yk...","...kkkkkkkkkk...","..kbbbbbbbbbbk..",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kkkkkkyykkkkkk.",".kbbbbbkykbbbbk.",".kbbbbbbkbbbbbk.",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kbbbbbbbbbbbbk.",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kkkkkkkkkkkkkk.","................"],
+ship:[".......krr......",".......krrrr....",".......k........","......kwk.......",".....kwwwk......",".....kwwwwk.....","....kwwwwwwk....","....kwwwwwwwk...","...kkkkkkkkkkk..",".......k........",".kkkkkkkkkkkkkk.",".kbbbbbbbbbbbbk.","..kbbbbbbbbbbk..","...kddddddddk...","UUUUkkkkkkkkUUUU","uUUuuUUuuUUuuUUu"],
+sack:["................","......kkkk......",".....kttttk.....","......kTTk......",".....kttttk.....","....kttttttk....","...kttttttttk...","..kttwtttttttk..","..ktwttttttttk..","..kttttttttttk..","..ktttttttttTk..","..kttttttttTTk..","...kttttttTTk...","....kkkkkkkk....","................","................"],
+padi:["................","..t.....t....t..",".ktk...ktk..ktk.","..tk....tk...tk.","..t.k...t.k..t.k","...tk....tk...tk","....h....h....h.","....h...h....h..",".....h..h...h...",".....h..h..h....","......h.h.h.....","......hhhhh.....",".......hgh......","..uuuuuuuuuuuu..",".uUUuuUUuuUUuuu.","................"],
+hoe:["................",".kkkkkkk........",".kxxxxxxk.......",".kxwwxxxxk......",".kxxxxxxXk......","..kkkkkkkk......","......kddk......",".......kddk.....","........kddk....",".........kddk...","..........kddk..","...........kddk.","............kdk.",".............k..","................","................"],
+scroll:["................","..kkkkkkkkkkk...",".kccccccccccck..",".kckkkkkkkkcck..",".kccccccccccck..",".kckkkkkkkccck..",".kccccccccccck..",".kckkkkkkkkcck..",".kccccccccccck..",".kckkkkkccccck..",".kccccccccccck..","..kccccccccccck.","...kkkkkkkkkkk..","................","................","................"],
+star:["................",".......kk.......","......kyyk......","......kyyk......",".....kyyyyk.....","kkkkkkywyyykkkkk","kyyyyywyyyyyyyok",".kyyyyyyyyyyyok.","..kyyyyyyyyyok..","...kyyyyyyyyk...","...kyyyyyyyok...","..kyyyykkyyyok..","..kyyok..kyyok..",".kyok......kyok.",".kkk........kkk.","................"],
+tree:["................",".....kkkkkk.....","...kkGGgGGgkk...","..kGGgGGgGGggk..",".kGgGGgGGGgGggk.",".kGGgGggGGgGGgk.",".kgGGgGGgGgGggk.","..kggGgggGggkk..","...kkkkbbkkkk...",".......bbk......","...kk..bbk.kk...","....kbkbbkbk....","......kbbk......","......kbbk......",".....kbbbbk.....","....kkkkkkkk...."],
+slime:["................","................","......kkkk......","....kkPPPPkk....","...kPPPPPPPPk...","..kPPwwPPwwPPk..","..kPkkkPPkkkPk..","..kPkwkPPkwkPk..",".kPPPPPPPPPPPPk.",".kPPPPkkkkPPPPk.",".kPPPkwPPwkPPPk.",".kpPPPPPPPPPPpk.",".kppppppppppppk.","..kkkkkkkkkkkk..","................","................"],
+oil:["................","....kkkkkkkk....","...kyyyyyyyyk...","...kkkkkkkkkk...","...kooooooook...","...koowyoooOk...","...kooooooook...","...kkkkkkkkkk...","...kooooooook...","...kooooooOOk...","...kooooooook...","...kkkkkkkkkk...","...kooooooook...","...kOOOOOOOOk...","....kkkkkkkk....","................"],
+chip:["................","....x.x.x.x.....","....x.x.x.x.....","..kkkkkkkkkkk...","xxknnnnnnnnnkxx.","..knUUUUUUUnk...","xxknUkkkkkUnkxx.","..knUkGGGkUnk...","xxknUkkkkkUnkxx.","..knUUUUUUUnk...","xxknnnnnnnnnkxx.","..kkkkkkkkkkk...","....x.x.x.x.....","....x.x.x.x.....","................","................"],
+farmer:person({A:"u",B:"b",hat:[".......kk.......","......kttk......","....kkttttkk....","..kkttttttttkk..",".kkkkkkkkkkkkkk."]}),
+landlord:person({A:"p",B:"y",hat:["","....kkkkkkkk....","....kkkkkkkk....","....kkkkkkkk....","....kkkkkkkk...."]}),
+mun:person({A:"q",B:"q",hat:[".....kkkkkk.....",".....kqqqqk.....",".....kqqqqk.....","...kkkkkkkkkk..."],px:[[9,4,"w"],[9,5,"w"],[9,6,"w"],[9,7,"w"],[9,8,"w"],[9,9,"w"],[9,10,"w"],[9,11,"w"],[9,3,"k"],[9,12,"k"]]}),
+quesnay:person({A:"r",B:"R",hat:["","",".....kkkkkk.....","....kcccccck....","...kcccccccck..."],px:[[5,3,"c"],[6,3,"c"],[7,3,"c"],[8,3,"c"],[5,12,"c"],[6,12,"c"],[7,12,"c"],[8,12,"c"],[8,4,"c"],[8,11,"c"],[9,7,"w"],[9,8,"w"],[10,7,"w"],[10,8,"w"]]}),
+blacksmith:person({A:"w",B:"u",hat:["","","","","....krrrrrrk...."],px:[[7,12,"k"],[7,13,"k"],[7,14,"k"],[8,12,"x"],[8,13,"x"],[8,14,"x"],[9,13,"d"],[10,13,"d"],[11,14,"k"],[12,4,"b"],[12,5,"b"],[12,6,"b"],[12,7,"b"],[12,8,"b"],[12,9,"b"],[12,10,"b"],[12,11,"b"]]}),
+student:person({A:"w",B:"h",hat:["","","....kkkkkkk.....","...kuuuuuuuk....","...kkkkkkkkkkk.."]})
+};
+const cache={};
+function url(name,scale=4){
+  const key=name+scale; if(cache[key])return cache[key];
+  const rows=S[name]; if(!rows)return "";
+  const c=document.createElement("canvas"); c.width=16*scale; c.height=16*scale;
+  const x=c.getContext("2d");
+  rows.forEach((row,yy)=>{row.padEnd(16,".").slice(0,16).split("").forEach((ch,xx)=>{if(ch!=="."&&PAL[ch]){x.fillStyle=PAL[ch];x.fillRect(xx*scale,yy*scale,scale,scale)}})});
+  return cache[key]=c.toDataURL();
+}
+document.querySelectorAll("img[data-s]").forEach(i=>{i.src=url(i.dataset.s)});
+
+/* XP bar */
+const xp=document.getElementById("xp");
+function onScroll(){const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);xp.style.width=Math.min(100,Math.max(0,p*100))+"%"}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* Tableau */
+const NS="http://www.w3.org/2000/svg";
+const N={
+ F:{x:20,y:282,w:256,h:156,sprite:"farmer",name:"Pak Mat",sub:"farmers · productive",slots:5},
+ L:{x:195,y:14,w:250,h:136,sprite:"landlord",name:"Tok Ngah",sub:"landlords + king",slots:3},
+ A:{x:364,y:282,w:256,h:156,sprite:"blacksmith",name:"Ah Seng",sub:"artisans · sterile",slots:5}
+};
+const IMG={a:"sack",i:"hoe",m:"coin"};
+const steps=[
+ {t:"Start of the year",p:"Harvest is in: Pak Mat's farm made <b>5 padi</b>. Tok Ngah holds <b>RM2</b>, the rent Pak Mat paid him. Ah Seng has <b>2 tools</b> he made last year.",F:"aaaaa",L:"mm",A:"ii",fl:{}},
+ {t:"Step 1 · The landlord goes shopping",p:"Tok Ngah spends his rent: <b>RM1</b> on padi from Pak Mat (food) and <b>RM1</b> on a tool from Ah Seng. Landlords must spend, because their spending starts the whole flow.",F:"aaaam",L:"ai",A:"im",fl:{LF1:["money","RM1"],LF2:["padi","1 padi"],LA1:["money","RM1"],LA2:["tool","1 tool"]}},
+ {t:"Step 2 · The farmer buys tools",p:"Pak Mat uses that <b>RM1</b> to buy a cangkul from Ah Seng. Farms need tools from the sterile class.",F:"aaaai",L:"ai",A:"mm",fl:{FA1:["money","RM1"],FA2:["tool","1 tool"]}},
+ {t:"Step 3 · The artisan buys raw materials",p:"Ah Seng now has <b>RM2</b>. He buys <b>2 padi</b> from Pak Mat as raw material and food for next year's work.",F:"aaimm",L:"ai",A:"aa",fl:{FA1:["padi","2 padi"],FA2:["money","RM2"]}},
+ {t:"Step 4 · Rent, harvest, repeat",p:"Pak Mat pays <b>RM2 rent</b> to Tok Ngah. He plants 2 padi with 1 tool on the land, and the land gives back <b>5 padi</b>. Ah Seng turns 2 padi into 2 tools. We're back at the start. The <b>2 extra</b> that become rent is the <b>net product</b>, nature's surplus.",F:"aaaaa",L:"mm",A:"ii",fl:{LF2:["money","RM2 rent"]}}
+];
+const nodesG=document.getElementById("nodes");
+const slotRefs={};
+function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+for(const id in N){
+  const n=N[id];const g=mk("g",{},nodesG);
+  mk("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:14,style:"fill:var(--raised);stroke:var(--ink);stroke-width:4"},g);
+  mk("rect",{x:n.x+12,y:n.y+12,width:56,height:56,rx:10,style:"fill:var(--sunken);stroke:var(--ink);stroke-width:3"},g);
+  mk("image",{href:url(n.sprite),x:n.x+16,y:n.y+16,width:48,height:48},g);
+  const t=mk("text",{x:n.x+80,y:n.y+38,style:"font-size:20px"},g);t.textContent=n.name;
+  const s=mk("text",{x:n.x+80,y:n.y+60,class:"t-low",style:"font-size:14px"},g);s.textContent=n.sub;
+  slotRefs[id]=[];
+  const sy=n.y+(id==="L"?82:94);
+  for(let i=0;i<n.slots;i++){
+    const sx=n.x+16+i*46;
+    mk("rect",{x:sx,y:sy,width:40,height:40,rx:8,style:"fill:var(--sunken);stroke:var(--ink);stroke-width:3"},g);
+    const im=mk("image",{x:sx+4,y:sy+4,width:32,height:32},g);
+    slotRefs[id].push(im);
+  }
+}
+const flows=["LF1","LF2","LA1","LA2","FA1","FA2"];
+function sortInv(str){return str.split("").sort((a,b)=>"aim".indexOf(a)-"aim".indexOf(b))}
+function show(i){
+  const s=steps[i];
+  for(const id in N){const inv=sortInv(s[id]);slotRefs[id].forEach((im,k)=>{const it=inv[k];if(it){im.setAttribute("href",url(IMG[it]))}else{im.removeAttribute("href")}})}
+  flows.forEach(f=>{const p=document.getElementById(f),l=document.getElementById("l"+f);const d=s.fl[f];
+    p.setAttribute("class","flow"+(d?" on "+d[0]:""));
+    if(d){p.setAttribute("marker-end","url(#mk-"+d[0]+")");l.textContent=d[1];l.setAttribute("class","flab halo on "+(d[0]==="money"?"t-gold":d[0]==="padi"?"t-go":""))}
+    else{p.removeAttribute("marker-end");l.setAttribute("class","flab halo")}
+  });
+}
+
+/* Tableau: play it yourself */
+const PLAY=[
+ {q:"Tok Ngah is holding RM2 of rent. What happens first?",o:[["Tok Ngah spends it: RM1 on padi from Pak Mat, RM1 on a tool from Ah Seng",1],["Tok Ngah hides the RM2 under his bantal",0,"If landlords hoard, nobody gets paid and the economy shrinks. Quesnay says landlords must spend the net product."],["Pak Mat pays Tok Ngah more rent",0,"Rent is paid at the END of the year. Someone has to start spending first."]]},
+ {q:"Pak Mat now has RM1 and must get ready for next season. What does he buy?",o:[["A cangkul from Ah Seng's shop",1],["Padi from Tok Ngah",0,"Landlords don't grow padi. Farmers do."],["Gold to keep in his tabung",0,"That's the mercantilist habit. For physiocrats, money must keep circulating."]]},
+ {q:"Ah Seng has RM2 but no raw materials. What does he do?",o:[["Buy 2 padi from Pak Mat",1],["Buy tools from Tok Ngah",0,"Tok Ngah only owns land. Ah Seng needs farm goods as raw material."],["Pay rent to Tok Ngah",0,"In the Tableau only farmers pay rent for land."]]},
+ {q:"End of the year. Pak Mat has 2 padi, 1 tool and RM2. What now?",o:[["Pay RM2 rent to Tok Ngah, then plant: the land turns 2 padi + 1 tool into 5 padi",1],["Spend the RM2 on a luxury watch",0,"Physiocrats were against luxury spending, and that RM2 is the landlord's rent."],["Plant and get back exactly 3 padi",0,"Then there would be no net product. The land gives back more than you put in: 5."]]}
+];
+const tOpts=document.getElementById("tOpts"),tFb=document.getElementById("tFb"),tNext=document.getElementById("tNext"),tScore=document.getElementById("tScore"),nT=document.getElementById("nT"),nP=document.getElementById("nP");
+let ps=0,miss=0,solved=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function renderPlay(){
+  solved=false;show(ps);tFb.className="fb";tFb.innerHTML="";tNext.hidden=true;tOpts.innerHTML="";
+  if(ps>=PLAY.length){nT.textContent="Year complete!";nP.innerHTML="Everyone is back where they started, and the land made <b>2 extra</b>: the net product, paid as rent. You made <b>"+miss+"</b> mistake"+(miss===1?"":"s")+".";return}
+  nT.textContent="Step "+(ps+1)+" of 4";nP.textContent=PLAY[ps].q;
+  shuffle([...PLAY[ps].o]).forEach(o=>{const b=document.createElement("button");b.type="button";b.className="slab";b.textContent=o[0];b.onclick=()=>choose(o,b);tOpts.appendChild(b)});
+}
+function choose(o,b){
+  if(solved)return;
+  if(o[1]){solved=true;[...tOpts.children].forEach(x=>{if(x!==b)x.disabled=true});b.classList.add("go");show(ps+1);
+    tFb.className="fb ok";tFb.innerHTML="<b>✓ CORRECT.</b> "+steps[ps+1].p;tNext.hidden=false;tNext.textContent=ps===PLAY.length-1?"Finish the year ▶":"Next step ▶"}
+  else{miss++;b.classList.add("dg");b.disabled=true;tFb.className="fb no";tFb.innerHTML="<b>! NOT QUITE.</b> "+o[2];tScore.textContent="Mistakes: "+miss}
+}
+tNext.onclick=()=>{ps++;renderPlay()};
+document.getElementById("tReset").onclick=()=>{ps=0;miss=0;tScore.textContent="Mistakes: 0";renderPlay()};
+renderPlay();
+
+/* Cutscene engine */
+const NAR=["NARRATOR","scroll"];
+const say=(w,s,t)=>[w,s,t];
+const CUTS={
+ port:{title:"Port Klang: money in, money out",len:"34 SEC",bg:"bg-port",
+  actors:{chest:{s:"chest",x:12,y:35,w:9},oil:{s:"oil",x:22,y:40,w:6},chip:{s:"chip",x:29,y:40,w:6},ship1:{s:"ship",x:-12,y:57,w:15},ship2:{s:"ship",x:112,y:57,w:15},mun:{s:"mun",x:84,y:30,w:12,h:1},you:{s:"student",x:67,y:30,w:12,h:1}},
+  beats:[
+   {d:3500,say:say(...NAR,"Port Klang, Selangor: Malaysia's busiest port. Watch what goes out and what comes in."),ops:[["banner","PORT KLANG",3000],["text","tb",12,21,"TABUNG NEGARA","sm"]]},
+   {d:3200,say:say(...NAR,"A ship docks. We load it with palm oil and computer chips."),ops:[["move","ship1",45,57,1800]]},
+   {d:3200,say:say(...NAR,"These are EXPORTS: things we sell to other countries."),ops:[["fly","oil","oil",[45,50],900,2,350],["fly","chip","chip",[45,50],900,2,350,200]]},
+   {d:3800,say:say(...NAR,"Foreign buyers pay us. Money flows IN."),ops:[["move","ship1",116,57,2000],["fly","coin",[95,28],"chest",900,5,260,500]],at:[[1600,["text","amt",12,11,"+RM500","gold"]]]},
+   {d:3300,say:say(...NAR,"Another ship arrives with wheat (yes, for your roti canai) and machines."),ops:[["move","ship2",50,57,1800]]},
+   {d:3800,say:say(...NAR,"These are IMPORTS: we pay for them. Money flows OUT."),ops:[["fly","sack",[50,50],[24,40],900,2,350],["fly","coin","chest",[50,48],900,3,280,500]],at:[[1400,["text","amt",12,11,"−RM300","red"]]]},
+   {d:3800,say:say(...NAR,"Exports RM500 − imports RM300 = RM200 stays in the tabung."),ops:[["move","ship2",-16,57,2000],["text","amt",12,11,"+RM200","gold"],["glow","chest"],["banner","TRADE SURPLUS +RM200",3400]]},
+   {d:4500,say:say("THOMAS MUN","mun","That gold IS our wealth! Export more, import less, keep filling the tabung."),ops:[["show","mun"]]},
+   {d:5000,say:say("YOU","student","Malaysia still reports its trade balance every month. But now we know real wealth is what we can make, not the pile of gold."),ops:[["show","you"]]}
+  ]},
+ sawah:{title:"A padi field in Kedah",len:"31 SEC",bg:"bg-sawah",
+  actors:{farmer:{s:"farmer",x:14,y:42,w:11},p1:{s:"padi",x:44,y:40,w:8,h:1},p2:{s:"padi",x:53,y:40,w:8,h:1},p3:{s:"padi",x:62,y:40,w:8,h:1},p4:{s:"padi",x:71,y:40,w:8,h:1},p5:{s:"padi",x:80,y:40,w:8,h:1},
+   s1:{s:"sack",x:44,y:52,w:7,h:1},s2:{s:"sack",x:53,y:52,w:7,h:1},s3:{s:"sack",x:62,y:52,w:7,h:1},s4:{s:"sack",x:71,y:52,w:7,h:1},s5:{s:"sack",x:80,y:52,w:7,h:1},
+   smith:{s:"blacksmith",x:18,y:42,w:11,h:1},h1:{s:"hoe",x:62,y:44,w:8,h:1},h2:{s:"hoe",x:72,y:44,w:8,h:1},quesnay:{s:"quesnay",x:89,y:22,w:10,h:1}},
+  beats:[
+   {d:3500,say:say(...NAR,"Kedah, the rice bowl of Malaysia. Meet Pak Mat, a padi farmer."),ops:[["banner","SAWAH PADI, KEDAH",3000]]},
+   {d:3500,say:say("PAK MAT","farmer","I put in 2 sacks (seed, and food for me while I work) and 1 cangkul."),ops:[["fly","sack","farmer",[60,42],900,2,350],["fly","hoe","farmer",[60,42],900,1,0,800],["text","in",14,23,"IN: 3","gold"]]},
+   {d:4000,say:say("QUESNAY","quesnay","Now the soil, the sun and the rain do extra work. For free."),ops:[["show","quesnay"],["show","p1",0],["show","p2",500],["show","p3",1000],["show","p4",1500],["show","p5",2000]]},
+   {d:3200,say:say(...NAR,"Harvest time: 5 sacks!"),ops:[["hide","p1"],["hide","p2"],["hide","p3"],["hide","p4"],["hide","p5"],["show","s1",0],["show","s2",150],["show","s3",300],["show","s4",450],["show","s5",600],["text","out",62,32,"OUT: 5","gold"]]},
+   {d:4500,say:say("QUESNAY","quesnay","In 3, out 5. The extra 2 is the gift of nature: the NET PRODUCT. It goes to the landlord as rent."),ops:[["glow","s4"],["glow","s5"],["banner","+2 NET PRODUCT",4000]]},
+   {d:3300,say:say(...NAR,"Now visit Ah Seng's bengkel in town."),ops:[["clear"],["bg","bg-shop"],["hide","farmer"],["hide","quesnay"],["hide","s1"],["hide","s2"],["hide","s3"],["hide","s4"],["hide","s5"],["show","smith"]]},
+   {d:3800,say:say("AH SENG","blacksmith","I take 2 padi (materials, and food for me) and turn them into 2 cangkul."),ops:[["fly","sack","smith",[50,42],900,2,350],["show","h1",1200],["show","h2",1500],["text","in",18,23,"IN: 2","gold"]],at:[[1600,["text","out",67,30,"OUT: 2","gold"]]]},
+   {d:4800,say:say("QUESNAY","quesnay","In 2, out 2. Useful, but nothing extra was created. That's why I call industry “sterile”."),ops:[["show","quesnay"],["banner","+0 = STERILE",4200]]}
+  ]},
+ tableau:{title:"One year in Sekinchan",len:"35 SEC",bg:"bg-kampung",game:"#tabPlay",
+  actors:{land:{s:"landlord",x:50,y:15,w:10},farm:{s:"farmer",x:16,y:41,w:10},smith:{s:"blacksmith",x:84,y:41,w:10}},
+  beats:[
+   {d:4000,say:say(...NAR,"Sekinchan, Selangor: a famous padi town. One harvest year, three classes. Follow the money and the padi."),ops:[["banner","SEKINCHAN, SELANGOR",3500],["text","nL",50,30,"TOK NGAH · landlord","sm"],["text","nF",16,56,"PAK MAT · farmer","sm"],["text","nA",84,56,"AH SENG · town shop","sm"]]},
+   {d:4500,say:say(...NAR,"Harvest is in: Pak Mat has 5 padi. Tok Ngah owns the sawah and holds RM2, last year's rent. Ah Seng's shop made 2 tools."),ops:[["text","iL",50,37,"RM2","gold"],["text","iF",16,63,"5 padi","gold"],["text","iA",84,63,"2 tools","gold"]]},
+   {d:5000,say:say("TOK NGAH","landlord","I spend my rent: RM1 on rice for my family, RM1 on a new parang from Ah Seng."),ops:[["fly","coin","land","farm",1000],["fly","coin","land","smith",1000,1,0,300],["fly","sack","farm","land",1000,1,0,1100],["fly","hoe","smith","land",1000,1,0,1300]],at:[[2300,["text","iL",50,37,"1 padi + 1 tool","gold"]],[2300,["text","iF",16,63,"4 padi + RM1","gold"]],[2300,["text","iA",84,63,"1 tool + RM1","gold"]]]},
+   {d:4200,say:say("PAK MAT","farmer","I use that RM1 to buy a cangkul at Ah Seng's shop."),ops:[["fly","coin","farm","smith",1000],["fly","hoe","smith","farm",1000,1,0,700]],at:[[1700,["text","iF",16,63,"4 padi + 1 tool","gold"]],[1700,["text","iA",84,63,"RM2","gold"]]]},
+   {d:4500,say:say("AH SENG","blacksmith","I buy 2 padi from Pak Mat: raw material, and food for my workers."),ops:[["fly","coin","smith","farm",1000,2,300],["fly","sack","farm","smith",1000,2,300,700]],at:[[2000,["text","iF",16,63,"2 padi + 1 tool + RM2","gold"]],[2000,["text","iA",84,63,"2 padi","gold"]]]},
+   {d:4500,say:say("PAK MAT","farmer","End of the year: I pay RM2 rent to Tok Ngah."),ops:[["fly","coin","farm","land",1000,2,300],["banner","RENT 2 = NET PRODUCT",3800]],at:[[1400,["text","iF",16,63,"2 padi + 1 tool","gold"]],[1400,["text","iL",50,37,"RM2 rent","gold"]]]},
+   {d:5000,say:say("QUESNAY","quesnay","Plant 2 padi with 1 tool on the land and it gives back 5. Everyone is back at the start, and the land's extra 2 keeps the kampung going."),ops:[["glow","farm"]],at:[[1200,["text","iF",16,63,"5 padi!","gold"]],[1200,["text","iA",84,63,"2 tools","gold"]],[1200,["text","iL",50,37,"RM2","gold"]]]},
+   {d:3500,say:say(...NAR,"Now you make the trades. Get the order right!"),ops:[["banner","YOUR TURN!",3200]]}
+  ]}
+};
+function mountCut(root){
+  const def=CUTS[root.dataset.cut];if(!def)return;
+  root.innerHTML='<div class="stage"><div class="layer"></div><div class="banner"></div><div class="cap"><img class="px" alt=""><div><div class="nm"></div><div class="tt"></div></div></div><div class="ov"></div></div>'+
+   '<div class="cut-bar"><button class="slab sm cpause" type="button" aria-label="Play or pause">▶</button><div class="track"><i></i></div><button class="slab sm in cskip" type="button">'+(def.game?"Skip to game":"Skip")+'</button></div>';
+  const stage=root.querySelector(".stage"),layer=root.querySelector(".layer"),banner=root.querySelector(".banner"),cap=root.querySelector(".cap"),ov=root.querySelector(".ov"),bar=root.querySelector(".track i"),pb=root.querySelector(".cpause");
+  const capImg=cap.querySelector("img"),nm=cap.querySelector(".nm"),tt=cap.querySelector(".tt");
+  const events=[];let t=0;
+  def.beats.forEach(b=>{const s=t;events.push({t:s,f:()=>talk(b.say)});(b.ops||[]).forEach(op=>events.push({t:s,f:()=>run(op)}));(b.at||[]).forEach(([ms,op])=>events.push({t:s+ms,f:()=>run(op)}));t+=b.d});
+  const total=t;events.sort((a,b)=>a.t-b.t);
+  let A={},T={},playing=false,ended=false,el=0,last=0,ei=0,raf=0;
+  const TR="translate(-50%,-50%)";
+  function place(e,x,y){e._x=x;e._y=y;e.style.left=x+"%";e.style.top=y+"%"}
+  function pos(r){return Array.isArray(r)?r:[A[r]._x,A[r]._y]}
+  function talk(s){capImg.src=url(s[1]);nm.textContent=s[0];tt.textContent=s[2];cap.classList.add("on");cap.animate([{opacity:.2},{opacity:1}],{duration:220})}
+  function run(op){
+    const k=op[0];
+    if(k==="move"){const e=A[op[1]],fx=e._x,fy=e._y;place(e,op[2],op[3]);e.animate([{left:fx+"%",top:fy+"%"},{left:op[2]+"%",top:op[3]+"%"}],{duration:op[4],easing:"ease-in-out"})}
+    else if(k==="show"){const e=A[op[1]];e.hidden=false;e.animate([{transform:TR+" scale(0)"},{transform:TR+" scale(1.15)",offset:.7},{transform:TR+" scale(1)"}],{duration:350,delay:op[2]||0,fill:"backwards"})}
+    else if(k==="hide"){A[op[1]].hidden=true}
+    else if(k==="fly"){const[,spr,from,to,ms,n=1,stg=0,dl=0]=op;const[fx,fy]=pos(from),[tx,ty]=pos(to);
+      for(let i=0;i<n;i++){const im=document.createElement("img");im.className="px a fly";im.alt="";im.src=url(spr);place(im,tx,ty);layer.appendChild(im);
+        const a=im.animate([{left:fx+"%",top:fy+"%",opacity:0},{opacity:1,offset:.12},{left:(fx+tx)/2+"%",top:Math.min(fy,ty)-12+"%",offset:.5},{left:tx+"%",top:ty+"%",opacity:1,offset:.88},{left:tx+"%",top:ty+"%",opacity:0}],{duration:ms,delay:dl+i*stg,fill:"both",easing:"ease-in-out"});
+        a.onfinish=()=>im.remove()}}
+    else if(k==="text"){let d=T[op[1]];if(!d){d=document.createElement("div");layer.appendChild(d);T[op[1]]=d}
+      d.className="tx "+(op[5]||"");d.textContent=op[4];d.style.left=op[2]+"%";d.style.top=op[3]+"%";d.animate([{transform:TR+" scale(1.35)"},{transform:TR+" scale(1)"}],{duration:260})}
+    else if(k==="clear"){Object.values(T).forEach(d=>d.remove());T={}}
+    else if(k==="glow"){A[op[1]].classList.add("glow")}
+    else if(k==="bg"){stage.className="stage "+op[1]}
+    else if(k==="banner"){banner.getAnimations().forEach(a=>a.cancel());banner.textContent=op[1];
+      banner.animate([{opacity:0,transform:TR+" scale(.6)"},{opacity:1,transform:TR+" scale(1.08)",offset:.08},{opacity:1,transform:TR+" scale(1)",offset:.14},{opacity:1,transform:TR+" scale(1)",offset:.85},{opacity:0,transform:TR+" scale(1)"}],{duration:op[2]||3000,fill:"forwards"})}
+  }
+  function reset(){
+    stage.getAnimations({subtree:true}).forEach(a=>a.cancel());
+    layer.innerHTML="";A={};T={};stage.className="stage "+def.bg;cap.classList.remove("on");banner.textContent="";
+    for(const id in def.actors){const d=def.actors[id],im=document.createElement("img");im.className="px a";im.alt="";im.src=url(d.s);im.style.width=d.w+"%";place(im,d.x,d.y);im.hidden=!!d.h;layer.appendChild(im);A[id]=im}
+    el=0;ei=0;ended=false;bar.style.width="0%";
+  }
+  function loop(ts){
+    if(!playing)return;el+=ts-last;last=ts;
+    while(ei<events.length&&events[ei].t<=el)events[ei++].f();
+    bar.style.width=Math.min(100,el/total*100)+"%";
+    if(el>=total){finish();return}
+    raf=requestAnimationFrame(loop);
+  }
+  function resume(){playing=true;stage.getAnimations({subtree:true}).forEach(a=>{if(a.playState==="paused")a.play()});last=performance.now();raf=requestAnimationFrame(loop);pb.textContent="❚❚"}
+  function pause(){playing=false;cancelAnimationFrame(raf);stage.getAnimations({subtree:true}).forEach(a=>{if(a.playState==="running")a.pause()});pb.textContent="▶"}
+  function start(){reset();ov.hidden=true;resume()}
+  function intro(){ov.hidden=false;ov.innerHTML='<div class="in"><h4 class="stroke-lg"></h4><p></p><div class="row"><button class="slab go" type="button">▶ Watch the demo</button></div></div>';
+    ov.querySelector("h4").textContent=def.title;ov.querySelector("p").textContent="DEMO · "+def.len+" · REAL MALAYSIAN EXAMPLE";ov.querySelector("button").onclick=start}
+  function finish(){playing=false;ended=true;cancelAnimationFrame(raf);pb.textContent="↺";bar.style.width="100%";ov.hidden=false;
+    ov.innerHTML='<div class="in"><h4 class="stroke-lg">Demo done!</h4><div class="row"><button class="slab" type="button" data-r>↺ Watch again</button>'+(def.game?'<button class="slab go" type="button" data-g>Play the game ▶</button>':'')+'</div></div>';
+    ov.querySelector("[data-r]").onclick=start;const g=ov.querySelector("[data-g]");if(g)g.onclick=goGame}
+  function goGame(){const g=document.querySelector(def.game);if(g){g.scrollIntoView({behavior:"smooth",block:"start"});const b=g.querySelector("#tOpts button");if(b)setTimeout(()=>b.focus({preventScroll:true}),600)}}
+  pb.onclick=()=>{if(ended||(!playing&&el===0))start();else if(playing)pause();else resume()};
+  root.querySelector(".cskip").onclick=()=>{pause();finish();if(def.game)goGame()};
+  reset();intro();
+}
+document.querySelectorAll("[data-cut]").forEach(mountCut);
+
+/* Boss quiz */
+const Q=[
+ {q:"Mercantilists measured a nation's wealth by…",o:["How much farmland it had","Its stock of gold and silver","The size of its population","How many factories it had"],a:1,e:"Bullionism: wealth = precious metals, especially gold."},
+ {q:"A “favourable balance of trade” means…",o:["Imports are bigger than exports","Trade is banned","Exports are bigger than imports","Exports equal imports"],a:2,e:"Sell more than you buy, so gold flows in. Like Kak Ros's tabung."},
+ {q:"Why did mercantilists want a low interest rate?",o:["Cheap borrowing boosts production and jobs","It makes gold more expensive","It raises wages","It stops all imports"],a:0,e:"More gold → more money → lower interest → more borrowing and investment → more jobs."},
+ {q:"Neo-mercantilists say the real wealth of a nation is…",o:["Its bullion","Its land rent","Its population","Its productive capacity"],a:3,e:"That's the second difference from classic mercantilism. Think Proton or Korea's export industries."},
+ {q:"“Physiocracy” means…",o:["Rule of merchants","Rule of nature","Rule of the king","Rule of money"],a:1,e:"Physis = nature, kratos = rule."},
+ {q:"In Quesnay's 3 classes, who is in the STERILE class?",o:["Pak Mat the farmer","Tok Ngah the landlord","Ah Seng the blacksmith","The king"],a:2,e:"Everyone outside farming and land ownership is sterile: artisans, merchants, doctors, teachers…"},
+ {q:"Farmers produce 5 milliards in the Tableau. How big is the net product?",o:["2, which is paid as rent","5, the whole harvest","1, eaten by landlords","3, sold for money"],a:0,e:"5-2-2-1: the 2 paid as rent to the landlords is the surplus, the net product."},
+ {q:"What happens in the Tableau if landlords don't spend their rent?",o:["The economy grows faster","Nothing changes","Farmers get richer","The economy declines"],a:3,e:"The rent is the final demand. If it doesn't flow back, sales fall and the economy shrinks."},
+ {q:"The physiocrats' single tax was a tax on…",o:["Imports","Land rent","Wages","Luxury goods"],a:1,e:"Tax only the rental value of land. Easy and cheap to collect, but not enough revenue, so debt followed."},
+ {q:"Which modern tool comes from the Tableau Économique?",o:["Leontief's input-output table","The stock market","Cryptocurrency","The minimum wage"],a:0,e:"Leontief's input-output economics (and DOSM's I-O tables today) grew from Quesnay's table."}
+];
+let qi=0,hits=0,answered=false;
+const qText=document.getElementById("qText"),qOpts=document.getElementById("qOpts"),qFb=document.getElementById("qFb"),qNext=document.getElementById("qNext");
+function renderQ(){
+  answered=false;const it=Q[qi];
+  document.getElementById("qNo").textContent="Q"+(qi+1)+" / "+Q.length;
+  qText.textContent=it.q;qOpts.innerHTML="";qFb.className="fb";qFb.innerHTML="";
+  qNext.disabled=true;qNext.textContent=qi===Q.length-1?"See result ▶":"Next question ▶";
+  it.o.forEach((t,k)=>{const b=document.createElement("button");b.type="button";b.className="slab";b.textContent=String.fromCharCode(65+k)+". "+t;b.onclick=()=>pick(k,b);qOpts.appendChild(b)});
+}
+function setHP(){const hp=Q.length-hits;document.getElementById("hpTxt").textContent="HP "+hp+"/"+Q.length;document.getElementById("hpBar").style.width=(hp/Q.length*100)+"%";document.getElementById("qScore").textContent="Hits: "+hits}
+function pick(k,b){
+  if(answered)return;answered=true;const it=Q[qi];
+  [...qOpts.children].forEach((x,j)=>{x.disabled=j!==k&&j!==it.a;if(j===it.a){x.classList.add("go");x.disabled=false}});
+  if(k===it.a){hits++;qFb.className="fb ok";qFb.innerHTML="<b>✓ CRITICAL HIT!</b> "+it.e}
+  else{b.classList.add("dg");qFb.className="fb no";qFb.innerHTML="<b>! MISS.</b> "+it.e}
+  setHP();qNext.disabled=false;
+}
+qNext.onclick=()=>{
+  if(qi<Q.length-1){qi++;renderQ()}
+  else{
+    const win=hits>=7;
+    try{const b=+(localStorage.getItem("eq-ch2-best")||0);if(hits>b)localStorage.setItem("eq-ch2-best",String(hits))}catch(e){}
+    qText.textContent=win?"Si Peperiksaan is defeated! "+hits+"/10.":"The slime survives with "+(10-hits)+" HP. "+hits+"/10. Re-read the levels and try again.";
+    qOpts.innerHTML="";qFb.className="fb "+(win?"ok":"no");
+    qFb.innerHTML=win?"<b>✓ CHAPTER 2 CLEARED.</b> You're ready for this topic.":"<b>! TIP.</b> The Tableau (5-2-2-1) and the 3 classes come up most. Replay the bonus stage.";
+    qNext.disabled=true;
+  }
+};
+document.getElementById("qRestart").onclick=()=>{qi=0;hits=0;setHP();renderQ()};
+setHP();renderQ();
+})();
+</script>
