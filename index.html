@@ -124,6 +124,7 @@ footer{padding-block:34px 44px;text-align:center;color:var(--low);font-size:14px
       <figure><img class="px bob" data-s="farmer" alt=""><figcaption>PAK MAT</figcaption></figure>
       <figure><img class="px bob2" data-s="mun" alt=""><figcaption>MUN</figcaption></figure>
       <figure><img class="px bob3" data-s="quesnay" alt=""><figcaption>QUESNAY</figcaption></figure>
+      <figure><img class="px bob2" data-s="smith" alt=""><figcaption>SMITH</figcaption></figure>
       <figure><img class="px bob" data-s="student" alt=""><figcaption>YOU</figcaption></figure>
     </div>
   </div>
@@ -164,9 +165,11 @@ const CHAPTERS=[
  {n:1,ready:false},
  {n:2,ready:true,href:"ch2/",title:"Mercantilism & the Physiocrats",meta:"~1500 to 1780 · England & France",sprite:"chest",c1:"#FFB54D",c2:"#FF7B22",
   chips:["Trade surplus","Thomas Mun","Neo-mercantilism","Net product","Tableau Économique","Single tax"],levels:"14 levels · 3 demos · 10-question boss"},
- {n:3,ready:false},{n:4,ready:false},{n:5,ready:false},{n:6,ready:false},{n:7,ready:false},{n:8,ready:false}
+ {n:3,ready:true,href:"ch3/",title:"Adam Smith & the Classical School",meta:"1776 onwards · Scotland & Britain",sprite:"smith",c1:"#8FD3FF",c2:"#3D93F0",
+  chips:["Division of labour","Pin factory","Labour theory of value","Natural vs market price","Invisible hand","Canons of taxation"],levels:"18 levels · 3 demos · 3 games · tutorial answers · 10-question boss"},
+ {n:4,ready:false},{n:5,ready:false},{n:6,ready:false},{n:7,ready:false},{n:8,ready:false}
 ];
-const PAL={k:"#160F2B",w:"#FFFFFF",c:"#ECE9FA",y:"#FFD24A",o:"#FFB224",b:"#A0682F",d:"#6B4220",s:"#F5C9A0",u:"#3D93F0",r:"#EE3D66",R:"#9A1838",p:"#9257F2",q:"#3a2a1c",t:"#F2CE6B",h:"#12804A",x:"#9C94DB"};
+const PAL={k:"#160F2B",w:"#FFFFFF",c:"#ECE9FA",y:"#FFD24A",o:"#FFB224",b:"#A0682F",d:"#6B4220",s:"#F5C9A0",u:"#3D93F0",r:"#EE3D66",R:"#9A1838",p:"#9257F2",q:"#3a2a1c",t:"#F2CE6B",h:"#12804A",x:"#9C94DB",n:"#2D2852"};
 function person(o){const R=["................","................","................","................","....kkkkkkkk....","....kssssssk....","....kskssksk....","....ksskkssk....",".....kssssk.....","....kAAAAAAk....","...kAAAAAAAAk...","..ksAAAAAAAAsk..","..ksAAAAAAAAsk..","...kBBBBBBBBk...","....kBBkkBBk....","....kkk..kkk...."].map(r=>r.split(""));
  for(const r of R)for(let i=0;i<16;i++){if(r[i]==="A")r[i]=o.A;if(r[i]==="B")r[i]=o.B}
  if(o.hat)o.hat.forEach((row,i)=>{if(row)R[i]=row.padEnd(16,".").split("")});
@@ -175,6 +178,7 @@ const S={
  farmer:person({A:"u",B:"b",hat:[".......kk.......","......kttk......","....kkttttkk....","..kkttttttttkk..",".kkkkkkkkkkkkkk."]}),
  mun:person({A:"q",B:"q",hat:[".....kkkkkk.....",".....kqqqqk.....",".....kqqqqk.....","...kkkkkkkkkk..."],px:[[9,4,"w"],[9,5,"w"],[9,6,"w"],[9,7,"w"],[9,8,"w"],[9,9,"w"],[9,10,"w"],[9,11,"w"]]}),
  quesnay:person({A:"r",B:"R",hat:["","",".....kkkkkk.....","....kcccccck....","...kcccccccck..."],px:[[5,3,"c"],[6,3,"c"],[7,3,"c"],[8,3,"c"],[5,12,"c"],[6,12,"c"],[7,12,"c"],[8,12,"c"],[9,7,"w"],[9,8,"w"]]}),
+ smith:person({A:"u",B:"n",hat:["","","....cccccccc....","...cccccccccc...","...cckkkkkkkcc.."],px:[[5,3,"c"],[6,3,"c"],[7,3,"c"],[5,12,"c"],[6,12,"c"],[7,12,"c"],[9,6,"w"],[9,7,"w"],[9,8,"w"],[9,9,"w"],[10,7,"w"],[10,8,"w"]]}),
  student:person({A:"w",B:"h",hat:["","","....kkkkkkk.....","...kuuuuuuuk....","...kkkkkkkkkkk.."]}),
  chest:["................","....ky.yyk.yk...","...kkkkkkkkkk...","..kbbbbbbbbbbk..",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kkkkkkyykkkkkk.",".kbbbbbkykbbbbk.",".kbbbbbbkbbbbbk.",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kbbbbbbbbbbbbk.",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kkkkkkkkkkkkkk.","................"],
  lock:["................","................",".....kkkkkk.....","....kxxxxxxk....","...kxk....kxk...","...kxk....kxk...","...kxk....kxk...","..kkkkkkkkkkkk..","..kyyyyyyyyyyk..","..kyyyykkyyyyk..","..kyyyykkyyyyk..","..kyyyyykyyyyk..","..kyyyyyyyyyyk..","..kooooooooook..","..kkkkkkkkkkkk..","................"]
@@ -183,11 +187,11 @@ PAL.o="#FFB224";
 function url(name,sc=4){const rows=S[name];if(!rows)return"";const c=document.createElement("canvas");c.width=c.height=16*sc;const x=c.getContext("2d");
  rows.forEach((row,yy)=>row.padEnd(16,".").slice(0,16).split("").forEach((ch,xx)=>{if(PAL[ch]){x.fillStyle=PAL[ch];x.fillRect(xx*sc,yy*sc,sc,sc)}}));return c.toDataURL()}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let best=null;try{const v=localStorage.getItem("eq-ch2-best");if(v!==null)best=+v}catch(e){}
+function bestOf(n){try{const v=localStorage.getItem("eq-ch"+n+"-best");return v===null?null:+v}catch(e){return null}}
 const grid=document.getElementById("grid");
 grid.innerHTML=CHAPTERS.map(c=>{
  if(!c.ready)return `<article class="card ch locked" style="--c1:#9C94DB;--c2:#6E66B3"><div class="art"><span class="num">CH ${c.n}</span><img class="px" data-s="lock" alt=""></div><div class="body"><h3>Chapter ${c.n}</h3><p class="meta">Coming soon</p><span class="slab lock" aria-disabled="true">Locked</span></div></article>`;
- const done=c.n===2&&best!==null;
+ const best=bestOf(c.n),done=best!==null;
  return `<article class="card ch feature" style="--c1:${c.c1};--c2:${c.c2}"><div class="art"><span class="num">CH ${c.n}</span>${done?`<span class="badge">BEST ${best}/10${best>=7?" ✓":""}</span>`:""}<img class="px" data-s="${esc(c.sprite)}" alt=""></div>
   <div class="body"><h3 class="stroke">${esc(c.title)}</h3><p class="meta">${esc(c.meta)} · ${esc(c.levels)}</p><div class="chips">${c.chips.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
   <a class="slab go" href="${esc(c.href)}">${done?"Play again ▶":"Start chapter ▶"}</a></div></article>`;

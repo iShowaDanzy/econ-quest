@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Econ Quest Chapter 3 · Adam Smith &amp; the Classical School</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&family=Silkscreen:wght@400;700&display=swap">
+<style>
+/* Layout: one long quest map. Two "worlds" (gold port, padi valley), each a stack of level panels in LihFolk Ink & Candy style with pixel sprites. Single dusk theme by choice. */
+:root{
+  color-scheme: dark;
+  --ink:#160F2B; --dusk:#2D2852; --raised:#3B3566; --raisedHi:#4A437A; --sunken:#1F1B3D;
+  --hi:#FFFFFF; --mid:#D6D0F5; --low:#B0A9DD; --gold:#FFD24A;
+  --goHi:#7BF5A6; --go:#25C773; --goLip:#12804A;
+  --prHi:#FFE27A; --pr:#FFB224; --prLip:#B06B00;
+  --dgHi:#FF7A98; --dg:#EE3D66; --dgLip:#9A1838;
+  --inHi:#7CC8FF; --in:#3D93F0; --inLip:#1D58A8;
+  --neHi:#9C94DB; --ne:#6E66B3; --neLip:#40397A;
+  --tang1:#FFB54D; --tang2:#FF7B22;
+  --lag1:#5DEBDB; --lag2:#18B5C6;
+  --orc1:#CF9BFF; --orc2:#9257F2;
+  --bub1:#FF9ACD; --bub2:#F25AA2;
+  --f-disp:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --f-px:"Silkscreen","Courier New",monospace;
+  --band: rgba(255,255,255,.028);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--dusk);color:var(--mid);font-family:var(--f-body);font-size:17px;line-height:1.6;font-weight:600;
+  background-image:repeating-linear-gradient(135deg,var(--band) 0 30px,transparent 30px 60px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-disp);color:var(--hi);margin:0;line-height:1.15;text-wrap:balance;font-weight:700}
+p{margin:0}
+b,strong{color:var(--hi);font-weight:800}
+.stroke{color:var(--hi);text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 4px 0 var(--ink)}
+.stroke-lg{color:var(--hi);text-shadow:-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),3px 3px 0 var(--ink),0 6px 0 var(--ink)}
+img.px{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.pxf{font-family:var(--f-px);letter-spacing:.04em}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px;border-radius:8px}
+
+/* HUD */
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);border-bottom:3px solid #000}
+.hud .wrap{display:flex;align-items:center;gap:12px;padding-block:8px;flex-wrap:wrap}
+.hud .logo{display:flex;align-items:center;gap:8px;font-family:var(--f-px);color:var(--gold);font-size:15px}
+.hud nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.hud nav a{font-family:var(--f-disp);font-weight:600;font-size:14px;color:var(--hi);text-decoration:none;padding:4px 10px;border-radius:999px;border:2px solid var(--raisedHi);background:var(--sunken)}
+.hud nav a:hover{border-color:var(--gold)}
+.xp{height:8px;background:var(--sunken);border-top:2px solid #000}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--goHi),var(--go))}
+
+/* slabs */
+.slab{--a:var(--neHi);--b:var(--ne);--l:var(--neLip);display:inline-flex;align-items:center;gap:8px;font-family:var(--f-disp);font-weight:700;font-size:17px;color:var(--hi);
+  background:linear-gradient(var(--a),var(--b));border:3px solid var(--ink);border-radius:12px;padding:8px 16px;cursor:pointer;
+  box-shadow:0 6px 0 var(--l),0 9px 0 var(--ink);transform:translateY(0);transition:transform .05s,box-shadow .05s;
+  text-shadow:-1.5px -1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),1.5px 1.5px 0 var(--ink);min-height:48px;text-decoration:none}
+.slab:hover{filter:brightness(1.06)}
+.slab:active{transform:translateY(4px);box-shadow:0 2px 0 var(--l),0 5px 0 var(--ink)}
+.slab:disabled{--a:#4F4980;--b:#3A3466;--l:#221D42;cursor:not-allowed;color:var(--low)}
+.slab.go{--a:var(--goHi);--b:var(--go);--l:var(--goLip)}
+.slab.pr{--a:var(--prHi);--b:var(--pr);--l:var(--prLip)}
+.slab.in{--a:var(--inHi);--b:var(--in);--l:var(--inLip)}
+.slab.dg{--a:var(--dgHi);--b:var(--dg);--l:var(--dgLip)}
+
+.card{background:linear-gradient(var(--raisedHi),var(--raised));border:3px solid var(--ink);border-radius:14px}
+.sunk{background:var(--sunken);border:2.5px solid var(--ink);border-radius:10px}
+.pill{display:inline-block;font-family:var(--f-px);font-size:13px;color:var(--ink);background:var(--gold);border:2px solid var(--ink);border-radius:999px;padding:1px 10px;letter-spacing:.05em}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:40px}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,58px)}
+.hero .kicker{font-family:var(--f-px);color:var(--gold);font-size:16px;margin-bottom:10px}
+.hero p.lead{font-size:19px;margin-top:14px;max-width:34ch;color:var(--mid)}
+.versus{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:6px;padding:18px 14px 14px;position:relative;overflow:hidden}
+.versus .side{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
+.versus .say{font-family:var(--f-disp);font-weight:700;font-size:17px;color:var(--ink);background:var(--hi);border:3px solid var(--ink);border-radius:12px;padding:6px 10px;position:relative}
+.versus .say::after{content:"";position:absolute;left:50%;bottom:-10px;width:12px;height:12px;background:var(--hi);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.versus .vs{font-family:var(--f-disp);font-size:34px;padding-bottom:40px}
+.versus .who{font-family:var(--f-px);font-size:13px;color:var(--low)}
+.bob{animation:bob 1.2s steps(2) infinite}
+.bob2{animation:bob 1.2s steps(2) infinite .6s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.question{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* world map */
+.map{padding:18px;margin-top:8px}
+.map h2{font-size:22px;margin-bottom:12px}
+.road{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:relative}
+.stop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;position:relative;z-index:1;min-width:0}
+.stop .node{width:56px;height:56px;border:3px solid var(--ink);border-radius:12px;display:grid;place-items:center;background:var(--sunken)}
+.stop .yr{font-family:var(--f-px);color:var(--gold);font-size:15px}
+.stop .what{font-size:13.5px;line-height:1.35;color:var(--mid)}
+.road::before{content:"";position:absolute;top:27px;left:8%;right:8%;height:6px;background:repeating-linear-gradient(90deg,var(--low) 0 10px,transparent 10px 18px);opacity:.5}
+.stop.m .node{background:linear-gradient(var(--prHi),var(--pr))}
+.stop.p .node{background:linear-gradient(var(--goHi),var(--go))}
+
+/* worlds */
+.world{padding-block:34px 10px}
+.world-banner{display:flex;gap:16px;align-items:center;padding:18px 20px;border:4px solid var(--ink);border-radius:22px;margin-bottom:26px;position:relative;overflow:hidden}
+.world-banner::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 18px,transparent 18px 36px);pointer-events:none}
+.w-gold .world-banner{background:linear-gradient(var(--tang1),var(--tang2))}
+.w-green .world-banner{background:linear-gradient(var(--goHi),var(--go))}
+.w-lag .world-banner{background:linear-gradient(var(--lag1),var(--lag2))}
+.w-orc .world-banner{background:linear-gradient(var(--orc1),var(--orc2))}
+.w-bub .world-banner{background:linear-gradient(var(--bub1),var(--bub2))}
+.world-banner .tag{font-family:var(--f-px);color:var(--ink);font-size:15px;font-weight:700}
+.world-banner h2{font-size:clamp(28px,5vw,44px)}
+.world-banner p{color:var(--ink);font-weight:800;max-width:52ch;margin-top:4px}
+.world-banner > div{position:relative;z-index:1;min-width:0}
+.world-banner img{position:relative;z-index:1;flex:none}
+
+.level{margin-bottom:28px;padding:0 0 18px;overflow:hidden}
+.lvl-head{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:8px 8px 16px;border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.w-gold .lvl-head{background:linear-gradient(var(--tang1),var(--tang2))}
+.w-green .lvl-head{background:linear-gradient(var(--goHi),var(--go))}
+.w-lag .lvl-head{background:linear-gradient(var(--lag1),var(--lag2))}
+.w-orc .lvl-head{background:linear-gradient(var(--orc1),var(--orc2))}
+.lvl-no{font-family:var(--f-px);font-size:15px;color:var(--ink);background:var(--hi);border:2.5px solid var(--ink);border-radius:8px;padding:0 8px;flex:none}
+.lvl-head h3{font-size:clamp(20px,3.2vw,26px)}
+.lvl-body{padding:0 18px;display:flex;flex-direction:column;gap:16px}
+
+.talk{display:flex;gap:12px;align-items:flex-start}
+.talk img{flex:none;width:72px;height:72px;background:var(--sunken);border:3px solid var(--ink);border-radius:12px;padding:4px}
+.bubble{flex:1;min-width:0;background:var(--sunken);border:3px solid var(--ink);border-radius:14px;padding:12px 14px;position:relative}
+.bubble .who{display:block;font-family:var(--f-px);color:var(--gold);font-size:14px;margin-bottom:2px}
+.bubble p{max-width:68ch}
+.bubble p+p{margin-top:8px}
+
+.fig{margin:0;padding:14px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:520px}
+.fig figcaption{font-size:14px;color:var(--low);margin-top:8px;text-align:center}
+svg text{font-family:var(--f-disp);font-weight:600;fill:var(--hi)}
+svg .t-ink{fill:var(--ink)} svg .t-low{fill:var(--low)} svg .t-gold{fill:var(--gold)} svg .t-go{fill:var(--goHi)} svg .t-dg{fill:var(--dgHi)}
+svg .halo{paint-order:stroke;stroke:var(--ink);stroke-width:5px;stroke-linejoin:round}
+
+.loot{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ex{padding:14px 16px;border:3px solid var(--ink);border-radius:14px;min-width:0}
+.ex .tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-px);font-size:13px;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.ex.local{background:#26324a;}
+.ex.local .tag{background:var(--lag1)}
+.ex.real{background:#3a2b45}
+.ex.real .tag{background:var(--bub1)}
+.ex.warn{background:#46263a}
+.ex.warn .tag{background:var(--dgHi)}
+.ex p+p{margin-top:6px}
+.ex ul{margin:4px 0 0;padding-left:20px}
+
+/* chain */
+.chain{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.chain .c{flex:1 1 130px;min-width:0;padding:10px 12px;text-align:center;font-family:var(--f-disp);font-weight:600;color:var(--hi);font-size:16px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:center}
+.chain .c img{width:40px;height:40px}
+.chain .arr{align-self:center;font-family:var(--f-px);color:var(--gold);font-size:22px}
+.chain .c.bad{background:linear-gradient(#5a2a40,#46213a)}
+.side-effect{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+
+/* grids */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{padding:12px 14px;min-width:0}
+.tile h4{font-size:18px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.tile h4 img{width:32px;height:32px;flex:none}
+.tile p{font-size:15.5px}
+.tile .lc{font-size:14.5px;color:var(--low);margin-top:6px}
+.bug{display:flex;gap:10px}
+.bug .n{flex:none;width:34px;height:34px;display:grid;place-items:center;font-family:var(--f-px);color:var(--ink);background:var(--dgHi);border:2.5px solid var(--ink);border-radius:8px}
+
+/* route */
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.route .r{padding:12px;text-align:center;min-width:0}
+.route .r .yr{font-family:var(--f-px);font-size:20px;color:var(--gold)}
+.route .r img{margin:4px auto;width:48px;height:48px}
+.route .r p{font-size:14.5px;line-height:1.4}
+
+/* crafting */
+.craft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.recipe{padding:14px;min-width:0}
+.recipe h4{font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.recipe h4 img{width:36px;height:36px}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.slot{width:44px;height:44px;display:grid;place-items:center;background:var(--sunken);border:2.5px solid var(--ink);border-radius:8px;position:relative}
+.slot img{width:34px;height:34px}
+.slot.glow{border-color:var(--gold);box-shadow:0 0 0 3px var(--ink),0 0 14px var(--gold)}
+.op{font-family:var(--f-px);font-size:22px;color:var(--gold);padding:0 2px}
+.recipe .res{margin-top:10px;font-family:var(--f-disp);font-weight:700;font-size:18px}
+.res.plus{color:var(--goHi)} .res.zero{color:var(--low)}
+
+/* classes */
+.cls{padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.cls img{width:80px;height:80px;background:var(--sunken);border:3px solid var(--ink);border-radius:14px;padding:6px}
+.cls .letter{font-family:var(--f-px);font-size:13px;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:0 10px}
+.cls h4{font-size:20px}
+.cls p{font-size:15px}
+.cls .who{font-size:14px;color:var(--low)}
+
+/* tableau */
+.tab-wrap{padding:14px}
+.tab-wrap svg{display:block;width:100%;height:auto;min-width:560px}
+.tab-controls{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.dots{display:flex;gap:6px}
+.dots button{width:30px;height:30px;border-radius:8px;border:2.5px solid var(--ink);background:var(--sunken);color:var(--low);font-family:var(--f-px);cursor:pointer;font-size:13px}
+.dots button[aria-current="step"]{background:var(--gold);color:var(--ink)}
+.narr{margin-top:12px;padding:12px 14px}
+.narr h4{font-size:19px;margin-bottom:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;margin-top:10px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend img{width:24px;height:24px}
+.flow{fill:none;stroke:var(--raisedHi);stroke-width:4;stroke-dasharray:2 10;stroke-linecap:round;transition:stroke .2s}
+.flow.on{stroke-dasharray:none;stroke-width:6}
+.flow.money{stroke:var(--gold)} .flow.padi{stroke:var(--goHi)} .flow.tool{stroke:var(--inHi)}
+.flab{font-size:15px;opacity:0;transition:opacity .2s}
+.flab.on{opacity:1}
+
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto}
+.tbl table{min-width:520px}
+th,td{padding:9px 12px;text-align:center;border-bottom:2px solid var(--ink)}
+th{font-family:var(--f-disp);color:var(--hi);font-weight:600;background:var(--sunken)}
+td:first-child,th:first-child{text-align:left}
+td.hot{color:var(--ink);background:var(--gold);font-weight:900}
+td.tot{color:var(--hi);font-weight:900}
+
+/* compare */
+.vs-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fighter{padding:0 0 12px;overflow:hidden;min-width:0}
+.fighter .top{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:3px solid var(--ink)}
+.fighter.m .top{background:linear-gradient(var(--tang1),var(--tang2))}
+.fighter.p .top{background:linear-gradient(var(--goHi),var(--go))}
+.fighter .top img{width:64px;height:64px;background:var(--sunken);border:3px solid var(--ink);border-radius:12px;padding:4px}
+.fighter h3{font-size:24px}
+.fighter .sub{font-family:var(--f-px);font-size:13px;color:var(--ink)}
+.stat{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:8px 14px;border-bottom:2px dashed var(--raisedHi);font-size:15.5px}
+.stat:last-child{border-bottom:0}
+.stat .k{font-family:var(--f-px);color:var(--low);font-size:13.5px;padding-top:2px}
+.pips{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}
+.pips i{width:14px;height:14px;border:2px solid var(--ink);border-radius:3px;background:var(--sunken)}
+.pips i.f{background:var(--gold)}
+
+/* boss */
+.boss{padding:16px}
+.boss-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.boss-top img{width:96px;height:96px}
+.hp{flex:1;min-width:200px}
+.hp .bar{height:26px;background:var(--sunken);border:3px solid var(--ink);border-radius:999px;overflow:hidden}
+.hp .bar i{display:block;height:100%;width:100%;background:linear-gradient(var(--dgHi),var(--dg));transition:width .35s ease-out}
+.hp .lbl{display:flex;justify-content:space-between;font-family:var(--f-px);font-size:14px;color:var(--low);margin-bottom:4px}
+.qbox{margin-top:16px;padding:14px}
+.qbox .q{font-family:var(--f-disp);font-weight:600;font-size:20px;color:var(--hi)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.opts .slab{justify-content:flex-start;text-align:left;font-size:16px;white-space:normal;line-height:1.25;width:100%}
+.fb{margin-top:16px;padding:10px 14px;border-radius:12px;border:3px solid var(--ink);display:none}
+.fb.ok{display:block;background:#1f4a35}
+.fb.no{display:block;background:#4d2236}
+.fb b{font-family:var(--f-px)}
+.qnav{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.score{font-family:var(--f-px);color:var(--gold)}
+
+.cheat{padding:16px}
+.cheat h3{font-size:22px;margin-bottom:10px}
+.power{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;min-width:0}
+.power .pu{flex:none;font-family:var(--f-px);font-size:12px;color:var(--ink);background:var(--goHi);border:2px solid var(--ink);border-radius:6px;padding:2px 6px;margin-top:2px}
+.power p{font-size:15.5px}
+[hidden]{display:none!important}
+/* cutscene player */
+.cut{padding:12px}
+.stage{position:relative;aspect-ratio:16/9;width:100%;border:4px solid var(--ink);border-radius:16px;overflow:hidden;container-type:inline-size;background:#9fd8ff}
+.stage .layer{position:absolute;inset:0}
+.stage img.a{position:absolute;transform:translate(-50%,-50%);image-rendering:pixelated;height:auto;display:block}
+.stage img.fly{width:5.5%}
+.stage .tx{position:absolute;transform:translate(-50%,-50%);font-family:var(--f-disp);font-weight:700;font-size:clamp(13px,3.4cqw,30px);color:#fff;white-space:nowrap;text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 3px 0 var(--ink)}
+.stage .tx.sm{font-family:var(--f-px);font-size:clamp(9px,1.9cqw,16px);font-weight:500}
+.stage .tx.gold{color:var(--gold)} .stage .tx.red{color:var(--dgHi)}
+.cap{position:absolute;left:2.5%;right:2.5%;bottom:3%;display:flex;gap:2%;align-items:center;background:rgba(22,15,43,.93);border:3px solid var(--ink);border-radius:12px;padding:1.3cqw 2cqw;opacity:0}
+.cap.on{opacity:1}
+.cap img{width:8.5cqw;height:8.5cqw;flex:none;background:var(--raised);border-radius:8px;border:2px solid var(--ink);padding:2px}
+.cap .nm{font-family:var(--f-px);color:var(--gold);font-size:clamp(9px,1.9cqw,15px)}
+.cap .tt{color:#fff;font-size:clamp(11px,2.5cqw,20px);line-height:1.3;font-weight:700}
+.banner{position:absolute;left:50%;top:11%;transform:translate(-50%,-50%);font-family:var(--f-disp);font-weight:700;font-size:clamp(15px,4.6cqw,40px);color:#fff;white-space:nowrap;opacity:0;text-shadow:-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),3px 3px 0 var(--ink),0 5px 0 var(--ink);z-index:2}
+.ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(22,15,43,.6);z-index:5;padding:12px}
+.ov .in{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.ov h4{font-size:clamp(18px,4.4cqw,38px)}
+.ov p{font-family:var(--f-px);color:var(--gold);font-size:clamp(10px,2cqw,16px)}
+.ov .row{justify-content:center;gap:12px}
+.cut-bar{display:flex;gap:10px;align-items:center;margin-top:12px}
+.cut-bar .track{flex:1;min-width:0;height:14px;background:var(--sunken);border:2.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.cut-bar .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--inHi),var(--in))}
+.slab.sm{min-height:40px;font-size:15px;padding:4px 12px}
+.stage.bg-port{background:linear-gradient(#9fd8ff 0 52%,#2f7fc4 52% 100%)}
+.stage.bg-port::before{content:"";position:absolute;left:0;top:46%;width:34%;height:12%;background:repeating-linear-gradient(90deg,#a0682f 0 6%,#6b4220 6% 7%);border-block:4px solid var(--ink)}
+.stage.bg-port::after,.stage.bg-sawah::after,.stage.bg-kampung::after{content:"";position:absolute;right:6%;top:8%;width:7%;aspect-ratio:1;background:#FFD24A;border:3px solid var(--ink);border-radius:50%}
+.stage.bg-sawah{background:linear-gradient(#bfe6ff 0 34%,#7ed67e 34% 36%,transparent 36%),repeating-linear-gradient(0deg,#3fae5a 0 5%,#35994e 5% 10%)}
+.stage.bg-shop{background:linear-gradient(#5b3a2a 0 58%,var(--ink) 58% 59.5%,transparent 59.5%),repeating-linear-gradient(90deg,#8a5a3a 0 9%,#7a4e32 9% 10%)}
+.stage.bg-kampung{background:linear-gradient(#a8dcff 0 28%,#7ed67e 28% 30%,transparent 30%),repeating-linear-gradient(0deg,#4cb865 0 4%,#44a85b 4% 8%)}
+.glow{animation:glw .7s steps(2) infinite}
+@keyframes glw{50%{filter:drop-shadow(0 0 6px #FFD24A) brightness(1.25)}}
+footer{padding-block:30px 50px;text-align:center;color:var(--low);font-size:14px}
+
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr}
+  .loot,.craft,.vs-cards{grid-template-columns:1fr}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .road{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+  .road::before{display:none}
+  .route{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr}
+  .talk img{width:56px;height:56px}
+  .lvl-body{padding:0 12px}
+  .stat{grid-template-columns:96px minmax(0,1fr)}
+  .chain{flex-direction:column}
+  .chain .arr{transform:rotate(90deg)}
+  .hud nav a{font-size:13px;padding:3px 8px}
+  .world-banner img{width:56px;height:56px}
+}
+
+/* ---- Chapter 3 additions ---- */
+.w-sky .world-banner,.w-sky .lvl-head{background:linear-gradient(#8FD3FF,#3D93F0)}
+.vs-cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fighter.s .top{background:linear-gradient(#8FD3FF,#3D93F0)}
+.fighter.x .top{background:linear-gradient(var(--orc1),var(--orc2))}
+.versus.trio{grid-template-columns:1fr auto 1fr}
+.big{font-family:var(--f-disp);font-weight:700;font-size:clamp(32px,6vw,54px);color:var(--gold);line-height:1.05;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
+.mini{font-family:var(--f-px);font-size:12.5px;color:var(--low);letter-spacing:.04em}
+.fac-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.fac-row img{width:44px;height:44px;background:var(--sunken);border:2.5px solid var(--ink);border-radius:10px;padding:3px}
+.fac-row img.spec{border-color:var(--gold)}
+.counters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.counters>div{padding:10px 12px;text-align:center}
+.up{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.up .slab{flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.2;font-size:15px;width:100%;padding-top:10px;padding-bottom:10px}
+.up .slab img{width:32px;height:32px}
+.up .slab small{font-family:var(--f-disp);font-weight:700;font-size:14px;opacity:.95}
+.meter{margin-top:12px}
+.meter .lbl{display:flex;justify-content:space-between;font-family:var(--f-px);font-size:12.5px;color:var(--low);margin-bottom:4px}
+.meterbar{height:16px;background:var(--sunken);border:3px solid var(--ink);border-radius:999px;overflow:hidden}
+.meterbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--go),var(--pr),var(--dg));transition:width .5s}
+.stalls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.stall{padding:12px;text-align:center;min-width:0}
+.stall h4{font-size:19px;display:flex;gap:8px;align-items:center;justify-content:center}
+.stall h4 img{width:36px;height:36px}
+.stall .crew{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:96px;align-content:flex-start;margin:8px 0}
+.stall .crew img{width:40px;height:40px}
+.stall .crew img.new{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.tagp{display:inline-block;font-family:var(--f-disp);font-weight:700;font-size:18px;color:var(--ink);background:var(--gold);border:2.5px solid var(--ink);border-radius:8px;padding:2px 10px}
+.wagebar{height:14px;background:var(--sunken);border:2.5px solid var(--ink);border-radius:999px;overflow:hidden;margin-top:6px}
+.wagebar i{display:block;height:100%;background:var(--go);transition:width .5s}
+.wagebar.low i{background:var(--dg)}
+.sorter .item{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-top:10px}
+.sorter .item img{width:48px;height:48px;flex:none}
+.sorter .item p{font-family:var(--f-disp);font-weight:600;font-size:18px;color:var(--hi)}
+.sorter .opts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+details.dq{border:3px solid var(--ink);border-radius:14px;background:var(--raised);margin-top:12px;overflow:hidden}
+details.dq summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;font-family:var(--f-disp);font-weight:600;font-size:18px;color:var(--hi)}
+details.dq summary::-webkit-details-marker{display:none}
+details.dq summary .n{flex:none;font-family:var(--f-px);font-size:13px;color:var(--ink);background:var(--gold);border:2px solid var(--ink);border-radius:8px;padding:2px 8px;margin-top:2px}
+details.dq summary::after{content:"▼";margin-left:auto;font-size:13px;color:var(--gold);padding-top:4px}
+details.dq[open] summary::after{content:"▲"}
+details.dq .ans{padding:0 16px 14px;border-top:3px solid var(--ink);background:var(--sunken)}
+details.dq .ans h5{font-family:var(--f-px);font-size:13px;color:var(--gold);margin:12px 0 4px;letter-spacing:.04em}
+details.dq .ans ul,details.dq .ans ol{margin:0;padding-left:22px}
+details.dq .ans li+li{margin-top:4px}
+.loopc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
+.loopc .c{padding:10px;text-align:center;font-family:var(--f-disp);font-weight:600;font-size:15px;color:var(--hi);display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
+.loopc .c img{width:36px;height:36px}
+.loopnote{text-align:center;font-family:var(--f-px);color:var(--gold);font-size:13px;margin-top:6px}
+.bg-mall{background:linear-gradient(#fde7c8 0 60%,var(--ink) 60% 61%,transparent 61%),repeating-linear-gradient(90deg,#e9d3b0 0 8%,#dcc29b 8% 16%)}
+.bg-night{background:radial-gradient(circle at 85% 14%,#FFE27A 0 3.5%,transparent 3.8%),linear-gradient(#1c2350 0 52%,#3a2a1c 52% 100%)}
+.bg-night::before{content:"";position:absolute;left:0;right:0;top:30%;height:6%;background:repeating-linear-gradient(90deg,#FF7A98 0 8%,#FFE27A 8% 16%,#7CC8FF 16% 24%);opacity:.85;border-block:3px solid var(--ink)}
+.bg-tamu{background:linear-gradient(#bfe6ff 0 40%,#e8c98f 40% 100%)}
+@media (max-width:820px){
+  .vs-cards.three{grid-template-columns:1fr}
+  .up{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .loopc{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .counters{grid-template-columns:1fr}
+  .stall .crew img{width:32px;height:32px}
+}
+.score{font-family:var(--f-disp);font-weight:700;letter-spacing:.02em}
+.dot{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:3px;vertical-align:middle}
+</style>
+
+<header class="hud">
+  <div class="wrap">
+    <a class="logo" href="../" style="text-decoration:none" aria-label="Back to all chapters"><img class="px" data-s="pin" width="22" height="22" alt="">ECON QUEST · CH.3</a>
+    <nav aria-label="Sections">
+      <a href="../">All chapters</a><a href="#map">Map</a><a href="#kilang">Factory</a><a href="#tamu">Market</a><a href="#agihan">Shares</a><a href="#tangan">Hand</a><a href="#compare">VS</a><a href="#tutorial">Tutorial</a><a href="#boss">Boss</a>
+    </nav>
+  </div>
+  <div class="xp" aria-hidden="true"><i id="xp"></i></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">HISTORY OF ECONOMIC THOUGHT · CHAPTER 3</div>
+      <h1 class="stroke-lg">The Classical School: Adam Smith</h1>
+      <p class="lead">One Scottish professor, one giant book in 1776, one new answer: <b>a nation gets rich from what its people can make</b>, not from a pile of gold. Clear four worlds, practise the tutorial questions, then beat the boss.</p>
+      <div class="question">
+        <a class="slab go" href="#kilang">Start World 1</a>
+        <a class="slab pr" href="#tutorial">Tutorial questions</a>
+        <a class="slab in" href="#boss">Skip to quiz</a>
+      </div>
+    </div>
+    <div class="card versus" role="img" aria-label="Thomas Mun says wealth is gold, Adam Smith says wealth is labour">
+      <div class="side">
+        <div class="say">“GOLD!”</div>
+        <img class="px bob" data-s="mun" width="96" height="96" alt="">
+        <img class="px" data-s="chest" width="56" height="56" alt="">
+        <div class="who">THOMAS MUN<br>Chapter 2 boss</div>
+      </div>
+      <div class="vs stroke-lg">VS</div>
+      <div class="side">
+        <div class="say">“LABOUR!”</div>
+        <img class="px bob2" data-s="smith" width="96" height="96" alt="">
+        <img class="px" data-s="factory" width="56" height="56" alt="">
+        <div class="who">ADAM SMITH<br>Father of economics</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="map">
+    <div class="card map">
+      <h2 class="stroke">World map: Adam Smith's life</h2>
+      <div class="road">
+        <div class="stop m"><div class="node"><img class="px" data-s="smith" width="40" height="40" alt=""></div><div class="yr">1723</div><div class="what">Born in Kirkcaldy, Scotland. Studies at Glasgow and Oxford.</div></div>
+        <div class="stop m"><div class="node"><img class="px" data-s="scroll" width="40" height="40" alt=""></div><div class="yr">1759</div><div class="what"><i>Theory of Moral Sentiments</i>, while a Glasgow professor.</div></div>
+        <div class="stop p"><div class="node"><img class="px" data-s="quesnay" width="40" height="40" alt=""></div><div class="yr">1764–66</div><div class="what">Travels in France, meets Quesnay and the physiocrats.</div></div>
+        <div class="stop p"><div class="node"><img class="px" data-s="book" width="40" height="40" alt=""></div><div class="yr">1776</div><div class="what"><i>Wealth of Nations</i>. The classical school begins.</div></div>
+        <div class="stop"><div class="node"><img class="px" data-s="ship" width="40" height="40" alt=""></div><div class="yr">1778</div><div class="what">Commissioner of customs in Edinburgh, for life.</div></div>
+        <div class="stop"><div class="node"><img class="px" data-s="star" width="40" height="40" alt=""></div><div class="yr">1790</div><div class="what">Dies in Edinburgh.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORLD 1 ================= -->
+<section class="world w-gold" id="kilang">
+  <div class="wrap">
+    <div class="world-banner">
+      <img class="px" data-s="factory" width="80" height="80" alt="">
+      <div>
+        <div class="tag">WORLD 1 · THE FACTORY · Wealth of Nations</div>
+        <h2 class="stroke-lg">Division of Labour</h2>
+        <p>Smith's big question was how a country creates wealth and keeps growing. His answer starts in a factory: split the work into small jobs.</p>
+      </div>
+    </div>
+
+    <!-- 1-1 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">1-1</span><h3 class="stroke">Meet the classical squad</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
+          <p>I'm the founder of the classical school. My teammates came after me: <b>Jeremy Bentham, Thomas Malthus, David Ricardo, J.B. Say and J.S. Mill</b>.</p>
+          <p>Our whole philosophy is <b>economic liberalism</b>: personal liberty, private property, individual initiative and private enterprise. Let people run their own business.</p></div></div>
+        <div class="g2">
+          <div class="card tile bug"><span class="n" style="background:var(--goHi)">1</span><div><p><b>Laissez-faire.</b> “That government is best which governs least.”</p></div></div>
+          <div class="card tile bug"><span class="n" style="background:var(--goHi)">2</span><div><p><b>Market economy</b> with free and perfect competition.</p></div></div>
+          <div class="card tile bug"><span class="n" style="background:var(--goHi)">3</span><div><p><b>Full employment.</b> The economy adjusts itself, with no government help needed.</p></div></div>
+          <div class="card tile bug"><span class="n" style="background:var(--goHi)">4</span><div><p><b>Harmony of interests.</b> Each person chasing their own interest ends up serving society.</p></div></div>
+          <div class="card tile bug"><span class="n" style="background:var(--goHi)">5</span><div><p><b>All economic activities matter</b>, especially industry. (Physiocrats said only farming.)</p></div></div>
+          <div class="card tile bug"><span class="n" style="background:var(--goHi)">6</span><div><p><b>Economic laws.</b> A proper method to analyse the economy.</p></div></div>
+          <div class="card tile bug"><span class="n" style="background:var(--goHi)">7</span><div><p><b>Economy as a whole.</b> Today we call that the <b>macroeconomic</b> approach.</p></div></div>
+          <div class="card tile" style="display:flex;align-items:center;gap:10px"><img class="px" data-s="star" width="40" height="40" alt=""><p><b>Memory trick:</b> <span class="pxf" style="color:var(--gold)">L-M-F-H-A-E-W</span> → “<b>L</b>et <b>M</b>arkets <b>F</b>ix <b>H</b>ard <b>A</b>nd <b>E</b>asy <b>W</b>ork”.</p></div>
+        </div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">TAMAN EXAMPLE</span><p>The kedai runcit in your taman decides what to stock, what to charge and when to open. No ministry tells the owner to sell Milo instead of Nescafé. That's <b>private enterprise</b> and <b>individual initiative</b>.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD</span><p><b>Hong Kong</b> was ranked the world's freest economy by the Heritage Foundation's index every year from 1995 to 2019: low taxes, few rules, free trade. It's the closest modern example of the classical recipe.</p></div>
+        </div>
+        <div class="ex warn" style="background:#2c3a52"><span class="tag" style="background:var(--prHi)">FROM YOUR LECTURE</span>
+          <p><b>The self-adjusting economy failed its big test.</b> Classical economists said that if there is unemployment, wages fall, firms hire again, and the economy returns to full employment on its own. Then came the <b>Great Depression</b> (from 1929): mass unemployment lasted for years. <b>John Maynard Keynes</b> explained why: when nobody is buying, cheaper workers don't make firms produce more, so the government must <b>boost demand</b>. (That's a later chapter.)</p>
+          <p><b>Perfect competition isn't perfect either.</b> Joseph Schumpeter argued that perfectly competitive markets don't innovate much, so they may not grow. After the classical school came the marginalists, such as Alfred Marshall.</p></div>
+      </div>
+    </article>
+
+    <!-- 1-2 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">1-2</span><h3 class="stroke">Why is Smith the “father of economics”?</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH · PROFESSOR OF LOGIC, THEN MORAL PHILOSOPHY, GLASGOW</span>
+          <p>First I wrote about ethics (<i>Theory of Moral Sentiments</i>, 1759). Then I turned to law and political economy and wrote <i>An Inquiry into the Nature and Causes of the Wealth of Nations</i> (1776).</p>
+          <p>Most of my ideas already existed in earlier writers. The trouble was that their good ideas sat next to lots of bad ones. I sorted the useful from the useless and joined the useful ones into <b>one logical theory</b> of how the economy works.</p></div></div>
+        <div class="chain" aria-label="Chain: division of labour, better technology, higher productivity, wealth of nations">
+          <div class="card c"><img class="px" data-s="worker" alt="">Division of labour</div><div class="arr">▶</div>
+          <div class="card c"><img class="px" data-s="gear" alt="">Better technology</div><div class="arr">▶</div>
+          <div class="card c"><img class="px" data-s="pin" alt="">Each worker makes more</div><div class="arr">▶</div>
+          <div class="card c"><img class="px" data-s="house" alt="">Wealth of the nation ↑</div>
+        </div>
+        <div class="g3">
+          <div class="card tile"><h4><img class="px" data-s="worker" alt="">Labour = source of wealth</h4><p>A nation's wealth comes from its <b>labour</b>, and grows when each worker becomes more productive.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="chest" alt="">Attack on mercantilism</h4><p>The book was a challenge to the mercantilists. Gold isn't wealth. Goods are.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="scroll" alt="">Smith vs Ricardo</h4><p>Smith asked how wealth is <b>created</b>. David Ricardo later asked how it is <b>shared</b> between groups.</p></div>
+        </div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">CAMPUS EXAMPLE</span><p>Five seniors pass you their notes. Each set has some gems and a lot of rubbish. You keep the gems and rewrite them into one clean study guide. Smith did that for economics.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD</span><p><i>Wealth of Nations</i> came out in 1776, the same year as the American Declaration of Independence. Smith's face was on the Bank of England's £20 note from 2007 to 2023, with a picture of the pin factory beside him.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 1-3 -->
+    <article class="card level" id="pins">
+      <div class="lvl-head"><span class="lvl-no">1-3</span><h3 class="stroke">Watch, then play: the pin factory</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
+          <p>“One man draws out the wire; another straightens it; a third cuts it; a fourth points it…” Making a pin is split into <b>18 separate operations</b>.</p>
+          <p>One man doing every step alone makes <b>about one pin a day</b>. With the work divided, each man makes <b>4,800 pins a day</b>.</p></div></div>
+        <div class="card cut" data-cut="roti"></div>
+        <div class="card narr" id="pinPlay" aria-live="polite">
+          <span class="pill" style="background:var(--goHi)">YOUR TURN · run Smith's pin factory</span>
+          <h4 class="stroke" style="margin-top:8px" id="pinT">10 workers, each making whole pins alone</h4>
+          <p id="pinP">Switch on <b>division of labour</b>, then unlock Smith's 3 reasons it works. Watch the output.</p>
+          <div class="fac-row" id="pinCrew"></div>
+          <div class="counters">
+            <div class="sunk"><div class="mini">PINS PER WORKER PER DAY</div><div class="big" id="pinPer">1</div></div>
+            <div class="sunk"><div class="mini">WHOLE FACTORY (10 WORKERS)</div><div class="big" id="pinTot">10</div></div>
+          </div>
+          <div class="up" id="pinUps"></div>
+          <div class="meter"><div class="lbl"><span>BOREDOM METER (the dark side)</span><span id="borTxt">0%</span></div><div class="meterbar"><i id="borBar"></i></div></div>
+          <div class="fb" id="pinFb"></div>
+          <div class="qnav"><span class="score" id="pinScore">Upgrades: 0 / 4</span><button class="slab" id="pinReset" type="button">Reset factory</button></div>
+        </div>
+        <p style="margin-top:8px;font-size:14px;color:var(--low);text-align:center">Only the start (1) and end (4,800) are Smith's numbers. How the gain splits between the 3 reasons is made up, to show that all three matter.</p>
+        <div class="g4">
+          <div class="card tile"><h4><img class="px" data-s="pin" alt="">Increased output</h4><p>Output per worker shoots up, as the pin factory shows.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="star" alt="">Skill grows</h4><p>Doing one job again and again makes you great at it. <b>Practice makes perfect.</b></p></div>
+          <div class="card tile"><h4><img class="px" data-s="clock" alt="">Time saved</h4><p>No time lost walking between tasks and changing tools.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="gear" alt="">Machines</h4><p>Simple, repeated tasks are easy to mechanise. Division of labour is the <b>mother of invention</b>.</p></div>
+        </div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">MALAYSIA EXAMPLE</span><p>Malaysia is the world's biggest maker of <b>rubber gloves</b>. In a glove factory in Klang or Ipoh, one line dips the formers, another strips the gloves, another tests them for holes, another packs them. Nobody makes a whole glove alone. That's how a few factories supply most of the world's hospitals.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD · YOUR LECTURER'S CAR EXAMPLE</span><p>Your lecturer used car-making: build the frame, fit the engine, and so on, each worker on one small part, which is then easy to automate. In 1913 <b>Henry Ford</b> split car assembly into small steps on a moving line. Building one Model T went from more than 12 hours to about 1.5 hours, and the car became cheap enough for ordinary workers.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 1-4 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">1-4</span><h3 class="stroke">The bigger the market, the more you can split</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
+          <p>Division of labour is <b>limited by the extent of the market</b>. If only 20 people buy your pins, you can't keep 10 specialists busy. Industries that sell to the <b>international market</b> have the most room to divide labour.</p></div></div>
+        <div class="loopc" aria-label="Loop: bigger market, more division of labour, better technology, higher national income, even bigger market">
+          <div class="card c"><img class="px" data-s="ship" alt="">Market grows (more trade)</div>
+          <div class="card c"><img class="px" data-s="worker" alt="">More division of labour</div>
+          <div class="card c"><img class="px" data-s="gear" alt="">Better technology</div>
+          <div class="card c"><img class="px" data-s="coin" alt="">National income ↑</div>
+          <div class="card c"><img class="px" data-s="house" alt="">People buy more, so the market grows again</div>
+        </div>
+        <div class="loopnote">↻ AND SO ON: AN EVER-EXPANDING ECONOMY</div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">KAMPUNG EXAMPLE</span><p>Kak Ros sells kuih to a kampung of 200 people, so she does everything herself. Put her kuih on Shopee and GrabFood in the Klang Valley, with millions of buyers, and now she can hire one helper just to wrap and another just to deliver. A bigger market made the split possible.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD</span><p><b>Intel</b> opened in Penang in 1972 to assemble chips for the whole world. Because the market is global, Penang firms can specialise in a single step, like chip testing or packaging, and still have enough customers.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 1-5 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">1-5</span><h3 class="stroke">The dark side of division of labour</h3></div>
+      <div class="lvl-body">
+        <div class="g3">
+          <div class="card tile bug"><span class="n">1</span><div><p><b>Monotony.</b> Extreme division of labour makes work boring.</p></div></div>
+          <div class="card tile bug"><span class="n">2</span><div><p><b>No pleasure.</b> Doing the same task all day, the worker finds no joy in the job.</p></div></div>
+          <div class="card tile bug"><span class="n">3</span><div><p><b>Immobility of labour.</b> A one-skill worker can't easily switch jobs, so there's a bigger risk of <b>unemployment</b> when trade is bad.</p></div></div>
+        </div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">MALAYSIA EXAMPLE</span><p>A glove-line worker who only strips gloves, 12 hours a day. When glove demand crashed after the COVID boom, makers shut production lines, and a worker with one narrow skill had nowhere easy to go.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD</span><p>Charlie Chaplin's film <i>Modern Times</i> (1936) shows a factory worker who tightens the same bolts so long that he keeps twisting anything that looks like a bolt, even after work.</p></div>
+        </div>
+        <div class="ex warn"><span class="tag">HEADS UP</span><p>Your slides say Smith “was not aware” of these disadvantages. In fact, later in the same book (Book V) Smith warned that repetitive work can leave a worker “as stupid and ignorant as it is possible” to become, and wanted public schooling to fix it. Write the slide's version if your lecturer marks by it, but now you know.</p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= WORLD 2 ================= -->
+<section class="world w-green" id="tamu">
+  <div class="wrap">
+    <div class="world-banner">
+      <img class="px" data-s="tikar" width="80" height="80" alt="">
+      <div>
+        <div class="tag">WORLD 2 · THE MARKET · value and price</div>
+        <h2 class="stroke-lg">What makes things worth something?</h2>
+        <p>Smith's theories of value: value in use vs value in exchange, the labour theory of value, and natural vs market price.</p>
+      </div>
+    </div>
+
+    <!-- 2-1 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">2-1</span><h3 class="stroke">The water and diamond puzzle</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
+          <p>There are two kinds of value. <b>Value in use</b> is how useful something is (its utility). <b>Value in exchange</b> is how much other stuff it can buy (its purchasing power).</p>
+          <p>Nothing is more useful than <b>water</b>, but it buys almost nothing. A <b>diamond</b> is almost useless, but it buys a lot.</p></div></div>
+        <figure class="card fig" style="background:var(--sunken)">
+          <svg viewBox="0 0 600 270" role="img" aria-label="Water: high value in use, low value in exchange. Diamond: low value in use, high value in exchange">
+            <line x1="40" y1="220" x2="560" y2="220" style="stroke:var(--low);stroke-width:3"/>
+            <image href="" data-svgs="drop" x="120" y="228" width="34" height="34"/>
+            <image href="" data-svgs="diamond" x="410" y="228" width="34" height="34"/>
+            <rect x="90" y="40" width="50" height="180" rx="6" style="fill:var(--inHi);stroke:var(--ink);stroke-width:4"/>
+            <rect x="150" y="206" width="50" height="14" rx="4" style="fill:var(--gold);stroke:var(--ink);stroke-width:4"/>
+            <rect x="380" y="196" width="50" height="24" rx="4" style="fill:var(--inHi);stroke:var(--ink);stroke-width:4"/>
+            <rect x="440" y="30" width="50" height="190" rx="6" style="fill:var(--gold);stroke:var(--ink);stroke-width:4"/>
+            <text x="115" y="30" text-anchor="middle" class="t-low" style="font-size:13px">in use</text>
+            <text x="175" y="196" text-anchor="middle" class="t-low" style="font-size:13px">exchange</text>
+            <text x="405" y="186" text-anchor="middle" class="t-low" style="font-size:13px">in use</text>
+            <text x="465" y="20" text-anchor="middle" class="t-low" style="font-size:13px">exchange</text>
+            <text x="250" y="110" class="halo" style="font-size:20px">WATER</text>
+            <text x="250" y="134" class="t-low" style="font-size:14px">keeps you alive,</text>
+            <text x="250" y="152" class="t-low" style="font-size:14px">costs sen</text>
+            <text x="300" y="70" text-anchor="end" class="halo t-gold" style="font-size:20px">DIAMOND</text>
+            <text x="300" y="52" text-anchor="end" class="t-low" style="font-size:14px">you can't drink it,</text>
+          </svg>
+          <figcaption><span class="dot" style="background:var(--inHi)"></span> value in use (utility) &nbsp; <span class="dot" style="background:var(--gold)"></span> value in exchange (purchasing power). Bar heights are a sketch, not data.</figcaption>
+        </figure>
+        <div class="loot">
+          <div class="ex local"><span class="tag">MALAYSIA EXAMPLE</span><p>In Selangor, 1,000 litres of tap water costs less than RM1. A small diamond ring at a jeweller in Jalan Masjid India costs thousands. But during the Klang Valley water cuts, people queued with pails for water, and nobody was queueing for diamonds.</p></div>
+          <div class="ex real"><span class="tag">WHAT CAME NEXT</span><p>Smith couldn't fully solve this puzzle. In the 1870s the <b>marginalists</b> did: price depends on the value of the <i>last</i> unit you get. Water is everywhere, so one more litre is worth little. Diamonds are rare, so one more is worth a lot.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2-2 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">2-2</span><h3 class="stroke">Labour theory of value: hours set the price</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
+          <p>In a simple economy of hunters and fishers, <b>labour is the main source of value</b>. Things trade according to the hours of work needed to make them. (Malthus and Ricardo used this theory too.)</p></div></div>
+        <div class="card tbl" style="background:var(--sunken)">
+          <table>
+            <thead><tr><th>Slide example</th><th>Labour time needed</th><th>Income per hour</th><th>Cost of production</th></tr></thead>
+            <tbody>
+              <tr><td>Beaver</td><td>Trap 12 + hunt 8 = <b>20 hrs</b></td><td>$10</td><td class="tot">$200</td></tr>
+              <tr><td>Deer</td><td>Bow &amp; arrow 4 + hunt 6 = <b>10 hrs</b></td><td>$10</td><td class="tot">$100</td></tr>
+              <tr><td colspan="4" class="hot">P<sub>deer</sub> / P<sub>beaver</sub> = 10 / 20 = 1/2, so <b>P<sub>beaver</sub> = 2 × P<sub>deer</sub></b>. One beaver trades for two deer.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="g2">
+          <div class="card tile"><h4><img class="px" data-s="tikar" alt="">Sabah tamu version</h4><p>A <b>tikar mengkuang</b> takes 20 hours to weave. A <b>bakul rotan</b> takes 10 hours. So 1 tikar = 2 bakul. If a bakul sells for RM50, a tikar should sell for RM100.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="scroll" alt="">Formula to remember</h4><p><span class="pxf" style="color:var(--gold)">P<sub>A</sub> / P<sub>B</sub> = hours<sub>A</sub> / hours<sub>B</sub></span></p><p>Tutorial Q3: A = 15 hrs, B = 45 hrs → P<sub>A</sub>/P<sub>B</sub> = 15/45 = 1/3, so <b>P<sub>B</sub> = 3 P<sub>A</sub></b>.</p></div>
+        </div>
+        <div class="ex local"><span class="tag">WHAT IF THE PRICE IS WRONG?</span><p>If beaver hunters earn more per hour than deer hunters, workers move into beaver hunting. More beavers come to market, the beaver price falls, and workers keep moving until <b>hourly earnings are equal</b> in both jobs. That's the equilibrium. You'll play this in level 2-3.</p></div>
+      </div>
+    </article>
+
+    <!-- 2-3 -->
+    <article class="card level" id="pricegame">
+      <div class="lvl-head"><span class="lvl-no">2-3</span><h3 class="stroke">Watch, then play: natural price vs market price</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
+          <p>When a price just covers the ordinary rate of <b>rent, wages and profit</b> spent making and selling a thing, it sells at its <b>natural price</b> (the long-run price).</p>
+          <p>The <b>market price</b> on any given day can be above or below that, depending on supply and the <b>effectual demand</b> (people willing to pay the natural price). When they differ, <b>prices signal opportunity</b>: profit-seeking <b>entry</b> and loss-avoiding <b>exit</b> pull the market price back to the natural price.</p></div></div>
+        <div class="card cut" data-cut="boba"></div>
+        <div class="card narr" id="tamuPlay" aria-live="polite">
+          <span class="pill" style="background:var(--goHi)">YOUR TURN · Tamu Kota Belud: tikar vs bakul</span>
+          <h4 id="tmT" class="stroke" style="margin-top:8px"></h4><p id="tmP"></p>
+          <div class="stalls">
+            <div class="card stall"><h4><img class="px" data-s="tikar" alt="">Tikar weavers</h4><div class="mini">20 HOURS PER TIKAR</div><div class="crew" id="crewT"></div><span class="tagp" id="prT">RM100</span><div class="score" style="margin-top:6px;display:block" id="wgT">RM5.00 / hour</div><div class="wagebar" id="wbT"><i></i></div></div>
+            <div class="card stall"><h4><img class="px" data-s="bakul" alt="">Bakul weavers</h4><div class="mini">10 HOURS PER BAKUL</div><div class="crew" id="crewB"></div><span class="tagp">RM50</span><div class="score" style="margin-top:6px;display:block" id="wgB">RM5.00 / hour</div><div class="wagebar" id="wbB"><i></i></div></div>
+          </div>
+          <div class="opts" id="tmOpts"></div><div class="fb" id="tmFb"></div>
+          <div class="qnav"><span class="score" id="tmScore">Mistakes: 0</span><span class="row"><button class="slab" id="tmReset" type="button">Restart</button><button class="slab go" id="tmNext" type="button" hidden>Next ▶</button></span></div>
+        </div>
+        <figure class="card fig" style="background:var(--sunken)">
+          <svg viewBox="0 0 600 190" role="img" aria-label="Natural price of a RM5 nasi lemak split into wages RM2.50, rent RM1 and profit RM1.50">
+            <text x="300" y="30" text-anchor="middle" style="font-size:18px">Natural price of a RM5 nasi lemak</text>
+            <rect x="40" y="55" width="260" height="60" style="fill:var(--inHi);stroke:var(--ink);stroke-width:4"/>
+            <rect x="300" y="55" width="104" height="60" style="fill:var(--orc1);stroke:var(--ink);stroke-width:4"/>
+            <rect x="404" y="55" width="156" height="60" style="fill:var(--gold);stroke:var(--ink);stroke-width:4"/>
+            <text x="170" y="92" text-anchor="middle" class="t-ink" style="font-size:17px">WAGES RM2.50</text>
+            <text x="352" y="92" text-anchor="middle" class="t-ink" style="font-size:15px">RENT RM1</text>
+            <text x="482" y="92" text-anchor="middle" class="t-ink" style="font-size:16px">PROFIT RM1.50</text>
+            <text x="170" y="140" text-anchor="middle" class="t-low" style="font-size:13px">cook, plus the farmer and fisher</text>
+            <text x="170" y="157" text-anchor="middle" class="t-low" style="font-size:13px">hidden inside the rice and ikan bilis</text>
+            <text x="352" y="140" text-anchor="middle" class="t-low" style="font-size:13px">stall, padi land</text>
+            <text x="482" y="140" text-anchor="middle" class="t-low" style="font-size:13px">reward for risk</text>
+            <text x="482" y="157" text-anchor="middle" class="t-low" style="font-size:13px">(includes interest)</text>
+          </svg>
+          <figcaption>Numbers are made up. Smith's point: every price breaks down into wages (labour), rent (land) and profit (capital). Price = unit cost doesn't mean zero profit, only zero <b>extra</b> (supernormal) profit.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 2-4 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">2-4</span><h3 class="stroke">3 bugs in the labour theory of value</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="student" alt="Student sprite"><div class="bubble"><span class="who">YOU</span>
+          <p>Wait, so which theory of value did Smith actually use? <b>Several.</b> Labour value for simple hunting economies, cost of production (unit cost) for industrial Britain. His discussion is sometimes contradictory, and your slides say so.</p></div></div>
+        <div class="g3">
+          <div class="card tile bug"><span class="n">1</span><div><p><b>Hard to measure labour.</b> Smith used time, but workers aren't equally efficient. A slow worker spends more hours. Is the slow worker's pin worth more?</p></div></div>
+          <div class="card tile bug"><span class="n">2</span><div><p><b>Misdirected labour has no value.</b> Work that doesn't do its job is worth nothing, however many hours it took.</p><p class="lc">40 hours making durian cendol nobody wants: lots of labour, zero value.</p></div></div>
+          <div class="card tile bug"><span class="n">3</span><div><p><b>Rare things.</b> It can't explain art and antiques.</p><p class="lc">A rare 1950s P. Ramlee film poster sells for far more than the labour that printed it.</p></div></div>
+        </div>
+        <div class="ex warn"><span class="tag">BIG ONE FOR THE EXAM</span><p>The classical theory <b>ignores demand</b> and says production cost is the only thing that sets price. That works fairly well in the <b>long run</b>, but it's not useful for the <b>short run</b>.</p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= WORLD 3 ================= -->
+<section class="world w-lag" id="agihan">
+  <div class="wrap">
+    <div class="world-banner">
+      <img class="px" data-s="coin" width="80" height="80" alt="">
+      <div>
+        <div class="tag">WORLD 3 · WHO GETS WHAT · distribution</div>
+        <h2 class="stroke-lg">Wages, Profit, Rent, Capital, Money</h2>
+        <p>Workers get wages, capitalists get profit (and interest), landlords get rent. Smith had a theory for each, sometimes more than one.</p>
+      </div>
+    </div>
+
+    <!-- 3-1 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">3-1</span><h3 class="stroke">Wages: the iron law and the bargaining table</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
+          <p>I used different wage theories at different times. One was a form of the <b>Iron Law of Wages</b>: in the long run, wages are pulled to the <b>subsistence level</b>, just enough to keep a worker and their family alive.</p></div></div>
+        <figure class="card fig" style="background:var(--sunken)">
+          <svg viewBox="0 0 600 250" role="img" aria-label="Wages swing above and below the subsistence line and get pulled back by population changes">
+            <line x1="40" y1="130" x2="570" y2="130" style="stroke:var(--gold);stroke-width:4;stroke-dasharray:10 8"/>
+            <text x="565" y="120" text-anchor="end" class="t-gold" style="font-size:15px">SUBSISTENCE WAGE</text>
+            <path d="M40 130 C 100 40, 160 40, 220 130 S 340 220, 400 130 S 500 80, 570 130" style="fill:none;stroke:var(--inHi);stroke-width:6"/>
+            <text x="130" y="38" text-anchor="middle" class="halo" style="font-size:15px">wages high</text>
+            <text x="130" y="76" text-anchor="middle" class="t-low" style="font-size:13px">→ families grow → more workers</text>
+            <text x="130" y="93" text-anchor="middle" class="t-low" style="font-size:13px">→ wages pushed DOWN</text>
+            <text x="310" y="232" text-anchor="middle" class="halo" style="font-size:15px">wages too low</text>
+            <text x="310" y="176" text-anchor="middle" class="t-low" style="font-size:13px">→ population falls → fewer workers</text>
+            <text x="310" y="193" text-anchor="middle" class="t-low" style="font-size:13px">→ wages pushed UP</text>
+          </svg>
+          <figcaption>So any extra output goes to <b>capitalists</b>, who save it and invest in machines, which allows more division of labour and technological progress.</figcaption>
+        </figure>
+        <div class="g2">
+          <div class="card tile"><h4><img class="px" data-s="towkay" alt="">Wages by bargaining</h4><p>The wage rate also depends on <b>bargaining power</b>. Employers are few and can plan together. Workers are many. In Smith's Britain, employers could agree among themselves, but <b>unions were not allowed</b>, and there were laws against raising wages but none against lowering them.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="scroll" alt="">So, iron law or not?</h4><p>Tutorial Q4 asks this. Smith used <b>more than one</b> wage theory, so the honest answer is “partly”. The name “Iron Law of Wages” came decades later, from Ferdinand Lassalle in the 1860s.</p></div>
+        </div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">MALAYSIA TODAY</span><p>Smith's Britain had laws stopping wages from going up. Malaysia now has the opposite: a legal <b>minimum wage</b> (RM1,700 a month since February 2025), and workers may join unions such as those under the MTUC.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD</span><p>Britain's <b>Combination Acts</b> of 1799–1800 made trade unions illegal, just as Smith described. They were repealed in 1824.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3-2 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">3-2</span><h3 class="stroke">Profit and interest</h3></div>
+      <div class="lvl-body">
+        <div class="g2">
+          <div class="card tile"><h4><img class="px" data-s="towkay" alt="">Profit = reward for risk</h4><p>Profit is what the entrepreneur gets for <b>taking risk</b>. Workers must be paid before the goods are sold, so the boss is really a <b>moneylender</b> to the workers. That's why profit also <b>includes interest</b>.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="coin" alt="">Interest</h4><p>Interest is what the <b>borrower pays the lender</b> for the chance to make a profit with the money. So interest <b>rises and falls with profit</b>.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="gear" alt="">Falling rate of profit</h4><p>Economic progress depends on profits. But as more capital piles up, owners compete in the same trades, so the <b>rate of profit falls</b> over time, and growth slows.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="worker" alt="">Wages vs profit</h4><p>Usually they move in <b>opposite directions</b>. Exceptions: in <b>new colonies</b> both can be high; in a <b>stationary state</b> both can be low.</p></div>
+        </div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">BAZAAR EXAMPLE</span><p>Kak Ros pays her helper RM60 every Friday, before Sunday's bazaar, when the kuih is actually sold. She's lending her own money for two days. Part of her profit is really interest on that.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD</span><p>Smith's own example of a <b>stationary state</b> was China in his time: huge and rich, but not growing, with low wages. His “new colonies” were the American colonies, where land was plentiful and both wages and profits were high.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3-3 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">3-3</span><h3 class="stroke">Rent: the landlord's slice</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="landlord" alt="Landlord sprite"><div class="bubble"><span class="who">TOK NGAH · LANDLORD (back from Chapter 2)</span>
+          <p>Smith has <b>several</b> explanations of my rent, and some contradict each other. And he doesn't like landlords very much.</p></div></div>
+        <div class="g2">
+          <div class="card tile"><h4><img class="px" data-s="house" alt="">Rent as leftover</h4><p>Rent is the <b>residual</b>: what's left of total output after wages and profits are paid.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="chest" alt="">Rent as monopoly price</h4><p>Landowners hold land nobody else can supply, so they charge what they can get.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="sack" alt="">Cost or result?</h4><p>Sometimes rent is part of <b>cost</b>, so it helps set the price. Elsewhere, <b>prices set rent</b>: high or low rent is the <i>effect</i> of a high or low product price.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="star" alt="">Who wins from progress?</h4><p>Wages sink to subsistence and competition pushes profits down, so <b>only rent-earners</b> gain as the economy progresses.</p></div>
+        </div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">MALAYSIA EXAMPLE</span><p>A new MRT station opens next to a row of shoplots. Rents go up. The landlord didn't cook better food or work longer hours, but collects more. That's the kind of gain from “progress” Smith was suspicious of.</p></div>
+          <div class="ex real"><span class="tag">SMITH SAID IT</span><p>Smith wrote that landlords “love to reap where they never sowed”.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3-4 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">3-4</span><h3 class="stroke">Capital: sort the mamak's stuff</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
+          <p><b>Capital accumulation</b> is essential for industrial development. Capital appears in three forms: as an <b>instrument</b> of production, as a <b>source of revenue</b>, and as a <b>fund to maintain workers</b>. I split a person's stock into three portions:</p></div></div>
+        <div class="g3">
+          <div class="card tile"><h4><img class="px" data-s="sack" alt="">1 · Consumption stock</h4><p>Used up directly. Gives <b>no revenue or profit</b>. Food and clothes at home.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="gear" alt="">2 · Fixed capital</h4><p>Earns money <b>without changing hands</b>. Machines, improved land.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="coin" alt="">3 · Circulating capital</h4><p>Earns money only by <b>circulating</b> (changing owners). Cash, materials, finished goods not yet sold.</p></div>
+        </div>
+        <div class="card narr sorter" data-sort="cap" aria-live="polite"></div>
+        <div class="g2">
+          <div class="card tile"><h4><img class="px" data-s="chest" alt="">Saving = investment</h4><p>Income not consumed becomes investment: “an act of saving is at once an act of investment”. Smith didn't worry much about <b>hoarding</b> (Keynes would, 150 years later).</p></div>
+          <div class="card tile"><h4><img class="px" data-s="worker" alt="">Labour-intensive first</h4><p>During development, Smith favoured <b>labour-intensive</b> investment, which creates lots of jobs.</p><p class="lc">Like Malaysia in the 1970s: electronics assembly and textiles in free trade zones, before moving to high-tech.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3-5 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">3-5</span><h3 class="stroke">Money: just the wheel, not the cargo</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
+          <p>The mercantilists made too much of money. A nation's true wealth is <b>“not only in its gold and silver, but in its lands, houses, and consumable goods of all different kinds”</b>.</p>
+          <p>Money only <b>measures value</b> and <b>moves goods around</b>. It's the <b>great wheel of circulation</b>. It doesn't add to society's revenue; production does. And <b>paper money beats gold</b>, because it takes far less effort to produce.</p></div></div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">MALAYSIA TODAY</span><p>You pay for teh tarik with DuitNow QR or Touch 'n Go. That's even less effort than paper. The wheel got lighter, but your wealth is still the stuff you can buy, not the digits. And Bank Negara controls how money is issued, which Smith also wanted.</p></div>
+          <div class="ex real"><span class="tag">CH.2 CALLBACK</span><p>Thomas Mun: “Gold IS wealth.” Smith: “Gold is a tool for moving wealth.” Spain's Potosí silver (Chapter 2) proved Smith's point: lots of metal, rising prices, no lasting riches.</p></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= WORLD 4 ================= -->
+<section class="world w-orc" id="tangan">
+  <div class="wrap">
+    <div class="world-banner">
+      <img class="px" data-s="hand" width="80" height="80" alt="">
+      <div>
+        <div class="tag">WORLD 4 · THE INVISIBLE HAND · markets and government</div>
+        <h2 class="stroke-lg">Laissez-faire, Free Trade, Government</h2>
+        <p>The crowning beauty of <i>Wealth of Nations</i>: people chasing their own interest can produce a good outcome for everyone. But Smith still gave the government a few jobs.</p>
+      </div>
+    </div>
+
+    <!-- 4-1 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">4-1</span><h3 class="stroke">Watch: the invisible hand at the pasar malam</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
+          <p>Every individual “intends only his own gain, and he is in this, as in many other cases, <b>led by an invisible hand</b> to promote an end which was no part of his intention.”</p></div></div>
+        <div class="card cut" data-cut="pasar"></div>
+        <div class="chain" aria-label="Self-interest plus consumer sovereignty plus competition gives a good social outcome">
+          <div class="card c"><img class="px" data-s="worker" alt="">Self-interest</div><div class="arr">+</div>
+          <div class="card c"><img class="px" data-s="buyer" alt="">Consumer sovereignty: buyers decide what gets made</div><div class="arr">+</div>
+          <div class="card c"><img class="px" data-s="towkay" alt="">Competition: prices pushed down to unit cost</div><div class="arr">=</div>
+          <div class="card c"><img class="px" data-s="star" alt="">Best goods at the lowest price, no government control</div>
+        </div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">MALAYSIA EXAMPLE</span><p>When it pours in KL at 6pm, Grab fares go up. Drivers aren't trying to be heroes; they just want the higher fare. But their self-interest sends more cars exactly where stranded people need them. Invisible hand, with an app.</p></div>
+          <div class="ex real"><span class="tag">SMITH SAID IT</span><p>It's not from the kindness of the butcher, the brewer or the baker that we get our dinner, but from their regard to their own interest. (Paraphrasing Book I.)</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4-2 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">4-2</span><h3 class="stroke">Competition is key (and Smith didn't trust bosses)</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="towkay" alt="Businessman sprite"><div class="bubble"><span class="who">THE TOWKAYS</span>
+          <p>What if all of us sellers just… agree on one high price? No more competing.</p></div></div>
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
+          <p>Exactly what I feared. Given the chance, businessmen will do anything to <b>reduce competition</b>, gang up on consumers and charge <b>more than the competitive price</b>. They also lobby the government for favours. The invisible hand only works when there's real competition.</p></div></div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">MALAYSIA EXAMPLE</span><p>Malaysia's <b>Competition Act 2010</b> created the Malaysia Competition Commission (<b>MyCC</b>), which can fine firms that fix prices or share markets. It's Smith's worry turned into law.</p></div>
+          <div class="ex real"><span class="tag">WHY IT MATTERS</span><p>Your slides call Smith a pioneer of the modern study of the <b>politics of lobbying</b>: firms using government to protect themselves from competition.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4-3 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">4-3</span><h3 class="stroke">Free trade (with 4 exceptions)</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
+          <p>“It is the maxim of every prudent master of a family, never to attempt to make at home what it will cost him more to make than to buy.” What's wise for a family is wise for a nation.</p>
+          <p>Free trade makes the market bigger, which allows more division of labour. And unlike the mercantilists, I say a rich neighbour is <b>good</b> for trade, just as a rich man is a better customer than a poor one.</p></div></div>
+        <p style="font-family:var(--f-disp);color:var(--hi);font-size:19px">When Smith accepted tariffs (strategic trade policy)</p>
+        <div class="g4">
+          <div class="card tile"><h4><img class="px" data-s="shield" alt="">Defence</h4><p>For <b>national security</b>.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="scroll" alt="">Equal tax</h4><p>To tax imports the same as home goods that are already taxed.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="ship" alt="">Retaliation</h4><p>To pressure other governments into cutting their tariffs.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="worker" alt="">Go slowly</h4><p>Remove protection gradually, so workers in threatened industries aren't all jobless at once.</p></div>
+        </div>
+        <div class="loot">
+          <div class="ex local"><span class="tag">MALAYSIA EXAMPLE</span><p>Malaysia is in <b>AFTA, RCEP and CPTPP</b>, three big free trade deals. But rice imports are still managed (through BERNAS) for <b>food security</b>, a cousin of Smith's national-security exception.</p></div>
+          <div class="ex real"><span class="tag">REAL WORLD</span><p>When the US raised tariffs on many countries in 2025, some governments answered with tariffs of their own to push for a deal. That's Smith's <b>retaliation</b> exception.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4-4 -->
+    <article class="card level" id="govgame">
+      <div class="lvl-head"><span class="lvl-no">4-4</span><h3 class="stroke">Play: is it the government's job?</h3></div>
+      <div class="lvl-body">
+        <div class="talk"><img class="px" data-s="smith" alt="Adam Smith sprite"><div class="bubble"><span class="who">ADAM SMITH</span>
+          <p>Governments are often wasteful, corrupt and incompetent, so keep the state small. It has <b>three major duties</b>: (1) protect society from foreign attack, (2) run a system of justice, (3) build and keep up <b>public works</b> and institutions that private businesses can't run profitably.</p>
+          <p>I also accepted legal limits on <b>interest rates</b>, a state <b>Post Office</b>, control over bankers issuing <b>paper money</b>, and compulsory <b>elementary education</b>.</p></div></div>
+        <div class="card narr sorter" data-sort="gov" aria-live="polite"></div>
+      </div>
+    </article>
+
+    <!-- 4-5 -->
+    <article class="card level">
+      <div class="lvl-head"><span class="lvl-no">4-5</span><h3 class="stroke">The 4 canons of taxation</h3></div>
+      <div class="lvl-body">
+        <div class="g4">
+          <div class="card tile"><h4><img class="px" data-s="star" alt="">Equity</h4><p>Pay according to your <b>ability to pay</b>. Justice.</p><p class="lc">LHDN's income tax rates rise as income rises.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="scroll" alt="">Certainty</h4><p>How much, when and how to pay must be <b>clear</b>, not arbitrary.</p><p class="lc">Published tax rates and a fixed e-Filing deadline.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="clock" alt="">Convenience</h4><p>Collected in a way that is <b>convenient for the taxpayer</b>.</p><p class="lc">PCB: tax taken from your salary each month, when you have the money.</p></div>
+          <div class="card tile"><h4><img class="px" data-s="coin" alt="">Economy</h4><p>Collected at <b>minimum cost</b> to the government.</p><p class="lc">Online e-Filing instead of armies of clerks.</p></div>
+        </div>
+        <div class="card narr sorter" data-sort="tax" aria-live="polite"></div>
+        <div class="ex local"><span class="tag">MEMORY TRICK · E-C-C-E</span><p><b>E</b>veryone <b>C</b>an <b>C</b>ount <b>E</b>asily: Equity, Certainty, Convenience, Economy.</p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section class="world w-sky" id="compare">
+  <div class="wrap">
+    <div class="world-banner">
+      <img class="px" data-s="star" width="80" height="80" alt="">
+      <div>
+        <div class="tag">CHARACTER SELECT</div>
+        <h2 class="stroke-lg">Mercantilists VS Physiocrats VS Smith</h2>
+        <p>Chapters 2 and 3 in one table. Great for “compare and contrast” questions.</p>
+      </div>
+    </div>
+    <div class="vs-cards three">
+      <div class="card fighter m"><div class="top"><img class="px" data-s="mun" alt=""><div><div class="sub">~1500 to 1776</div><h3 class="stroke">Mercantilists</h3></div></div>
+        <div class="stat"><span class="k">WEALTH IS</span><span>Gold and silver</span></div>
+        <div class="stat"><span class="k">SOURCE</span><span>Foreign trade surplus</span></div>
+        <div class="stat"><span class="k">GOV ROLE</span><span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i></span>Heavy</span></div>
+        <div class="stat"><span class="k">TRADE</span><span>Protect, export more</span></div>
+        <div class="stat"><span class="k">MONEY</span><span>Money = wealth</span></div>
+        <div class="stat"><span class="k">WORLD</span><span>Zero-sum</span></div>
+      </div>
+      <div class="card fighter p"><div class="top"><img class="px" data-s="quesnay" alt=""><div><div class="sub">1750 to 1780</div><h3 class="stroke">Physiocrats</h3></div></div>
+        <div class="stat"><span class="k">WEALTH IS</span><span>Real goods from land</span></div>
+        <div class="stat"><span class="k">SOURCE</span><span>Agriculture only</span></div>
+        <div class="stat"><span class="k">GOV ROLE</span><span><span class="pips"><i class="f"></i><i></i><i></i></span>Minimal</span></div>
+        <div class="stat"><span class="k">TRADE</span><span>Free, but sterile</span></div>
+        <div class="stat"><span class="k">MONEY</span><span>Medium of exchange</span></div>
+        <div class="stat"><span class="k">WORLD</span><span>Natural order</span></div>
+      </div>
+      <div class="card fighter s"><div class="top"><img class="px" data-s="smith" alt=""><div><div class="sub">from 1776</div><h3 class="stroke">Classical (Smith)</h3></div></div>
+        <div class="stat"><span class="k">WEALTH IS</span><span>Goods made by labour</span></div>
+        <div class="stat"><span class="k">SOURCE</span><span>Labour + division of labour, all sectors</span></div>
+        <div class="stat"><span class="k">GOV ROLE</span><span><span class="pips"><i class="f"></i><i></i><i></i></span>Minimal: defence, justice, public works</span></div>
+        <div class="stat"><span class="k">TRADE</span><span>Free trade, 4 exceptions</span></div>
+        <div class="stat"><span class="k">MONEY</span><span>Wheel of circulation</span></div>
+        <div class="stat"><span class="k">WORLD</span><span>Harmony of interests, trade helps both sides</span></div>
+      </div>
+    </div>
+    <div class="card cheat" style="margin-top:18px">
+      <h3 class="stroke">Power-ups (memory tricks)</h3>
+      <div class="g2">
+        <div class="sunk power"><span class="pu">1 → 4800</span><p>Pin factory: about <b>1</b> pin a day alone, <b>4,800</b> each with division of labour. 18 operations.</p></div>
+        <div class="sunk power"><span class="pu">P-T-M</span><p>Why division works: <b>P</b>ractice, <b>T</b>ime saved, <b>M</b>achines.</p></div>
+        <div class="sunk power"><span class="pu">W-R-P</span><p>Natural price = <b>W</b>ages + <b>R</b>ent + <b>P</b>rofit. Market price swings around it.</p></div>
+        <div class="sunk power"><span class="pu">H ÷ H</span><p>Labour value: P<sub>A</sub>/P<sub>B</sub> = hours<sub>A</sub>/hours<sub>B</sub>. 20 vs 10 hours → 1 beaver = 2 deer.</p></div>
+        <div class="sunk power"><span class="pu">D-J-P</span><p>Government's 3 duties: <b>D</b>efence, <b>J</b>ustice, <b>P</b>ublic works.</p></div>
+        <div class="sunk power"><span class="pu">E-C-C-E</span><p>Canons of taxation: Equity, Certainty, Convenience, Economy.</p></div>
+      </div>
+    </div>
+    <div class="ex warn" style="margin-top:18px"><span class="tag">PATCH NOTES · SMALL SLIDE SLIPS</span>
+      <ul>
+        <li>Smith's birthplace is <b>Kirkcaldy</b> (slide spells it “Kircaldy”).</li>
+        <li>Slide 17 says Smith wasn't aware of the downsides of division of labour. He actually warned about them in Book V (see level 1-5).</li>
+        <li>“Iron Law of Wages” is a later label (Lassalle, 1860s). Smith's own view mixed subsistence, bargaining and growth. Useful for Tutorial Q4.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TUTORIAL ================= -->
+<section class="world w-gold" id="tutorial">
+  <div class="wrap">
+    <div class="world-banner">
+      <img class="px" data-s="scroll" width="80" height="80" alt="">
+      <div>
+        <div class="tag">TRAINING ARENA · TECO 3243</div>
+        <h2 class="stroke-lg">Tutorial: Chapter 3 discussion questions</h2>
+        <p>Your 6 discussion questions. Try each one in your head first, then open the answer plan. These are outlines to build on, not final answers to copy.</p>
+      </div>
+    </div>
+
+    <details class="dq"><summary><span class="n">Q1</span>According to Adam Smith, what is the most important factor that determines the wealth of a nation?</summary><div class="ans">
+      <h5>ONE-LINE ANSWER</h5><p><b>The division of labour</b>, because it raises the productivity of labour, and labour is the source of wealth.</p>
+      <h5>ANSWER PLAN</h5><ol>
+        <li>Wealth is the goods a nation produces, not its gold (his attack on mercantilism).</li>
+        <li>Labour is the main source of wealth. Wealth grows when each worker produces more.</li>
+        <li>Productivity depends on technology, and technology depends on the division of labour.</li>
+        <li>Three reasons it works: practice (skill), no time lost switching tasks, and easier mechanisation.</li>
+        <li>Evidence: the pin factory, about 1 pin a day alone vs 4,800 each when the 18 operations are divided.</li>
+        <li>Limit: division of labour depends on the extent of the market, so free trade and capital accumulation help it grow.</li></ol>
+      <h5>EXAMPLE TO DROP IN</h5><p>Malaysia's glove factories and Penang's chip plants: one step per line, selling to the whole world.</p>
+    </div></details>
+
+    <details class="dq"><summary><span class="n">Q2</span>Why did Smith argue that laissez-faire capitalism is better than other models such as socialism?</summary><div class="ans">
+      <h5>WATCH OUT</h5><p>Smith died in 1790, before socialism existed as a movement. So answer as “Smith's arguments explain why a free market beats a state-planned economy”.</p>
+      <h5>ANSWER PLAN</h5><ol>
+        <li><b>Invisible hand:</b> people chasing their own interest are led to serve society (harmony of interests). No planner is needed.</li>
+        <li><b>Consumer sovereignty:</b> buyers decide what gets produced, not officials.</li>
+        <li><b>Competition</b> pushes prices down to unit cost, so the most useful goods are made at the lowest price.</li>
+        <li><b>Prices signal opportunity:</b> profit-seeking entry and loss-avoiding exit move resources to where they're needed, with no central command.</li>
+        <li><b>Incentives:</b> private property and profit reward effort and risk-taking, which drives saving, investment and division of labour.</li>
+        <li><b>Government failure:</b> Smith saw governments as wasteful, corrupt and incompetent, so a small state does less harm.</li></ol>
+      <h5>BALANCE IT</h5><p>Smith was not “no government at all”: he wanted defence, justice, public works and education, and he distrusted businessmen who collude. Real-world support: North vs South Korea, or East vs West Germany.</p>
+    </div></details>
+
+    <details class="dq"><summary><span class="n">Q3</span>Good A takes 15 labour hours, Good B takes 45. Using the labour theory of value, find the relative prices of A and B.</summary><div class="ans">
+      <h5>WORKING</h5><p>P<sub>A</sub> / P<sub>B</sub> = labour hours of A / labour hours of B = 15 / 45 = <b>1/3</b></p>
+      <p>So <b>P<sub>B</sub> = 3 P<sub>A</sub></b>. One unit of B exchanges for three units of A.</p>
+      <h5>ADD THE EXPLANATION</h5><ul>
+        <li>Value depends on the labour time needed to produce a good.</li>
+        <li>If B sold for more than 3 A, workers making B would earn more per hour, so workers would move into B. Supply of B rises and its price falls until hourly earnings are equal and P<sub>B</sub> = 3P<sub>A</sub> again. (Like the tikar game in level 2-3.)</li>
+        <li>Example with money: if A costs RM20 (RM1.33 an hour), B should cost RM60.</li></ul>
+    </div></details>
+
+    <details class="dq"><summary><span class="n">Q4</span>Did Smith's wage theory amount to an Iron Law of Wages (subsistence)? Do you agree or disagree?</summary><div class="ans">
+      <h5>SUGGESTED POSITION</h5><p><b>Partly agree.</b> One of Smith's wage theories was a form of the subsistence (Iron Law) theory, but it wasn't his only one.</p>
+      <h5>AGREE SIDE</h5><ul>
+        <li>Wages tend toward subsistence: above it, population grows and pushes wages down; below it, population falls and wages rise.</li>
+        <li>So extra output goes to capitalists, who invest in machinery and further division of labour.</li></ul>
+      <h5>DISAGREE SIDE</h5><ul>
+        <li>Smith also had a <b>bargaining</b> theory: wages depend on the power of workers vs employers (employers could combine, unions couldn't, laws stopped wages rising).</li>
+        <li>He said wages can stay <b>above subsistence in a growing economy</b> (high wages in the American colonies), and called a liberal reward of labour a sign of growing wealth.</li>
+        <li>The term “Iron Law of Wages” came later (Lassalle, 1860s) and fits Ricardo and Malthus more strictly.</li></ul>
+      <h5>CONCLUSION</h5><p>Smith used several wage theories at different times, so calling his whole view an iron law is too strong.</p>
+    </div></details>
+
+    <details class="dq"><summary><span class="n">Q5</span>Discuss the areas in which Smith believed the government should intervene.</summary><div class="ans">
+      <h5>THE 3 MAJOR DUTIES</h5><ol>
+        <li><b>Defence:</b> protect society from foreign attack. (ATM, the Malaysian Armed Forces.)</li>
+        <li><b>Justice:</b> set up the administration of justice. (Courts, police, contract law.)</li>
+        <li><b>Public works and institutions</b> that private entrepreneurs can't run profitably. (Roads, bridges, LRT.)</li></ol>
+      <h5>EXTRAS FROM YOUR SLIDES</h5><ul>
+        <li>Legal control over <b>interest rates</b> (Malaysia's Moneylenders Act caps loan interest).</li>
+        <li>State-run <b>Post Office</b>.</li>
+        <li>Control over the issue of <b>paper money</b> by bankers (Bank Negara Malaysia).</li>
+        <li>Compulsory <b>elementary education</b> (primary school is compulsory in Malaysia).</li>
+        <li><b>Taxation</b> to pay for all this, following the 4 canons: equity, certainty, convenience, economy.</li>
+        <li>Limited <b>tariffs</b>: national security, matching domestic taxes, retaliation, and gradual removal of protection.</li></ul>
+      <h5>FRAME IT</h5><p>Otherwise, laissez-faire: government should not tell businesses what to produce or what to charge.</p>
+    </div></details>
+
+    <details class="dq"><summary><span class="n">Q6</span>Does Smith agree that business owners should earn profits?</summary><div class="ans">
+      <h5>SHORT ANSWER</h5><p><b>Yes, but only fair, competitive profits.</b></p>
+      <h5>YES BECAUSE</h5><ul>
+        <li>Profit is the reward for <b>risk-taking</b>.</li>
+        <li>The owner pays workers before goods are sold, acting as a lender, so profit includes <b>interest</b> on that capital.</li>
+        <li><b>Economic progress depends on profits</b>: profits are saved and invested in machinery and more division of labour.</li>
+        <li>Price = unit cost still includes a normal profit. Only <b>supernormal</b> profit is competed away.</li></ul>
+      <h5>BUT</h5><ul>
+        <li>Smith distrusted businessmen who collude to cut competition and overcharge, and who lobby for favours.</li>
+        <li>Competition should keep profit at its ordinary rate, and the rate of profit tends to fall over time.</li></ul>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= BOSS ================= -->
+<section class="world w-bub" id="boss">
+  <div class="wrap">
+    <div class="world-banner">
+      <img class="px" data-s="slime" width="80" height="80" alt="">
+      <div>
+        <div class="tag">FINAL BOSS</div>
+        <h2 class="stroke-lg">Si Peperiksaan returns</h2>
+        <p>The exam slime is back, now with Adam Smith questions. Every right answer is a hit.</p>
+      </div>
+    </div>
+    <div class="card boss">
+      <div class="boss-top">
+        <img class="px bob" data-s="slime" alt="Exam slime boss">
+        <div class="hp"><div class="lbl"><span>SI PEPERIKSAAN</span><span id="hpTxt">HP 10/10</span></div><div class="bar"><i id="hpBar"></i></div></div>
+      </div>
+      <div class="sunk qbox">
+        <div class="qnav" style="margin-top:0"><span class="score" id="qNo">Q1 / 10</span><span class="score" id="qScore">Hits: 0</span></div>
+        <p class="q" id="qText" style="margin-top:8px"></p>
+        <div class="opts" id="qOpts"></div>
+        <div class="fb" id="qFb"></div>
+        <div class="qnav"><button class="slab" id="qRestart" type="button">Restart</button><button class="slab go" id="qNext" type="button" disabled>Next question ▶</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><p style="margin-bottom:8px"><a class="slab sm" href="../">◀ Back to all chapters</a></p>Made from your Chapter 3 slides and discussion questions (Classical School of Economic Thought). Pixel art drawn in code; LihFolk Ink &amp; Candy style.</footer>
+
+<script>
+(function(){
+const PAL={k:"#160F2B",w:"#FFFFFF",c:"#ECE9FA",y:"#FFD24A",o:"#FFB224",O:"#B06B00",b:"#A0682F",d:"#6B4220",s:"#F5C9A0",S:"#D99A6C",g:"#25C773",G:"#7BF5A6",h:"#12804A",u:"#3D93F0",U:"#7CC8FF",r:"#EE3D66",R:"#9A1838",p:"#9257F2",P:"#CF9BFF",n:"#2D2852",q:"#3a2a1c",x:"#9C94DB",X:"#6E66B3",t:"#F2CE6B",T:"#C9962E",e:"#4A437A"};
+function person(o){
+  const R=["................","................","................","................",
+  "....kkkkkkkk....","....kssssssk....","....kskssksk....","....ksskkssk....",".....kssssk.....",
+  "....kAAAAAAk....","...kAAAAAAAAk...","..ksAAAAAAAAsk..","..ksAAAAAAAAsk..",
+  "...kBBBBBBBBk...","....kBBkkBBk....","....kkk..kkk...."].map(r=>r.split(""));
+  for(const r of R)for(let i=0;i<16;i++){if(r[i]==="A")r[i]=o.A;if(r[i]==="B")r[i]=o.B}
+  if(o.hat)o.hat.forEach((row,i)=>{if(row)R[i]=row.padEnd(16,".").split("")});
+  if(o.px)o.px.forEach(([y,x,c])=>{R[y][x]=c});
+  return R.map(r=>r.join(""));
+}
+const S={
+coin:["................",".....kkkkkk.....","...kkyyyyyykk...","..kyywwyyyyyok..","..kywyyyyyyyok..",".kyywyykkyyyyok.",".kyyyykyykyyyok.",".kyyyykyyyyyyok.",".kyyyyykkyyyyok.",".kyyyyyyykyyyok.",".kyyyykyykyyyok.","..kyyyykkyyyok..","..kyyyyyyyyook..","...kkooooookk...",".....kkkkkk.....","................"],
+chest:["................","....ky.yyk.yk...","...kkkkkkkkkk...","..kbbbbbbbbbbk..",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kkkkkkyykkkkkk.",".kbbbbbkykbbbbk.",".kbbbbbbkbbbbbk.",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kbbbbbbbbbbbbk.",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kkkkkkkkkkkkkk.","................"],
+ship:[".......krr......",".......krrrr....",".......k........","......kwk.......",".....kwwwk......",".....kwwwwk.....","....kwwwwwwk....","....kwwwwwwwk...","...kkkkkkkkkkk..",".......k........",".kkkkkkkkkkkkkk.",".kbbbbbbbbbbbbk.","..kbbbbbbbbbbk..","...kddddddddk...","UUUUkkkkkkkkUUUU","uUUuuUUuuUUuuUUu"],
+sack:["................","......kkkk......",".....kttttk.....","......kTTk......",".....kttttk.....","....kttttttk....","...kttttttttk...","..kttwtttttttk..","..ktwttttttttk..","..kttttttttttk..","..ktttttttttTk..","..kttttttttTTk..","...kttttttTTk...","....kkkkkkkk....","................","................"],
+scroll:["................","..kkkkkkkkkkk...",".kccccccccccck..",".kckkkkkkkkcck..",".kccccccccccck..",".kckkkkkkkccck..",".kccccccccccck..",".kckkkkkkkkcck..",".kccccccccccck..",".kckkkkkccccck..",".kccccccccccck..","..kccccccccccck.","...kkkkkkkkkkk..","................","................","................"],
+star:["................",".......kk.......","......kyyk......","......kyyk......",".....kyyyyk.....","kkkkkkywyyykkkkk","kyyyyywyyyyyyyok",".kyyyyyyyyyyyok.","..kyyyyyyyyyok..","...kyyyyyyyyk...","...kyyyyyyyok...","..kyyyykkyyyok..","..kyyok..kyyok..",".kyok......kyok.",".kkk........kkk.","................"],
+slime:["................","................","......kkkk......","....kkPPPPkk....","...kPPPPPPPPk...","..kPPwwPPwwPPk..","..kPkkkPPkkkPk..","..kPkwkPPkwkPk..",".kPPPPPPPPPPPPk.",".kPPPPkkkkPPPPk.",".kPPPkwPPwkPPPk.",".kpPPPPPPPPPPpk.",".kppppppppppppk.","..kkkkkkkkkkkk..","................","................"],
+roti:["................","................","....kkkkkkkk....","..kkttttttttkk..",".kttTTttttTTttk.",".ktTttTTTTttTtk.","kttTtTttttTtTttk","kttTtTtTTtTtTttk","kttTtTtTTtTtTttk","kttTtTttttTtTttk",".ktTttTTTTttTtk.",".kttTTttttTTttk.","..kkttttttttkk..","....kkkkkkkk....","................","................"],
+pin:["................","...........kk...","..........kxxk..","..........kxxk..","...........kk...","..........kx....",".........kx.....","........kx......",".......kx.......","......kx........",".....kx.........","....kx..........","...kx...........","..kx............","..k.............","................"],
+cup:["........kk......",".......kr.......","..kkkkkkrkkkkk..","..kwwwwwrwwwwk..","...kttttrtttk...","...kttttttttk...","...kttttttttk...","...kttttttttk...","....kttttttk....","....ktkttktk....","....kkttkttk....","....ktkttktk....","....kkkkkkkk....","................","................","................"],
+diamond:["................","................","....kkkkkkkk....","...kUwUUUUwUk...","..kUUUUUUUUUUk..",".kkkkkkkkkkkkkk.","..kuUUuuuUUuk...","...kuUuuuUuk....","....kuUuuUk.....",".....kuUUk......","......kuk.......",".......k........","................","................","................","................"],
+drop:["................",".......kk.......","......kUUk......","......kUUk......",".....kUUUUk.....",".....kUUUUk.....","....kUwUUUUk....","...kUwUUUUUuk...","...kUwUUUUUuk...","...kUUUUUUUuk...","...kUUUUUUuuk...","....kUUUUuuk....",".....kkuuukk....","......kkkk......","................","................"],
+tikar:["................","................","..kkkkkkkkkkkk..","..ktTtTtTtTtTk..","..kTtTtTtTtTtk..","..ktTtTtTtTtTk..","..kTtTrTrTtTtk..","..ktTrtrtrTtTk..","..kTtTrTrTtTtk..","..ktTtTtTtTtTk..","..kTtTtTtTtTtk..","..ktTtTtTtTtTk..","..kkkkkkkkkkkk..","..k.k.k.k.k.k...","................","................"],
+bakul:["................","................","....kkkkkkkk....","...k........k...","..k..........k..","..kkkkkkkkkkkk..","..kbdbdbdbdbdk..","..kdbdbdbdbdbk..","..kbdbdbdbdbdk..","...kdbdbdbdbk...","...kbdbdbdbdk...","....kdbdbdbk....","....kkkkkkkk....","................","................","................"],
+shield:["................","..kkkkkkkkkkkk..","..kuuuuyyuuuuk..","..kuuuuyyuuuuk..","..kuuuuyyuuuuk..","..kyyyyyyyyyyk..","..kyyyyyyyyyyk..","..kuuuuyyuuuuk..","..kuuuuyyuuuuk..","...kuuuyyuuuk...","...kuuuyyuuuk...","....kuuyyuuk....",".....kuyyuk.....","......kkkk......","................","................"],
+gear:["................",".......kk.......","...kk.kxxk.kk...","...kxkkxxkkxk...","....kxxxxxxk....","..kkxxkkkkxxkk..",".kxxxk....kxxxk.",".kxxxk....kxxxk.","..kkxxkkkkxxkk..","....kxxxxxxk....","...kxkkxxkkxk...","...kk.kxxk.kk...",".......kk.......","................","................","................"],
+hand:["................","......kk........",".....kcck.kk....",".....kcckkcck...","..kk.kcckkcck...",".kcckkcckkcckkk.",".kcckkcckkcckcck","..kcckcckkcckcck","..kcccccccccccck","...kccccccccccck","...kcccccccccck.","....kcccccccck..","....kccccccck...",".....kcccccck...",".....kkkkkkkk...","................"],
+factory:["................","..kk............","..kxk...........","..kxk..k...k....","..kxk.kxk.kxk...","..kxkkxxkkxxk...","..kxxxxxxxxxxk..","..kxxxxxxxxxxk..","..kxkkxxkkxxxk..","..kxkUkxkUkxxk..","..kxkkxxkkxxxk..","..kxxxxxxxxxxk..","..kxxxkkkxxxxk..","..kxxxkdkxxxxk..","kkkkkkkkkkkkkkkk","................"],
+house:["................",".......kk.......","......krrk......",".....krrrrk.....","....krrrrrrk....","...krrrrrrrrk...","..kkkkkkkkkkkk..","...kccccccccck..","...kckkcckkcck..","...kckUkckUkck..","...kckkcckkcck..","...kccckkcccck..","...kccckdkccck..","...kccckdkccck..","..kkkkkkkkkkkkk.","................"],
+book:["................","..kkkkkkkkkkk...","..kooooooooook..","..koyyyyyyyook..","..kooooooooook..","..kookkkkkoook..","..kooooooooook..","..kookkkkkkook..","..kooooooooook..","..kooooooooook..","..kOOOOOOOOOOk..","..kccccccccccck.","..kkkkkkkkkkkk..","................","................","................"],
+clock:["................",".....kkkkkk.....","...kkccccccck...","..kccccrcccccck.","..kcccccrcccck..",".kcccccckccccck.",".kcccccckccccck.",".kcccccckkkkcck.",".kccccccccccck..","..kccccccccccck.","..kccccccccccck.","...kkccccccck...",".....kkkkkk.....","................","................","................"],
+landlord:person({A:"p",B:"y",hat:["","....kkkkkkkk....","....kkkkkkkk....","....kkkkkkkk....","....kkkkkkkk...."]}),
+mun:person({A:"q",B:"q",hat:[".....kkkkkk.....",".....kqqqqk.....",".....kqqqqk.....","...kkkkkkkkkk..."],px:[[9,4,"w"],[9,5,"w"],[9,6,"w"],[9,7,"w"],[9,8,"w"],[9,9,"w"],[9,10,"w"],[9,11,"w"],[9,3,"k"],[9,12,"k"]]}),
+quesnay:person({A:"r",B:"R",hat:["","",".....kkkkkk.....","....kcccccck....","...kcccccccck..."],px:[[5,3,"c"],[6,3,"c"],[7,3,"c"],[8,3,"c"],[5,12,"c"],[6,12,"c"],[7,12,"c"],[8,12,"c"],[8,4,"c"],[8,11,"c"],[9,7,"w"],[9,8,"w"],[10,7,"w"],[10,8,"w"]]}),
+smith:person({A:"u",B:"n",hat:["","","....cccccccc....","...cccccccccc...","...cckkkkkkkcc.."],px:[[5,3,"c"],[6,3,"c"],[7,3,"c"],[5,12,"c"],[6,12,"c"],[7,12,"c"],[9,7,"w"],[9,8,"w"],[10,7,"w"],[10,8,"w"],[9,6,"w"],[9,9,"w"]]}),
+student:person({A:"w",B:"h",hat:["","","....kkkkkkk.....","...kuuuuuuuk....","...kkkkkkkkkkk.."]}),
+worker:person({A:"w",B:"n",hat:["","","","....kkkkkkkk....","....kwwwwwwk...."],px:[[11,4,"r"],[11,11,"r"],[12,4,"r"],[12,11,"r"]]}),
+weaver:person({A:"g",B:"h",hat:["","","....kkkkkkkk....","...kPPPPPPPPk...","...kPkkkkkkPk..."],px:[[5,3,"P"],[6,3,"P"],[7,3,"P"],[8,4,"P"],[5,12,"P"],[6,12,"P"],[7,12,"P"],[8,11,"P"]]}),
+buyer:person({A:"r",B:"u"}),
+towkay:person({A:"e",B:"k",px:[[9,7,"r"],[10,7,"r"],[11,7,"r"],[9,8,"r"],[10,8,"r"]]})
+};
+const cache={};
+function url(name,scale=4){
+  const key=name+scale; if(cache[key])return cache[key];
+  const rows=S[name]; if(!rows)return "";
+  const c=document.createElement("canvas"); c.width=16*scale; c.height=16*scale;
+  const x=c.getContext("2d");
+  rows.forEach((row,yy)=>{row.padEnd(16,".").slice(0,16).split("").forEach((ch,xx)=>{if(ch!=="."&&PAL[ch]){x.fillStyle=PAL[ch];x.fillRect(xx*scale,yy*scale,scale,scale)}})});
+  return cache[key]=c.toDataURL();
+}
+document.querySelectorAll("img[data-s]").forEach(i=>{i.src=url(i.dataset.s)});
+document.querySelectorAll("image[data-svgs]").forEach(i=>{i.setAttribute("href",url(i.dataset.svgs))});
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function countTo(el,to){const from=+(el.dataset.v||0);el.dataset.v=to;const t0=performance.now(),d=700;
+  (function f(t){const k=Math.min(1,(t-t0)/d),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString("en-MY");if(k<1)requestAnimationFrame(f)})(t0)}
+
+/* XP bar */
+const xp=$("xp");
+function onScroll(){const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);xp.style.width=Math.min(100,Math.max(0,p*100))+"%"}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* ---------- Pin factory game ---------- */
+const UPS=[
+ {id:"div",s:"worker",name:"Divide the work",tag:"18 operations",x:1,bor:35,fb:"You split pin-making into <b>18 small operations</b>, one person per step. Output is still 1 pin each… because splitting the job is only the start. Now switch on Smith's <b>3 reasons</b> it raises productivity."},
+ {id:"pr",s:"star",name:"Practice makes perfect",tag:"×20",x:20,bor:20,fb:"Doing one step all day, every worker gets very skilled at it. Smith's reason 1: <b>increase in skill</b>."},
+ {id:"tm",s:"clock",name:"No time lost switching",tag:"×12",x:12,bor:20,fb:"No more walking between tasks or changing tools. Smith's reason 2: <b>saving of time</b>."},
+ {id:"mc",s:"gear",name:"Machines",tag:"×20",x:20,bor:15,fb:"A simple, repeated step is easy to give to a machine. Smith's reason 3: <b>introduction of machinery</b>. Division of labour is the mother of invention."}
+];
+const pinOn={};
+const pinUps=$("pinUps"),pinFb=$("pinFb");
+function pinRender(){
+  const per=UPS.reduce((m,u)=>pinOn[u.id]?m*u.x:m,1),bor=UPS.reduce((m,u)=>pinOn[u.id]?m+u.bor:m,0),n=UPS.filter(u=>pinOn[u.id]).length;
+  countTo($("pinPer"),per);countTo($("pinTot"),per*10);
+  $("borBar").style.width=bor+"%";$("borTxt").textContent=bor+"%";$("pinScore").textContent="Upgrades: "+n+" / 4";
+  $("pinCrew").innerHTML="";for(let i=0;i<10;i++){const im=document.createElement("img");im.className="px"+(pinOn.div?" spec":"");im.alt="";im.src=url(pinOn.div?(i%3===0?"worker":i%3===1?"pin":"gear"):"worker");if(pinOn.div)im.src=url("worker");$("pinCrew").appendChild(im)}
+  $("pinT").textContent=pinOn.div?"10 workers, 18 operations, one step each":"10 workers, each making whole pins alone";
+  [...pinUps.children].forEach((b,i)=>{const u=UPS[i];b.disabled=!!pinOn[u.id]||(u.id!=="div"&&!pinOn.div);b.classList.toggle("go",!!pinOn[u.id])});
+  if(n===4){pinFb.className="fb ok";pinFb.innerHTML="<b>✓ 4,800 PINS EACH.</b> 48,000 for the factory: exactly Smith's numbers. But check the <b>boredom meter</b>: 90%. That's the dark side in level 1-5: monotony, no pleasure in the work, and one-skill workers who can't easily switch jobs."}
+}
+UPS.forEach(u=>{const b=document.createElement("button");b.type="button";b.className="slab";b.innerHTML='<img class="px" alt="" src="'+url(u.s)+'"><span>'+u.name+'</span><small>'+u.tag+'</small>';
+  b.onclick=()=>{pinOn[u.id]=true;pinFb.className="fb ok";pinFb.innerHTML="<b>✓ "+u.name.toUpperCase()+".</b> "+u.fb;pinRender()};pinUps.appendChild(b)});
+$("pinReset").onclick=()=>{for(const k in pinOn)delete pinOn[k];pinFb.className="fb";pinFb.innerHTML="";pinRender()};
+pinRender();
+
+/* ---------- Tamu game: natural vs market price ---------- */
+const TM=[
+ {n:6,D:1,hide:true,t:"Warm-up: labour theory of value",p:"A <b>tikar</b> takes 20 hours to weave. A <b>bakul</b> takes 10 hours. A bakul sells for <b>RM50</b>. By the labour theory of value, what should a tikar sell for?",
+  o:[["RM100",1],["RM50",0,"Then a tikar weaver earns half as much per hour as a bakul weaver. 20 hours vs 10 hours means 1 tikar = 2 bakul."],["RM200",0,"That would mean a tikar takes 4 times the labour of a bakul. It takes 2 times."],["RM20",0,"That's just the hours. Compare them: 20 ÷ 10 = 2, so 2 × RM50."]],
+  ok:"1 tikar = 2 bakul = <b>RM100</b>. Both weavers earn <b>RM5 an hour</b>. That's the <b>natural price</b>.",after:{n:6,D:1}},
+ {n:9,D:1,t:"Market day 1 · too many tikar",p:"This season <b>9 of the 12</b> weavers made tikar. Too many tikar for the buyers, so the market price falls to <b>RM67</b>. Tikar weavers now earn about RM3.35 an hour; bakul weavers still earn RM5. What happens next?",
+  o:[["Some tikar weavers switch to weaving bakul",1],["Some bakul weavers switch to tikar",0,"Why move to the job that pays less per hour?"],["Nothing. Labour hours already set the price",0,"In the long run, yes. But today's market price is below the natural price, so weavers react to it."]],
+  ok:"<b>Loss-avoiding exit.</b> As weavers leave tikar, fewer tikar reach the tamu and the price climbs: RM75, RM86, RM100.",after:{n:6,D:1,walk:[8,7,6]}},
+ {n:6,D:1,t:"Market day 2 · balance",p:"Now 6 weavers make tikar and 6 make bakul. Tikar sells for <b>RM100</b>, and both jobs pay <b>RM5 an hour</b>. What happens next?",
+  o:[["Nobody moves. Market price equals natural price",1],["Everyone switches to tikar because it's pricier",0,"A tikar costs more but takes twice as long. Per hour it pays the same."],["The tikar price keeps rising",0,"Nothing pushes it up: supply matches the effectual demand."]],
+  ok:"<b>Equilibrium.</b> The market price sits at the natural price (RM100), where hourly earnings are equal, matching the 20 hours vs 10 hours.",after:{n:6,D:1}},
+ {n:6,D:1.5,t:"Market day 3 · cruise ship!",p:"A cruise ship docks at Kota Kinabalu and tourists want tikar as souvenirs. Demand jumps and the tikar price shoots to <b>RM150</b>, so tikar weavers earn RM7.50 an hour. What happens next?",
+  o:[["Some bakul weavers switch to tikar",1],["Tikar weavers keep the price at RM150 forever",0,"Competition stops that: other weavers can start making tikar too."],["Nothing changes",0,"A higher hourly income is a signal. People respond to it."]],
+  ok:"<b>Profit-seeking entry.</b> More weavers make tikar, more tikar reach the tamu, and the price slides back: RM129, RM113, RM100.",after:{n:9,D:1.5,walk:[7,8,9]}},
+ {n:9,D:1.5,t:"Long run · where did it end up?",p:"The tourists keep coming, and now 9 weavers make tikar. Where did the tikar price settle?",
+  o:[["Back at RM100, the natural price, with more tikar weavers",1],["Stuck at RM150",0,"Entry kept pushing it down while tikar paid more than bakul."],["Below RM100",0,"Then tikar would pay less than RM5 an hour, and weavers would leave again."]],
+  ok:"Smith's <b>natural price</b> is set by cost (here, labour time). Demand changed <b>how many</b> tikar get made, not the long-run price. That's also the critics' point: this theory ignores demand, so it works for the long run but not the short run.",after:{n:9,D:1.5}}
+];
+let ti=0,tmiss=0,tsolved=false,tN=6,tD=1,tHide=true;
+const crewT=$("crewT"),crewB=$("crewB");
+function priceOf(n,D){return Math.round(100*D*6/n)}
+function drawTamu(prevN){
+  const P=priceOf(tN,tD),wT=P/20;
+  const fill=(el,k,grow)=>{el.innerHTML="";for(let i=0;i<k;i++){const im=document.createElement("img");im.className="px"+(grow&&i>=k-grow?" new":"");im.alt="";im.src=url("weaver");el.appendChild(im)}};
+  const d=prevN==null?0:tN-prevN;
+  fill(crewT,tN,d>0?d:0);fill(crewB,12-tN,d<0?-d:0);
+  $("prT").textContent=tHide?"RM ?":"RM"+P;
+  $("wgT").textContent=tHide?"? / hour":"RM"+wT.toFixed(2)+" / hour";
+  $("wbT").querySelector("i").style.width=(tHide?0:Math.min(100,wT/8*100))+"%";$("wbT").classList.toggle("low",!tHide&&wT<5-.01);
+  $("wbB").querySelector("i").style.width=(5/8*100)+"%";$("wbB").classList.toggle("low",!tHide&&wT>5+.01);
+}
+function tamuRender(){
+  tsolved=false;$("tmNext").hidden=true;$("tmFb").className="fb";$("tmFb").innerHTML="";$("tmOpts").innerHTML="";
+  if(ti>=TM.length){$("tmT").textContent="Tamu cleared!";$("tmP").innerHTML="You saw market prices swing and get pulled back to the natural price by <b>entry and exit</b>. Mistakes: <b>"+tmiss+"</b>.";return}
+  const s=TM[ti];tN=s.n;tD=s.D;tHide=!!s.hide;drawTamu();
+  $("tmT").textContent=s.t;$("tmP").innerHTML=s.p;
+  shuffle([...s.o]).forEach(o=>{const b=document.createElement("button");b.type="button";b.className="slab";b.textContent=o[0];b.onclick=()=>tamuPick(o,b);$("tmOpts").appendChild(b)});
+}
+function tamuPick(o,b){
+  if(tsolved)return;const s=TM[ti];
+  if(o[1]){tsolved=true;[...$("tmOpts").children].forEach(x=>{if(x!==b)x.disabled=true});b.classList.add("go");
+    $("tmFb").className="fb ok";$("tmFb").innerHTML="<b>✓ CORRECT.</b> "+s.ok;tHide=false;
+    const a=s.after;tD=a.D;
+    if(a.walk){a.walk.forEach((n,i)=>setTimeout(()=>{const p=tN;tN=n;drawTamu(p)},450*(i+1)))}else{tN=a.n;drawTamu()}
+    $("tmNext").hidden=false;$("tmNext").textContent=ti===TM.length-1?"Finish ▶":"Next market day ▶"}
+  else{tmiss++;b.classList.add("dg");b.disabled=true;$("tmFb").className="fb no";$("tmFb").innerHTML="<b>! NOT QUITE.</b> "+o[2];$("tmScore").textContent="Mistakes: "+tmiss}
+}
+$("tmNext").onclick=()=>{ti++;tamuRender()};
+$("tmReset").onclick=()=>{ti=0;tmiss=0;$("tmScore").textContent="Mistakes: 0";tamuRender()};
+tamuRender();
+
+/* ---------- Sorter games ---------- */
+const SORTS={
+ cap:{title:"SORT IT · Restoran Ali's stock",ask:"Which of Smith's 3 portions is this?",choices:["Consumption stock","Fixed capital","Circulating capital"],items:[
+  ["gear","The tandoor oven at Restoran Ali",1,"It earns money year after year without being sold or changing owners. Fixed capital, like Smith's machines."],
+  ["sack","20 kg of flour in the store room",2,"It only earns money once it's turned into roti and sold. Circulating capital (materials)."],
+  ["coin","Cash in the till for tomorrow's supplies",2,"Money earns only by changing hands. Circulating capital."],
+  ["house","Ali's family's rice and clothes at home",0,"Used up by the family, earning nothing. Consumption stock."],
+  ["factory","The kitchen renovation and new exhaust fan",1,"An improvement that keeps earning without changing owners. Fixed capital, like Smith's “improvement of land”."],
+  ["roti","50 roti cooked but not yet sold",2,"Finished goods still in the seller's hands are circulating capital."]]},
+ gov:{title:"PLAY · Kerja kerajaan? (is it the government's job?)",ask:"What would Adam Smith say?",choices:["Government's job","Leave it to the market"],items:[
+  ["shield","Paying for the army, navy and air force",0,"Duty 1: protect society from foreign attack."],
+  ["cup","Deciding which flavours boba shops may sell",1,"Consumer sovereignty: buyers decide what gets produced."],
+  ["scroll","Running the courts and the police",0,"Duty 2: the administration of justice."],
+  ["roti","Setting the price of roti canai at every mamak",1,"Competition pushes prices down to unit cost. No price control needed."],
+  ["house","Building a bridge no private company would pay for",0,"Duty 3: public works private entrepreneurs can't undertake profitably."],
+  ["student","Making primary school compulsory",0,"Smith wanted compulsory elementary education."],
+  ["worker","Owning and running nasi lemak stalls",1,"Private enterprise does this. Smith thought governments run businesses wastefully."],
+  ["coin","Capping the interest moneylenders can charge",0,"Smith accepted legal control over interest rates. Malaysia's Moneylenders Act does this today."],
+  ["book","Running the Post Office",0,"On Smith's list of things the state could run."],
+  ["gear","Choosing which phones Malaysians should buy",1,"Consumers choose. That's consumer sovereignty."]]},
+ tax:{title:"MATCH · which canon of taxation?",ask:"Which canon does this follow?",choices:["Equity","Certainty","Convenience","Economy"],items:[
+  ["coin","Someone earning RM20,000 a month pays a higher tax rate than someone earning RM3,000.",0,"Paying according to your ability to pay: equity."],
+  ["clock","Your employer takes tax from your salary each month (PCB), right when you're paid.",2,"Paid at the time and in the way easiest for the taxpayer: convenience."],
+  ["scroll","LHDN publishes the tax rates and filing deadline in advance, so nobody has to guess.",1,"A clear amount, time and method, not arbitrary: certainty."],
+  ["gear","Tax filing moves online, so collecting tax costs the government much less.",3,"Collected at minimum cost to the government: economy."]]}
+};
+document.querySelectorAll("[data-sort]").forEach(root=>{
+  const cfg=SORTS[root.dataset.sort];let i=0,score=0,done=false,order=[];
+  root.innerHTML='<span class="pill" style="background:var(--goHi)"></span><div class="card item sunk"><img class="px" alt=""><div><div class="mini"></div><p></p></div></div><div class="opts"></div><div class="fb"></div><div class="qnav"><span class="score"></span><span class="row"><button class="slab" type="button" data-r>Restart</button><button class="slab go" type="button" data-n hidden>Next ▶</button></span></div>';
+  const pill=root.querySelector(".pill"),img=root.querySelector(".item img"),ask=root.querySelector(".item .mini"),txt=root.querySelector(".item p"),opts=root.querySelector(".opts"),fb=root.querySelector(".fb"),sc=root.querySelector(".score"),nx=root.querySelector("[data-n]");
+  pill.textContent=cfg.title;
+  function start(){order=shuffle(cfg.items.map((_,k)=>k));i=0;score=0;render()}
+  function render(){
+    done=false;fb.className="fb";fb.innerHTML="";opts.innerHTML="";nx.hidden=true;
+    sc.textContent="Card "+Math.min(i+1,cfg.items.length)+" / "+cfg.items.length+" · Score "+score;
+    if(i>=cfg.items.length){img.src=url("star");ask.textContent="RESULT";txt.textContent="You scored "+score+" out of "+cfg.items.length+(score===cfg.items.length?". Perfect!":". Hit Restart to try again.");return}
+    const it=cfg.items[order[i]];img.src=url(it[0]);ask.textContent=cfg.ask.toUpperCase();txt.textContent=it[1];
+    cfg.choices.forEach((c,k)=>{const b=document.createElement("button");b.type="button";b.className="slab";b.textContent=c;b.onclick=()=>pick(k,b,it);opts.appendChild(b)});
+  }
+  function pick(k,b,it){
+    if(done)return;done=true;[...opts.children].forEach((x,j)=>{x.disabled=j!==k&&j!==it[2];if(j===it[2]){x.classList.add("go");x.disabled=false}});
+    if(k===it[2]){score++;fb.className="fb ok";fb.innerHTML="<b>✓ YES.</b> "+it[3]}else{b.classList.add("dg");fb.className="fb no";fb.innerHTML="<b>! IT'S “"+cfg.choices[it[2]].toUpperCase()+"”.</b> "+it[3]}
+    sc.textContent="Card "+(i+1)+" / "+cfg.items.length+" · Score "+score;nx.hidden=false;nx.textContent=i===cfg.items.length-1?"See result ▶":"Next ▶";
+  }
+  nx.onclick=()=>{i++;render()};root.querySelector("[data-r]").onclick=start;start();
+});
+
+/* ---------- Cutscene engine ---------- */
+const NAR=["NARRATOR","scroll"];
+const say=(w,s,t)=>[w,s,t];
+const CUTS={
+ roti:{title:"Roti canai rush at a mamak",len:"32 SEC",bg:"bg-shop",game:"#pinPlay",
+  actors:{w1:{s:"worker",x:22,y:44,w:10},w2:{s:"worker",x:47,y:44,w:10},w3:{s:"worker",x:72,y:44,w:10},smith:{s:"smith",x:91,y:26,w:10,h:1}},
+  beats:[
+   {d:3800,say:say(...NAR,"A mamak in Kuala Lumpur, breakfast rush. Three workers, lots of hungry customers."),ops:[["banner","RESTORAN MAMAK, KL",3300],["text","mode",50,22,"VERSION A: EVERYONE DOES EVERYTHING","sm"]]},
+   {d:4200,say:say("ALI","worker","I knead the dough, flip it, cook it, then serve it. Then I start again from zero."),ops:[["fly","roti","w1",[22,64],1300],["fly","roti","w2",[47,64],1300,1,0,1200],["fly","roti","w3",[72,64],1300,1,0,2400]]},
+   {d:3800,say:say(...NAR,"Every switch wastes time: wipe your hands, walk to the tawa, change tools."),ops:[["move","w1",30,44,1500],["move","w2",39,44,1500],["move","w3",80,44,1500],["text","cnt",50,32,"30 ROTI AN HOUR","gold"]],at:[[1900,["move","w1",22,44,1500]],[1900,["move","w2",47,44,1500]],[1900,["move","w3",72,44,1500]]]},
+   {d:3600,say:say(...NAR,"Version B: give each worker ONE job."),ops:[["banner","VERSION B: SPECIALISE",3200],["text","mode",50,22,"VERSION B: ONE JOB EACH","sm"],["text","cnt",50,32,"",""],["text","j1",22,62,"KNEAD","sm"],["text","j2",47,62,"TEBAR (FLIP)","sm"],["text","j3",72,62,"COOK + SERVE","sm"]]},
+   {d:4200,say:say("ALI","worker","Now I only tebar. After ten thousand flips, I'm the fastest in KL."),ops:[["glow","w2"],["fly","roti","w1","w2",700,3,450],["fly","roti","w2","w3",700,3,450,350]]},
+   {d:4000,say:say(...NAR,"No walking around, no changing tools. The roti just moves down the line."),ops:[["fly","roti","w1","w2",600,4,300],["fly","roti","w2","w3",600,4,300,300],["fly","roti","w3",[94,62],600,5,300,600]],at:[[1500,["text","cnt",50,32,"90 ROTI AN HOUR","gold"]]]},
+   {d:5000,say:say("ADAM SMITH","smith","Same three workers, three times the roti. In my pin factory: one pin a day alone, 4,800 each with the work divided!"),ops:[["show","smith"],["banner","DIVISION OF LABOUR",4400]]},
+   {d:3200,say:say(...NAR,"The stall's numbers are made up. Smith's pin numbers are real. Now run his factory."),ops:[["banner","YOUR TURN!",2900]]}
+  ]},
+ boba:{title:"The boba rush",len:"33 SEC",bg:"bg-mall",game:"#tamuPlay",
+  actors:{s1:{s:"cup",x:16,y:36,w:8},s2:{s:"cup",x:38,y:36,w:8,h:1},s3:{s:"cup",x:60,y:36,w:8,h:1},s4:{s:"cup",x:80,y:36,w:8,h:1},
+   b1:{s:"buyer",x:12,y:62,w:7},b2:{s:"buyer",x:20,y:62,w:7},b3:{s:"buyer",x:28,y:62,w:7},b4:{s:"buyer",x:36,y:62,w:7},smith:{s:"smith",x:92,y:20,w:9,h:1}},
+  beats:[
+   {d:3800,say:say(...NAR,"A shopping mall in Kuala Lumpur. Brown-sugar boba arrives, and the queue goes round the corner."),ops:[["banner","THE BOBA RUSH",3300]]},
+   {d:4200,say:say(...NAR,"One cup costs about RM8 to make: milk and pearls, the worker's wages, the shop's rent, a normal profit. That's the NATURAL PRICE."),ops:[["text","nat",50,22,"NATURAL PRICE ≈ RM8","sm"]]},
+   {d:4000,say:say(...NAR,"But the queue is so long, the shop charges RM15. That's the MARKET PRICE."),ops:[["text","p1",16,49,"RM15","gold"],["fly","coin","b1","s1",800,4,300]]},
+   {d:4200,say:say("ADAM SMITH","smith","Market price far above the natural price means extra profit. That's a signal!"),ops:[["show","smith"]]},
+   {d:4600,say:say(...NAR,"Profit-seeking ENTRY: new boba shops open on every corner."),ops:[["banner","ENTRY",2600],["show","s2",0],["show","s3",600],["show","s4",1200],["move","b3",38,62,1400],["move","b4",60,62,1400]],at:[[1800,["text","p1",16,49,"RM11","gold"]],[1800,["text","p2",38,49,"RM11","gold"]],[1800,["text","p3",60,49,"RM11","gold"]],[1800,["text","p4",80,49,"RM11","gold"]]]},
+   {d:4600,say:say(...NAR,"Too many shops now. The price drops to RM7, below cost. Some shops lose money and close."),ops:[["text","p1",16,49,"RM7","red"],["text","p2",38,49,"RM7","red"],["text","p3",60,49,"RM7","red"],["text","p4",80,49,"RM7","red"]],at:[[2200,["banner","EXIT",2200]],[2200,["hide","s4"]],[2200,["text","p4",80,49,"CLOSED","sm"]]]},
+   {d:4500,say:say("ADAM SMITH","smith","The survivors settle at about RM8. The market price is pulled back to the natural price."),ops:[["text","p1",16,49,"RM8","gold"],["text","p2",38,49,"RM8","gold"],["text","p3",60,49,"RM8","gold"],["banner","MARKET PRICE → NATURAL PRICE",4000]]},
+   {d:3300,say:say(...NAR,"These prices are illustrative. Now try it yourself at a Sabah tamu."),ops:[["banner","YOUR TURN!",3000]]}
+  ]},
+ pasar:{title:"The invisible hand at the pasar malam",len:"34 SEC",bg:"bg-night",
+  actors:{v1:{s:"worker",x:16,y:44,w:9},g1:{s:"roti",x:16,y:57,w:5},v2:{s:"towkay",x:45,y:44,w:9},g2:{s:"cup",x:45,y:57,w:5},v3:{s:"weaver",x:72,y:44,w:9},g3:{s:"sack",x:72,y:57,w:5},
+   v4:{s:"worker",x:28,y:44,w:9,h:1},b1:{s:"buyer",x:22,y:66,w:7},b2:{s:"buyer",x:52,y:66,w:7},b3:{s:"buyer",x:80,y:66,w:7},hand:{s:"hand",x:50,y:24,w:12,h:1},smith:{s:"smith",x:91,y:26,w:9,h:1}},
+  beats:[
+   {d:3800,say:say(...NAR,"A pasar malam in Petaling Jaya. Hundreds of sellers, thousands of buyers, and nobody in charge."),ops:[["banner","PASAR MALAM, PJ",3300]]},
+   {d:4200,say:say("ABANG ROTI JOHN","worker","I sell roti john because I want to earn money. Not because I care about your dinner."),ops:[["fly","coin","b1","v1",800,2,350],["text","pr1",16,34,"RM6","gold"]]},
+   {d:4200,say:say("BUYER","buyer","I want the tastiest roti john at the best price. If yours is bad, I walk to the next stall."),ops:[["move","b1",40,66,1400]],at:[[2100,["move","b1",22,66,1400]]]},
+   {d:4600,say:say(...NAR,"Roti john sells out every night, so a new seller sets up next door and charges less."),ops:[["show","v4"]],at:[[1200,["text","pr4",28,34,"RM5","gold"]],[2800,["text","pr1",16,34,"RM5","gold"]]]},
+   {d:4400,say:say(...NAR,"Everyone goes home fed, and every seller earns a living. Nobody planned any of it."),ops:[["fly","roti","v1","b1",900],["fly","cup","v2","b2",900,1,0,300],["fly","sack","v3","b3",900,1,0,600],["fly","coin","b2","v2",900,2,300,1200],["fly","coin","b3","v3",900,2,300,1400]]},
+   {d:5000,say:say("ADAM SMITH","smith","Each one seeks only his own gain, and is led by an invisible hand to help everyone."),ops:[["show","smith"],["show","hand"],["glow","hand"],["banner","THE INVISIBLE HAND",4400]]},
+   {d:4800,say:say("ADAM SMITH","smith","But careful: sellers love to agree on one high price. The hand only works with real competition, and a few rules."),ops:[]},
+   {d:3000,say:say(...NAR,"So what SHOULD the government do? You decide in level 4-4."),ops:[["banner","NEXT: LEVEL 4-4",2700]]}
+  ]}
+};
+function mountCut(root){
+  const def=CUTS[root.dataset.cut];if(!def)return;
+  root.innerHTML='<div class="stage"><div class="layer"></div><div class="banner"></div><div class="cap"><img class="px" alt=""><div><div class="nm"></div><div class="tt"></div></div></div><div class="ov"></div></div>'+
+   '<div class="cut-bar"><button class="slab sm cpause" type="button" aria-label="Play or pause">▶</button><div class="track"><i></i></div><button class="slab sm in cskip" type="button">'+(def.game?"Skip to game":"Skip")+'</button></div>';
+  const stage=root.querySelector(".stage"),layer=root.querySelector(".layer"),banner=root.querySelector(".banner"),cap=root.querySelector(".cap"),ov=root.querySelector(".ov"),bar=root.querySelector(".track i"),pb=root.querySelector(".cpause");
+  const capImg=cap.querySelector("img"),nm=cap.querySelector(".nm"),tt=cap.querySelector(".tt");
+  const events=[];let t=0;
+  def.beats.forEach(b=>{const s=t;events.push({t:s,f:()=>talk(b.say)});(b.ops||[]).forEach(op=>events.push({t:s,f:()=>run(op)}));(b.at||[]).forEach(([ms,op])=>events.push({t:s+ms,f:()=>run(op)}));t+=b.d});
+  const total=t;events.sort((a,b)=>a.t-b.t);
+  let A={},T={},playing=false,ended=false,el=0,last=0,ei=0,raf=0;
+  const TR="translate(-50%,-50%)";
+  function place(e,x,y){e._x=x;e._y=y;e.style.left=x+"%";e.style.top=y+"%"}
+  function pos(r){return Array.isArray(r)?r:[A[r]._x,A[r]._y]}
+  function talk(s){capImg.src=url(s[1]);nm.textContent=s[0];tt.textContent=s[2];cap.classList.add("on");cap.animate([{opacity:.2},{opacity:1}],{duration:220})}
+  function run(op){
+    const k=op[0];
+    if(k==="move"){const e=A[op[1]],fx=e._x,fy=e._y;place(e,op[2],op[3]);e.animate([{left:fx+"%",top:fy+"%"},{left:op[2]+"%",top:op[3]+"%"}],{duration:op[4],easing:"ease-in-out"})}
+    else if(k==="show"){const e=A[op[1]];e.hidden=false;e.animate([{transform:TR+" scale(0)"},{transform:TR+" scale(1.15)",offset:.7},{transform:TR+" scale(1)"}],{duration:350,delay:op[2]||0,fill:"backwards"})}
+    else if(k==="hide"){A[op[1]].hidden=true}
+    else if(k==="fly"){const[,spr,from,to,ms,n=1,stg=0,dl=0]=op;const[fx,fy]=pos(from),[tx,ty]=pos(to);
+      for(let i=0;i<n;i++){const im=document.createElement("img");im.className="px a fly";im.alt="";im.src=url(spr);place(im,tx,ty);layer.appendChild(im);
+        const a=im.animate([{left:fx+"%",top:fy+"%",opacity:0},{opacity:1,offset:.12},{left:(fx+tx)/2+"%",top:Math.min(fy,ty)-12+"%",offset:.5},{left:tx+"%",top:ty+"%",opacity:1,offset:.88},{left:tx+"%",top:ty+"%",opacity:0}],{duration:ms,delay:dl+i*stg,fill:"both",easing:"ease-in-out"});
+        a.onfinish=()=>im.remove()}}
+    else if(k==="text"){let d=T[op[1]];if(!d){d=document.createElement("div");layer.appendChild(d);T[op[1]]=d}
+      d.className="tx "+(op[5]||"");d.textContent=op[4];d.style.left=op[2]+"%";d.style.top=op[3]+"%";d.animate([{transform:TR+" scale(1.35)"},{transform:TR+" scale(1)"}],{duration:260})}
+    else if(k==="clear"){Object.values(T).forEach(d=>d.remove());T={}}
+    else if(k==="glow"){A[op[1]].classList.add("glow")}
+    else if(k==="bg"){stage.className="stage "+op[1]}
+    else if(k==="banner"){banner.getAnimations().forEach(a=>a.cancel());banner.textContent=op[1];
+      banner.animate([{opacity:0,transform:TR+" scale(.6)"},{opacity:1,transform:TR+" scale(1.08)",offset:.08},{opacity:1,transform:TR+" scale(1)",offset:.14},{opacity:1,transform:TR+" scale(1)",offset:.85},{opacity:0,transform:TR+" scale(1)"}],{duration:op[2]||3000,fill:"forwards"})}
+  }
+  function reset(){
+    stage.getAnimations({subtree:true}).forEach(a=>a.cancel());
+    layer.innerHTML="";A={};T={};stage.className="stage "+def.bg;cap.classList.remove("on");banner.textContent="";
+    for(const id in def.actors){const d=def.actors[id],im=document.createElement("img");im.className="px a";im.alt="";im.src=url(d.s);im.style.width=d.w+"%";place(im,d.x,d.y);im.hidden=!!d.h;layer.appendChild(im);A[id]=im}
+    el=0;ei=0;ended=false;bar.style.width="0%";
+  }
+  function loop(ts){
+    if(!playing)return;el+=ts-last;last=ts;
+    while(ei<events.length&&events[ei].t<=el)events[ei++].f();
+    bar.style.width=Math.min(100,el/total*100)+"%";
+    if(el>=total){finish();return}
+    raf=requestAnimationFrame(loop);
+  }
+  function resume(){playing=true;stage.getAnimations({subtree:true}).forEach(a=>{if(a.playState==="paused")a.play()});last=performance.now();raf=requestAnimationFrame(loop);pb.textContent="❚❚"}
+  function pause(){playing=false;cancelAnimationFrame(raf);stage.getAnimations({subtree:true}).forEach(a=>{if(a.playState==="running")a.pause()});pb.textContent="▶"}
+  function start(){reset();ov.hidden=true;resume()}
+  function intro(){ov.hidden=false;ov.innerHTML='<div class="in"><h4 class="stroke-lg"></h4><p></p><div class="row"><button class="slab go" type="button">▶ Watch the demo</button></div></div>';
+    ov.querySelector("h4").textContent=def.title;ov.querySelector("p").textContent="DEMO · "+def.len+" · REAL MALAYSIAN EXAMPLE";ov.querySelector("button").onclick=start}
+  function finish(){playing=false;ended=true;cancelAnimationFrame(raf);pb.textContent="↺";bar.style.width="100%";ov.hidden=false;
+    ov.innerHTML='<div class="in"><h4 class="stroke-lg">Demo done!</h4><div class="row"><button class="slab" type="button" data-r>↺ Watch again</button>'+(def.game?'<button class="slab go" type="button" data-g>Play the game ▶</button>':'')+'</div></div>';
+    ov.querySelector("[data-r]").onclick=start;const g=ov.querySelector("[data-g]");if(g)g.onclick=goGame}
+  function goGame(){const g=document.querySelector(def.game);if(g){g.scrollIntoView({behavior:"smooth",block:"start"});const b=[...g.querySelectorAll("button")].find(x=>!x.disabled);if(b)setTimeout(()=>b.focus({preventScroll:true}),600)}}
+  pb.onclick=()=>{if(ended||(!playing&&el===0))start();else if(playing)pause();else resume()};
+  root.querySelector(".cskip").onclick=()=>{pause();finish();if(def.game)goGame()};
+  reset();intro();
+}
+document.querySelectorAll("[data-cut]").forEach(mountCut);
+
+/* ---------- Boss quiz ---------- */
+const Q=[
+ {q:"According to Smith, the wealth of a nation is increased mainly by…",o:["Piling up gold and silver","The division of labour","Farming only","Raising tariffs"],a:1,e:"Division of labour raises the productivity of labour, and labour is the source of wealth. (Tutorial Q1.)"},
+ {q:"In Smith's pin factory, one man alone makes about 1 pin a day. With division of labour, each man makes about…",o:["18","48","4,800","1 million"],a:2,e:"4,800 pins per man (48,000 for 10 workers), with pin-making split into 18 operations."},
+ {q:"Which of these is NOT one of Smith's 3 reasons division of labour raises productivity?",o:["Practice makes perfect","Less time wasted between tasks","More machinery","Longer working hours"],a:3,e:"His 3 reasons: skill from practice, time saved, and mechanisation. Longer hours isn't one."},
+ {q:"Division of labour is limited by…",o:["The size (extent) of the market","The number of landlords","The amount of gold","The weather"],a:0,e:"A small market can't keep many specialists busy. That's why free trade, which enlarges the market, helps."},
+ {q:"Water is very useful but cheap; diamonds are not very useful but expensive. This shows the difference between…",o:["Rent and profit","Value in use and value in exchange","Wages and interest","Fixed and circulating capital"],a:1,e:"Value in use = utility. Value in exchange = purchasing power over other goods."},
+ {q:"Good A takes 15 labour hours and Good B takes 45. By the labour theory of value…",o:["P_A = 3 × P_B","P_A = P_B","P_B = 3 × P_A","P_B = 45 × P_A"],a:2,e:"P_A / P_B = 15/45 = 1/3, so P_B = 3 P_A. (Tutorial Q3.)"},
+ {q:"Smith's natural price is the price that just covers…",o:["Only wages","Rent, wages and profit at their ordinary rates","Whatever buyers will pay today","The king's taxes"],a:1,e:"Natural price = unit cost = wages + rent + profit. The market price can be above or below it."},
+ {q:"If the market price is far ABOVE the natural price, Smith expects…",o:["Firms to leave the industry","The government to fix the price","Nothing to happen","Profit-seeking entry, pushing the price back down"],a:3,e:"New sellers enter (like the boba shops), supply rises, and the price falls back to the natural price."},
+ {q:"Under the Iron Law of Wages, if wages rise above subsistence…",o:["Population grows and pushes wages back down","Wages keep rising forever","Unions are banned","Rent falls to zero"],a:0,e:"Higher wages → bigger families → more workers → wages pushed back to subsistence."},
+ {q:"Which is NOT one of the government's 3 major duties for Smith?",o:["Defence against foreign attack","Administration of justice","Public works private firms can't run","Setting the prices of goods"],a:3,e:"Defence, justice, public works. Prices are left to competition and the invisible hand."}
+];
+let qi=0,hits=0,answered=false;
+const qText=$("qText"),qOpts=$("qOpts"),qFb=$("qFb"),qNext=$("qNext");
+function renderQ(){
+  answered=false;const it=Q[qi];
+  $("qNo").textContent="Q"+(qi+1)+" / "+Q.length;
+  qText.textContent=it.q;qOpts.innerHTML="";qFb.className="fb";qFb.innerHTML="";
+  qNext.disabled=true;qNext.textContent=qi===Q.length-1?"See result ▶":"Next question ▶";
+  it.o.forEach((t,k)=>{const b=document.createElement("button");b.type="button";b.className="slab";b.textContent=String.fromCharCode(65+k)+". "+t;b.onclick=()=>pick(k,b);qOpts.appendChild(b)});
+}
+function setHP(){const hp=Q.length-hits;$("hpTxt").textContent="HP "+hp+"/"+Q.length;$("hpBar").style.width=(hp/Q.length*100)+"%";$("qScore").textContent="Hits: "+hits}
+function pick(k,b){
+  if(answered)return;answered=true;const it=Q[qi];
+  [...qOpts.children].forEach((x,j)=>{x.disabled=j!==k&&j!==it.a;if(j===it.a){x.classList.add("go");x.disabled=false}});
+  if(k===it.a){hits++;qFb.className="fb ok";qFb.innerHTML="<b>✓ CRITICAL HIT!</b> "+it.e}
+  else{b.classList.add("dg");qFb.className="fb no";qFb.innerHTML="<b>! MISS.</b> "+it.e}
+  setHP();qNext.disabled=false;
+}
+qNext.onclick=()=>{
+  if(qi<Q.length-1){qi++;renderQ()}
+  else{
+    const win=hits>=7;
+    try{const b=+(localStorage.getItem("eq-ch3-best")||0);if(hits>b)localStorage.setItem("eq-ch3-best",String(hits))}catch(e){}
+    qText.textContent=win?"Si Peperiksaan is defeated again! "+hits+"/10.":"The slime survives with "+(10-hits)+" HP. "+hits+"/10. Re-read the levels and try again.";
+    qOpts.innerHTML="";qFb.className="fb "+(win?"ok":"no");
+    qFb.innerHTML=win?"<b>✓ CHAPTER 3 CLEARED.</b> Now try the tutorial questions out loud.":"<b>! TIP.</b> Division of labour, natural vs market price and the 3 duties of government come up most. Replay the games.";
+    qNext.disabled=true;
+  }
+};
+$("qRestart").onclick=()=>{qi=0;hits=0;setHP();renderQ()};
+setHP();renderQ();
+})();
+</script>
