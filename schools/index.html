@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Econ Quest · Schools of Thought</title>
+<meta name="description" content="The 6 big schools of economic thought in pixel art, with Malaysian examples: Classical, Neoclassical, Austrian, Marxist, Chicago and Keynesian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Silkscreen:wght@400;700&display=swap">
+<style>
+/* Layout: school-select screen. Hero with the 6 founders on a stage, a timeline, 6 school tabs that open one detail panel, a compare matrix, "same problem, 6 answers", and a who-said-it game. LihFolk Ink & Candy, dusk theme. */
+:root{color-scheme:dark;
+  --ink:#160F2B;--dusk:#2D2852;--raised:#3B3566;--raisedHi:#4A437A;--sunken:#1F1B3D;
+  --hi:#fff;--mid:#D6D0F5;--low:#B0A9DD;--gold:#FFD24A;
+  --goHi:#7BF5A6;--go:#25C773;--goLip:#12804A;--prHi:#FFE27A;--pr:#FFB224;--prLip:#B06B00;
+  --dgHi:#FF7A98;--dg:#EE3D66;--dgLip:#9A1838;
+  --inHi:#7CC8FF;--in:#3D93F0;--inLip:#1D58A8;--neHi:#9C94DB;--ne:#6E66B3;--neLip:#40397A;
+  --f-disp:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --f-px:"Silkscreen","Courier New",monospace;
+  --pad-x:max(16px,env(safe-area-inset-left,0px));--pad-r:max(16px,env(safe-area-inset-right,0px));}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--dusk);color:var(--mid);font:600 17px/1.6 var(--f-body);
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 30px,transparent 30px 60px);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--pad-x);padding-right:var(--pad-r)}
+h1,h2,h3,h4{font-family:var(--f-disp);color:var(--hi);margin:0;line-height:1.12;text-wrap:balance;font-weight:700}
+p{margin:0} b{color:var(--hi);font-weight:800}
+a{color:var(--inHi)}
+.stroke{color:#fff;text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 4px 0 var(--ink)}
+.stroke-lg{color:#fff;text-shadow:-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),3px 3px 0 var(--ink),0 6px 0 var(--ink)}
+img.px{image-rendering:pixelated;display:block}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+.card{background:linear-gradient(var(--raisedHi),var(--raised));border:3px solid var(--ink);border-radius:16px}
+.slab{--a:var(--neHi);--b:var(--ne);--l:var(--neLip);display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 17px var(--f-disp);color:#fff;text-decoration:none;
+  background:linear-gradient(var(--a),var(--b));border:3px solid var(--ink);border-radius:12px;padding:8px 18px;min-height:48px;cursor:pointer;
+  box-shadow:0 6px 0 var(--l),0 9px 0 var(--ink);text-shadow:-1.5px -1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),1.5px 1.5px 0 var(--ink);transition:transform .05s,box-shadow .05s}
+.slab:hover{filter:brightness(1.06)}
+.slab:active{transform:translateY(4px);box-shadow:0 2px 0 var(--l),0 5px 0 var(--ink)}
+.slab.go{--a:var(--goHi);--b:var(--go);--l:var(--goLip)}
+.slab.sm{font-size:14px;min-height:38px;padding:4px 12px}
+.slab:disabled{filter:saturate(.3) brightness(.8);cursor:default}
+.kicker{font-family:var(--f-px);color:var(--gold);font-size:15px;margin-bottom:6px}
+section{margin-top:44px}
+.sec-h{margin-bottom:14px}
+.sec-h h2{font-size:clamp(26px,4vw,36px)}
+.sec-h p{color:var(--low);font-size:15.5px;margin-top:6px;max-width:70ch}
+
+/* HUD */
+.hud{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:3px solid #000;padding-top:env(safe-area-inset-top,0px)}
+.hud .wrap{display:flex;align-items:center;gap:10px;padding-block:8px;overflow-x:auto;scrollbar-width:none}
+.hud .wrap::-webkit-scrollbar{display:none}
+.hud .logo{font-family:var(--f-px);color:var(--gold);font-size:14px;white-space:nowrap;text-decoration:none;display:flex;gap:6px;align-items:center}
+.hud nav{display:flex;gap:6px;margin-left:auto}
+.hud nav a{font:700 13.5px var(--f-disp);color:var(--hi);text-decoration:none;background:var(--raised);border:2px solid var(--raisedHi);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.hud nav a:hover{background:var(--raisedHi)}
+
+/* hero */
+.hero{padding-block:30px 6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:center}
+.hero h1{font-size:clamp(38px,6.4vw,60px)}
+.hero .lead{font-size:18.5px;margin-top:12px;max-width:40ch}
+.note{margin-top:16px;padding:10px 14px;background:#3a3120;border:3px dashed var(--ink);border-radius:14px;font-size:15px}
+.note .t{font-family:var(--f-px);font-size:12px;color:var(--ink);background:var(--gold);border:2px solid var(--ink);border-radius:999px;padding:0 8px;margin-right:6px}
+.stage{padding:14px 10px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;position:relative;overflow:hidden;
+  background:linear-gradient(#5b4a9a,#2d2852)}
+.stage button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;min-width:0;border-radius:12px;padding-top:4px}
+.stage button img{width:clamp(52px,8vw,72px);height:auto;transition:transform .12s;position:relative;z-index:1}
+.stage button:hover img,.stage button:focus-visible img{transform:translateY(-6px)}
+.stage button span{font:700 12px var(--f-px);color:#fff;background:var(--c,#000);border:3px solid var(--ink);border-radius:8px;padding:2px 8px;white-space:nowrap;margin-top:-4px;box-shadow:0 4px 0 var(--ink);text-shadow:0 1px 0 var(--ink)}
+.stage button.bonus span{background:repeating-linear-gradient(135deg,var(--c) 0 6px,#ffffff33 6px 12px)}
+.bob{animation:bob 1.2s steps(2) infinite}.bob2{animation:bob 1.2s steps(2) infinite .4s}.bob3{animation:bob 1.2s steps(2) infinite .8s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;position:relative;padding-top:6px}
+.tl::before{content:"";position:absolute;left:4%;right:4%;top:38px;height:6px;background:var(--sunken);border:2px solid var(--ink);border-radius:9px}
+.tl .st{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.tl .node{width:62px;height:62px;display:grid;place-items:center;background:var(--c);border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink)}
+.tl .node img{width:44px;height:44px}
+.tl .yr{font:700 18px var(--f-disp);color:var(--gold)}
+.tl .what{font-size:13.5px;line-height:1.35}
+
+/* picker */
+.pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.pick button{all:unset;box-sizing:border-box;cursor:pointer;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--raised);display:flex;flex-direction:column;
+  box-shadow:0 6px 0 var(--ink);transition:transform .06s}
+.pick button .art{background:repeating-linear-gradient(135deg,rgba(255,255,255,.14) 0 12px,transparent 12px 24px),linear-gradient(var(--c1),var(--c2));display:grid;place-items:center;padding:10px 0;border-bottom:3px solid var(--ink);position:relative}
+.pick button .art img{width:60px;height:60px}
+.pick button .nm{font:700 17px var(--f-disp);color:#fff;padding:6px 8px 0;text-align:center}
+.pick button .fx{font-size:12.5px;color:var(--low);text-align:center;padding:0 6px 8px;line-height:1.3}
+.pick button[aria-selected="true"]{transform:translateY(-4px);outline:4px solid var(--gold);outline-offset:-1px}
+.pick button:active{transform:translateY(3px);box-shadow:0 3px 0 var(--ink)}
+.pick .bon{position:absolute;top:5px;right:5px;font:700 10px var(--f-px);background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:0 4px}
+
+/* school panel */
+.panel{margin-top:18px;overflow:hidden}
+.ban{padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-bottom:3px solid var(--ink);
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 16px,transparent 16px 32px),linear-gradient(var(--c1),var(--c2))}
+.ban .big{width:112px;height:112px;background:#ffffff30;border:3px solid var(--ink);border-radius:18px;padding:6px}
+.ban h3{font-size:clamp(28px,4.4vw,40px)}
+.ban .yrs{font:700 15px var(--f-disp);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 10px;display:inline-block;margin-top:6px}
+.ban .one{font:600 19px/1.4 var(--f-disp);color:#fff;margin-top:10px;text-shadow:0 2px 0 var(--ink);max-width:56ch}
+.pbody{padding:18px 20px 22px;display:grid;gap:18px}
+.lbl{font:700 12px var(--f-px);color:var(--gold);letter-spacing:.04em;margin-bottom:6px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13.5px;font-weight:800;color:var(--hi);background:var(--sunken);border:2px solid var(--ink);border-radius:999px;padding:1px 10px}
+.chips.exp span{background:var(--gold);color:var(--ink)}
+.q{font:600 20px/1.35 var(--f-disp);color:var(--hi)}
+.founders{display:flex;flex-wrap:wrap;gap:10px}
+.fd{display:flex;gap:8px;align-items:center;background:var(--sunken);border:2.5px solid var(--ink);border-radius:12px;padding:6px 12px 6px 6px;font-size:14.5px;line-height:1.3}
+.fd img{width:40px;height:40px;background:#ffffff12;border-radius:8px}
+.fd .no{width:40px;height:40px;display:grid;place-items:center;font:700 18px var(--f-disp);color:var(--gold);background:#ffffff12;border-radius:8px}
+.pstrip{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.pstrip figure{margin:0;flex:1 1 120px;min-width:0;background:var(--sunken);border:2.5px solid var(--ink);border-radius:12px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.pstrip .ic{display:flex;gap:2px;justify-content:center}
+.pstrip .ic img{width:44px;height:44px}
+.pstrip figcaption{font:700 14px/1.25 var(--f-disp);color:var(--hi)}
+.pstrip .ar{align-self:center;color:var(--gold);font-size:15px}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.idea{background:var(--sunken);border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;display:flex;gap:10px;font-size:15.5px}
+.idea img{width:40px;height:40px;flex:none}
+.idea h4{font-size:17px;margin-bottom:2px}
+.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px}
+.meter{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:10px;font:700 14.5px var(--f-disp);color:var(--hi)}
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.cells i{height:18px;border:2px solid var(--ink);border-radius:4px;background:var(--sunken)}
+.cells i.on{background:var(--c,#FFD24A);box-shadow:inset 0 -4px 0 #0003}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fact{background:var(--sunken);border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:15px}
+.ex{border:3px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:15.5px;position:relative}
+.ex .tag{font:700 12px var(--f-px);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:0 9px;display:inline-block;margin-bottom:6px}
+.ex.local{background:#173a2a}.ex.local .tag{background:var(--goHi)}
+.ex.crit{background:#3d1a28}.ex.crit .tag{background:var(--dgHi)}
+.ex.asg{background:#3a3120;border-style:dashed}.ex.asg .tag{background:var(--gold)}
+.ex.asg ul,.ex.crit ul{margin:4px 0 0;padding-left:20px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ex .lc{display:flex;gap:10px;align-items:flex-start}
+.ex .lc img{width:44px;height:44px;flex:none}
+
+/* compare */
+.cmpwrap{overflow-x:auto;border:3px solid var(--ink);border-radius:16px;background:var(--raised)}
+table.cmp{border-collapse:separate;border-spacing:0;min-width:900px;width:100%;font-size:14px;line-height:1.35}
+.cmp th,.cmp td{padding:9px 10px;border-bottom:2px solid var(--ink);border-right:2px solid #0004;vertical-align:top;text-align:left}
+.cmp thead th{background:linear-gradient(var(--c1),var(--c2));color:#fff;font:700 15px var(--f-disp);text-shadow:0 2px 0 var(--ink);text-align:center}
+.cmp thead th img{width:40px;height:40px;margin:0 auto 2px}
+.cmp tbody th{position:sticky;left:0;background:var(--ink);color:var(--gold);font:700 12px var(--f-px);width:130px;z-index:1}
+.cmp thead th:first-child{background:var(--ink);position:sticky;left:0;z-index:2}
+.cmp td .cells i{height:14px}
+.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
+.scorehint{font-size:13.5px;color:var(--low);margin-top:8px}
+
+/* scenario */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{all:unset;cursor:pointer;font:700 15px var(--f-disp);color:var(--hi);background:var(--raised);border:3px solid var(--ink);border-radius:999px;padding:6px 14px;display:flex;gap:8px;align-items:center}
+.tabs button img{width:28px;height:28px}
+.tabs button[aria-selected="true"]{background:var(--gold);color:var(--ink)}
+.scene{padding:14px 16px;display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.scene img{width:64px;height:64px;flex:none}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ans{border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--raised);display:flex;flex-direction:column}
+.ans .hd{display:flex;align-items:center;gap:8px;padding:6px 10px;background:linear-gradient(var(--c1),var(--c2));border-bottom:3px solid var(--ink);font:700 16px var(--f-disp);color:#fff;text-shadow:0 2px 0 var(--ink)}
+.ans .hd img{width:34px;height:34px}
+.ans p{padding:10px 12px;font-size:15px}
+.ans .say{font:700 13px var(--f-px);color:var(--gold);padding:0 12px 10px}
+
+/* game */
+.game{padding:18px}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.score{font:700 18px var(--f-disp);color:var(--hi)}
+.qcard{background:#fffbe9;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:16px 18px;font:600 clamp(19px,2.6vw,24px)/1.35 var(--f-disp);position:relative;margin-bottom:14px}
+.qcard::after{content:"";position:absolute;left:34px;bottom:-14px;border:12px solid transparent;border-top-color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 10px;border:3px solid var(--ink);border-radius:12px;font:700 15.5px var(--f-disp);color:#fff;text-shadow:0 2px 0 var(--ink);
+  background:linear-gradient(var(--c1),var(--c2));box-shadow:0 5px 0 var(--ink);min-height:52px}
+.opts button img{width:34px;height:34px;flex:none}
+.opts button:disabled{cursor:default;filter:saturate(.35) brightness(.75)}
+.opts button.right{filter:none;outline:4px solid var(--goHi)}
+.opts button.wrong{outline:4px solid var(--dgHi)}
+.fb{margin-top:14px;padding:10px 14px;border:3px solid var(--ink);border-radius:12px;font-size:15.5px;background:var(--sunken)}
+.fb.ok{background:#173a2a}.fb.no{background:#3d1a28}
+.gend{text-align:center;padding:10px}
+.gend .big{font:700 56px var(--f-disp);color:var(--gold)}
+footer{padding-block:40px 48px;text-align:center;color:var(--low);font-size:14px}
+
+@media (max-width:980px){.pick{grid-template-columns:repeat(3,minmax(0,1fr))}.answers{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}.tl::before{display:none}}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.ideas,.meters,.duo{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){body{font-size:16px}.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.answers{grid-template-columns:1fr}.ban{grid-template-columns:1fr}.ban .big{width:84px;height:84px}
+  .pstrip .ar{display:none}.pstrip figure{flex-basis:96px}.meter{grid-template-columns:120px 1fr}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hud">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Back to Econ Quest home"><img class="px" data-s="scales" width="22" height="22" alt="">ECON QUEST · SCHOOLS</a>
+    <nav aria-label="Sections">
+      <a href="../">All chapters</a><a href="#timeline">Timeline</a><a href="#schools">Schools</a><a href="#compare">Compare</a><a href="#problem">Same problem</a><a href="#game">Who said it?</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">START HERE · THE BIG PICTURE</div>
+      <h1 class="stroke-lg">6 Schools of Thought</h1>
+      <p class="lead">Six teams of economists, one economy. Each team asks a <b>different question</b>: how to get rich, how prices form, who gets the money, or how to fix a slump. Tap a founder to meet their school.</p>
+      <p class="note"><span class="t">FROM OUR CLASS</span>The assignment list names <b>5</b>: Classical, Neoclassical, Austrian, Marxist and Chicago. <b>Keynesian</b> is a bonus #6. It isn't on the list, but you met it in macro (the Keynesian cross), and the others are always arguing with it.</p>
+    </div>
+    <div class="card stage" id="stage" aria-label="The founders of the six schools. Choose one to open its school."></div>
+  </div>
+
+  <section id="timeline" aria-labelledby="tlH">
+    <div class="sec-h"><h2 id="tlH" class="stroke">250 years in 8 stops</h2><p>Each school was answering a problem of its own time: factories, poverty, depressions or inflation.</p></div>
+    <div class="card" style="padding:16px"><div class="tl" id="tl"></div></div>
+  </section>
+
+  <section id="schools" aria-labelledby="scH">
+    <div class="sec-h"><h2 id="scH" class="stroke">Pick a school</h2><p>Each one opens a single page: what it's about, how it works in pictures, a Malaysian example, what critics say, and ideas for the assignment.</p></div>
+    <div class="pick" id="pick" role="tablist" aria-label="Schools of thought"></div>
+    <article class="card panel" id="panel" role="tabpanel" aria-live="polite"></article>
+  </section>
+
+  <section id="compare" aria-labelledby="cmH">
+    <div class="sec-h"><h2 id="cmH" class="stroke">Side by side</h2><p>The fastest way to see the differences. Swipe sideways on a phone.</p></div>
+    <div class="cmpwrap" tabindex="0" role="region" aria-label="Comparison table of the six schools"><table class="cmp" id="cmp"></table></div>
+    <p class="scorehint">The 1 to 5 bars are our simplified study guide for comparing schools, not official scores. Real economists inside each school disagree with each other too.</p>
+  </section>
+
+  <section id="problem" aria-labelledby="prH">
+    <div class="sec-h"><h2 id="prH" class="stroke">Same problem, 6 answers</h2><p>Two real Malaysian moments. Read how each school would react. This is the clearest way to remember who believes what.</p></div>
+    <div class="tabs" id="ptabs" role="tablist" aria-label="Scenarios"></div>
+    <div id="pbox"></div>
+  </section>
+
+  <section id="game" aria-labelledby="gmH">
+    <div class="sec-h"><h2 id="gmH" class="stroke">Who would say it?</h2><p>12 lines. Pick the school that would say each one. Your best score is saved on this device.</p></div>
+    <div class="card game" id="gbox" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="wrap"><p style="margin-bottom:10px"><a class="slab sm" href="../">◀ Back to all chapters</a></p>Summaries follow standard history-of-economic-thought textbook accounts and the original books named on each page. Malaysian examples are simplified for study. Check your lecture notes for what your exam expects.</footer>
+
+<script>
+const PAL={k:"#160F2B",w:"#FFFFFF",c:"#ECE9FA",y:"#FFD24A",o:"#FFB224",O:"#B06B00",b:"#A0682F",d:"#6B4220",s:"#F5C9A0",S:"#D99A6C",g:"#25C773",G:"#7BF5A6",h:"#12804A",u:"#3D93F0",U:"#7CC8FF",r:"#EE3D66",R:"#9A1838",p:"#9257F2",P:"#CF9BFF",n:"#2D2852",q:"#3a2a1c",x:"#9C94DB",X:"#6E66B3",t:"#F2CE6B",T:"#C9962E",e:"#4A437A"};
+function person(o){
+  const R=["................","................","................","................",
+  "....kkkkkkkk....","....kssssssk....","....kskssksk....","....ksskkssk....",".....kssssk.....",
+  "....kAAAAAAk....","...kAAAAAAAAk...","..ksAAAAAAAAsk..","..ksAAAAAAAAsk..",
+  "...kBBBBBBBBk...","....kBBkkBBk....","....kkk..kkk...."].map(r=>r.split(""));
+  for(const r of R)for(let i=0;i<16;i++){if(r[i]==="A")r[i]=o.A;if(r[i]==="B")r[i]=o.B}
+  if(o.hat)o.hat.forEach((row,i)=>{if(row)R[i]=row.padEnd(16,".").split("")});
+  if(o.px)o.px.forEach(([y,x,c])=>{R[y][x]=c});
+  return R.map(r=>r.join(""));
+}
+const S={
+coin:["................",".....kkkkkk.....","...kkyyyyyykk...","..kyywwyyyyyok..","..kywyyyyyyyok..",".kyywyykkyyyyok.",".kyyyykyykyyyok.",".kyyyykyyyyyyok.",".kyyyyykkyyyyok.",".kyyyyyyykyyyok.",".kyyyykyykyyyok.","..kyyyykkyyyok..","..kyyyyyyyyook..","...kkooooookk...",".....kkkkkk.....","................"],
+chest:["................","....ky.yyk.yk...","...kkkkkkkkkk...","..kbbbbbbbbbbk..",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kkkkkkyykkkkkk.",".kbbbbbkykbbbbk.",".kbbbbbbkbbbbbk.",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kbbbbbbbbbbbbk.",".kbbbbbbbbbbbbk.",".kddddddddddddk.",".kkkkkkkkkkkkkk.","................"],
+ship:[".......krr......",".......krrrr....",".......k........","......kwk.......",".....kwwwk......",".....kwwwwk.....","....kwwwwwwk....","....kwwwwwwwk...","...kkkkkkkkkkk..",".......k........",".kkkkkkkkkkkkkk.",".kbbbbbbbbbbbbk.","..kbbbbbbbbbbk..","...kddddddddk...","UUUUkkkkkkkkUUUU","uUUuuUUuuUUuuUUu"],
+sack:["................","......kkkk......",".....kttttk.....","......kTTk......",".....kttttk.....","....kttttttk....","...kttttttttk...","..kttwtttttttk..","..ktwttttttttk..","..kttttttttttk..","..ktttttttttTk..","..kttttttttTTk..","...kttttttTTk...","....kkkkkkkk....","................","................"],
+scroll:["................","..kkkkkkkkkkk...",".kccccccccccck..",".kckkkkkkkkcck..",".kccccccccccck..",".kckkkkkkkccck..",".kccccccccccck..",".kckkkkkkkkcck..",".kccccccccccck..",".kckkkkkccccck..",".kccccccccccck..","..kccccccccccck.","...kkkkkkkkkkk..","................","................","................"],
+star:["................",".......kk.......","......kyyk......","......kyyk......",".....kyyyyk.....","kkkkkkywyyykkkkk","kyyyyywyyyyyyyok",".kyyyyyyyyyyyok.","..kyyyyyyyyyok..","...kyyyyyyyyk...","...kyyyyyyyok...","..kyyyykkyyyok..","..kyyok..kyyok..",".kyok......kyok.",".kkk........kkk.","................"],
+slime:["................","................","......kkkk......","....kkPPPPkk....","...kPPPPPPPPk...","..kPPwwPPwwPPk..","..kPkkkPPkkkPk..","..kPkwkPPkwkPk..",".kPPPPPPPPPPPPk.",".kPPPPkkkkPPPPk.",".kPPPkwPPwkPPPk.",".kpPPPPPPPPPPpk.",".kppppppppppppk.","..kkkkkkkkkkkk..","................","................"],
+roti:["................","................","....kkkkkkkk....","..kkttttttttkk..",".kttTTttttTTttk.",".ktTttTTTTttTtk.","kttTtTttttTtTttk","kttTtTtTTtTtTttk","kttTtTtTTtTtTttk","kttTtTttttTtTttk",".ktTttTTTTttTtk.",".kttTTttttTTttk.","..kkttttttttkk..","....kkkkkkkk....","................","................"],
+pin:["................","...........kk...","..........kxxk..","..........kxxk..","...........kk...","..........kx....",".........kx.....","........kx......",".......kx.......","......kx........",".....kx.........","....kx..........","...kx...........","..kx............","..k.............","................"],
+cup:["........kk......",".......kr.......","..kkkkkkrkkkkk..","..kwwwwwrwwwwk..","...kttttrtttk...","...kttttttttk...","...kttttttttk...","...kttttttttk...","....kttttttk....","....ktkttktk....","....kkttkttk....","....ktkttktk....","....kkkkkkkk....","................","................","................"],
+diamond:["................","................","....kkkkkkkk....","...kUwUUUUwUk...","..kUUUUUUUUUUk..",".kkkkkkkkkkkkkk.","..kuUUuuuUUuk...","...kuUuuuUuk....","....kuUuuUk.....",".....kuUUk......","......kuk.......",".......k........","................","................","................","................"],
+drop:["................",".......kk.......","......kUUk......","......kUUk......",".....kUUUUk.....",".....kUUUUk.....","....kUwUUUUk....","...kUwUUUUUuk...","...kUwUUUUUuk...","...kUUUUUUUuk...","...kUUUUUUuuk...","....kUUUUuuk....",".....kkuuukk....","......kkkk......","................","................"],
+tikar:["................","................","..kkkkkkkkkkkk..","..ktTtTtTtTtTk..","..kTtTtTtTtTtk..","..ktTtTtTtTtTk..","..kTtTrTrTtTtk..","..ktTrtrtrTtTk..","..kTtTrTrTtTtk..","..ktTtTtTtTtTk..","..kTtTtTtTtTtk..","..ktTtTtTtTtTk..","..kkkkkkkkkkkk..","..k.k.k.k.k.k...","................","................"],
+bakul:["................","................","....kkkkkkkk....","...k........k...","..k..........k..","..kkkkkkkkkkkk..","..kbdbdbdbdbdk..","..kdbdbdbdbdbk..","..kbdbdbdbdbdk..","...kdbdbdbdbk...","...kbdbdbdbdk...","....kdbdbdbk....","....kkkkkkkk....","................","................","................"],
+shield:["................","..kkkkkkkkkkkk..","..kuuuuyyuuuuk..","..kuuuuyyuuuuk..","..kuuuuyyuuuuk..","..kyyyyyyyyyyk..","..kyyyyyyyyyyk..","..kuuuuyyuuuuk..","..kuuuuyyuuuuk..","...kuuuyyuuuk...","...kuuuyyuuuk...","....kuuyyuuk....",".....kuyyuk.....","......kkkk......","................","................"],
+gear:["................",".......kk.......","...kk.kxxk.kk...","...kxkkxxkkxk...","....kxxxxxxk....","..kkxxkkkkxxkk..",".kxxxk....kxxxk.",".kxxxk....kxxxk.","..kkxxkkkkxxkk..","....kxxxxxxk....","...kxkkxxkkxk...","...kk.kxxk.kk...",".......kk.......","................","................","................"],
+hand:["................","......kk........",".....kcck.kk....",".....kcckkcck...","..kk.kcckkcck...",".kcckkcckkcckkk.",".kcckkcckkcckcck","..kcckcckkcckcck","..kcccccccccccck","...kccccccccccck","...kcccccccccck.","....kcccccccck..","....kccccccck...",".....kcccccck...",".....kkkkkkkk...","................"],
+factory:["................","..kk............","..kxk...........","..kxk..k...k....","..kxk.kxk.kxk...","..kxkkxxkkxxk...","..kxxxxxxxxxxk..","..kxxxxxxxxxxk..","..kxkkxxkkxxxk..","..kxkUkxkUkxxk..","..kxkkxxkkxxxk..","..kxxxxxxxxxxk..","..kxxxkkkxxxxk..","..kxxxkdkxxxxk..","kkkkkkkkkkkkkkkk","................"],
+house:["................",".......kk.......","......krrk......",".....krrrrk.....","....krrrrrrk....","...krrrrrrrrk...","..kkkkkkkkkkkk..","...kccccccccck..","...kckkcckkcck..","...kckUkckUkck..","...kckkcckkcck..","...kccckkcccck..","...kccckdkccck..","...kccckdkccck..","..kkkkkkkkkkkkk.","................"],
+book:["................","..kkkkkkkkkkk...","..kooooooooook..","..koyyyyyyyook..","..kooooooooook..","..kookkkkkoook..","..kooooooooook..","..kookkkkkkook..","..kooooooooook..","..kooooooooook..","..kOOOOOOOOOOk..","..kccccccccccck.","..kkkkkkkkkkkk..","................","................","................"],
+clock:["................",".....kkkkkk.....","...kkccccccck...","..kccccrcccccck.","..kcccccrcccck..",".kcccccckccccck.",".kcccccckccccck.",".kcccccckkkkcck.",".kccccccccccck..","..kccccccccccck.","..kccccccccccck.","...kkccccccck...",".....kkkkkk.....","................","................","................"],
+landlord:person({A:"p",B:"y",hat:["","....kkkkkkkk....","....kkkkkkkk....","....kkkkkkkk....","....kkkkkkkk...."]}),
+mun:person({A:"q",B:"q",hat:[".....kkkkkk.....",".....kqqqqk.....",".....kqqqqk.....","...kkkkkkkkkk..."],px:[[9,4,"w"],[9,5,"w"],[9,6,"w"],[9,7,"w"],[9,8,"w"],[9,9,"w"],[9,10,"w"],[9,11,"w"],[9,3,"k"],[9,12,"k"]]}),
+quesnay:person({A:"r",B:"R",hat:["","",".....kkkkkk.....","....kcccccck....","...kcccccccck..."],px:[[5,3,"c"],[6,3,"c"],[7,3,"c"],[8,3,"c"],[5,12,"c"],[6,12,"c"],[7,12,"c"],[8,12,"c"],[8,4,"c"],[8,11,"c"],[9,7,"w"],[9,8,"w"],[10,7,"w"],[10,8,"w"]]}),
+smith:person({A:"u",B:"n",hat:["","","....cccccccc....","...cccccccccc...","...cckkkkkkkcc.."],px:[[5,3,"c"],[6,3,"c"],[7,3,"c"],[5,12,"c"],[6,12,"c"],[7,12,"c"],[9,7,"w"],[9,8,"w"],[10,7,"w"],[10,8,"w"],[9,6,"w"],[9,9,"w"]]}),
+student:person({A:"w",B:"h",hat:["","","....kkkkkkk.....","...kuuuuuuuk....","...kkkkkkkkkkk.."]}),
+worker:person({A:"w",B:"n",hat:["","","","....kkkkkkkk....","....kwwwwwwk...."],px:[[11,4,"r"],[11,11,"r"],[12,4,"r"],[12,11,"r"]]}),
+weaver:person({A:"g",B:"h",hat:["","","....kkkkkkkk....","...kPPPPPPPPk...","...kPkkkkkkPk..."],px:[[5,3,"P"],[6,3,"P"],[7,3,"P"],[8,4,"P"],[5,12,"P"],[6,12,"P"],[7,12,"P"],[8,11,"P"]]}),
+buyer:person({A:"r",B:"u"}),
+towkay:person({A:"e",B:"k",px:[[9,7,"r"],[10,7,"r"],[11,7,"r"],[9,8,"r"],[10,8,"r"]]})
+};
+Object.assign(S,{"eye":["................","................","................","................","....kkkkkkkk....","..kkwwwwwwwwkk..",".kwwwwkkkkwwwwk.","kwwwwkuuuukwwwwk","kwwwwkukkukwwwwk","kwwwwkuuuukwwwwk",".kwwwwkkkkwwwwk.","..kkwwwwwwwwkk..","....kkkkkkkk....","................","................","................"],"ballot":["................","......kkkkk.....","......kcccck....","......kckkck....","......kcccck....","...kkkkkkkkkkk..","...knnnkkknnnk..","..kuuuuuuuuuuuk.","..kuuuuuuuuuuuk.","..kuuwwwwwwuuuk.","..kuuuuuuuuuuuk.","..kuuuuuuuuuuuk.","..kuuuuuuuuuuuk.","..kUUUUUUUUUUUk.","..kkkkkkkkkkkkk.","................"],"sd":["................",".k..............",".kr...........u.",".k.r.........u..",".k..r.......u...",".k...r.....u....",".k....r...u.....",".k.....r.u......",".k......y.......",".k.....u.r......",".k....u...r.....",".k...u.....r....",".k..u.......r...",".k.u.........r..",".kkkkkkkkkkkkkkk","................"],"bars":["................","............kkk.","............kGk.","........kkk.kgk.","........kGk.kgk.","........kgk.kgk.","....kkk.kgk.kgk.","....kGk.kgk.kgk.","....kgk.kgk.kgk.","kkk.kgk.kgk.kgk.","kGk.kgk.kgk.kgk.","kgk.kgk.kgk.kgk.","kgk.kgk.kgk.kgk.","kkkkkkkkkkkkkkkk","................","................"],"baby":["................","......kkkk......",".....kssssk.....","....kssssssk....","....kskssksk....","....kssssssk....","....kssrrssk....",".....kssssk.....","....kPPPPPPk....","...kPPPPPPPPk...","...kPPwPPPPPk...","...kPPPPPPPPk...","...kPPPPPPPPk...","....kPPPPPPk....",".....kkkkkk.....","................"],"lock":["................","................",".....kkkkkk.....","....kxxxxxxk....","...kxk....kxk...","...kxk....kxk...","...kxk....kxk...","..kkkkkkkkkkkk..","..kyyyyyyyyyyk..","..kyyyykkyyyyk..","..kyyyykkyyyyk..","..kyyyyykyyyyk..","..kyyyyyyyyyyk..","..kOOOOOOOOOOk..","..kkkkkkkkkkkk..","................"],"barrel":["................","....kkkkkkkk....","...kxxxxxxxxk...","...kkkkkkkkkk...","...kooooooook...","...kooookoook...","...koookkkook...","...koookkkook...","...kooookoook...","...kkkkkkkkkk...","...kooooooook...","...kooooooook...","...kxxxxxxxxk...","....kkkkkkkk....","................","................"],"mega":["................","...........kk...","..........krk..k",".........krrk.k.","....kkkkkrrrk...","...kwwwwkrrrk.kk","...kwwwwkrrrk...","...kwwwwkrrrk.kk","....kkkkkrrrk...",".....kk..krrk.k.",".....kk...krk..k","..........kk....","................","................","................","................"],"phone":["................",".....kkkkkk.....","....kxxxxxxk....","....kUUUUUUk....","....kUwwwwUk....","....kUwggwUk....","....kUwggwUk....","....kUwwwwUk....","....kUUUUUUk....","....kUkkkkUk....","....kUUUUUUk....","....kxxkkxxk....","....kxxxxxxk....",".....kkkkkk.....","................","................"],"wall":["................","................","................","kkkkkkkkkkkkkkkk","krrrkrrrrkrrrrrk","kkkkkkkkkkkkkkkk","krrkrrrrkrrrrkrk","kkkkkkkkkkkkkkkk","krrrkrrrrkrrrrrk","kkkkkkkkkkkkkkkk","krrkrrrrkrrrrkrk","kkkkkkkkkkkkkkkk","krrrkrrrrkrrrrrk","kkkkkkkkkkkkkkkk","................","................"],"durian":["................",".......kk.......","......kdk.......","....k.kdk.k.....","...kGkkkkkGk....","..kGgGgGgGgGk...",".kgGgGgGgGgGgk..","kGgGgGgGgGgGgGk.",".kgGgGgGgGgGgk..","kGgGgGgGgGgGgGk.",".kgGgGgGgGgGgk..","..kGgGgGgGgGk...","...kgGgGgGgk....","....kkkkkkk.....","................","................"],"tag":["................","........kkkkkkk.",".......kyyyyyyk.","......kyyyyyyyk.",".....kyykyyyyyk.","....kyyyyyyyyk..","...kyyyyyyyyk...","..kyyyyyyyyk....","..kyyyyyyyk.....","...kyyyyyk......","....kyyyk.......",".....kkk........","................","................","................","................"],"bulb":["................",".....kkkkkk.....","....kyyyyyyk....","...kyywyyyyyk...","...kywyyyyyyk...","...kyyyyyyyyk...","...kyyyyyyyyk...","....kyyyyyyk....",".....kyyyyk.....",".....kxxxxk.....",".....kkkkkk.....",".....kxxxxk.....","......kkkk......","................","................","................"],"road":["................","................","................","g..............g","gg............gg","gkkkkkkkkkkkkkkg","knnnnnnnnnnnnnnk","knnyyynnnyyynnnk","knnnnnnnnnnnnnnk","kxxxxxxxxxxxxxxk","kkkkkkkkkkkkkkkk","................","................","................","................","................"],"school":["........kr......","........krr.....","........k.......",".......kuk......","......kuuuk.....",".....kuuuuuk....","...kkkkkkkkkkk..","...kccccccccck..","...kckUkckUkck..","...kckkkckkkck..","...kccccccccck..","...kckUkdkUkck..","...kckkkdkkkck..","..kkkkkkkkkkkkk.","................","................"],"keyboard":["................","................","................","................","kkkkkkkkkkkkkkkk","kxcxcxcxcxcxcxck","kxxxxxxxxxxxxxxk","kxcxcxcxcxcxcxxk","kxxxxxxxxxxxxxxk","kxxcccccccccxxxk","kxxxxxxxxxxxxxxk","kkkkkkkkkkkkkkkk","................","................","................","................"],"chip":["................","...k.k.k.k.k....","...k.k.k.k.k....",".kkkkkkkkkkkkk..","..knnnnnnnnnk...","kkknPPPPPPPnkkk.","..knPwPPPPPnk...","kkknPPPPPPPnkkk.","..knPPPPPPPnk...","kkknPPPPPPPnkkk.","..knnnnnnnnnk...",".kkkkkkkkkkkkk..","...k.k.k.k.k....","...k.k.k.k.k....","................","................"],"cross":["................",".kk.........kk..",".krk.......krk..","..krk.....krk...","...krk...krk....","....krk.krk.....",".....krkrk......","......krk.......",".....krkrk......","....krk.krk.....","...krk...krk....","..krk.....krk...",".krk.......krk..",".kk.........kk..","................","................"],"tick":["................","................","............kk..","...........kgk..","..........kgk...",".........kgk....","..kk....kgk.....","..kgk..kgk......","...kgkkgk.......","....kggk........",".....kk.........","................","................","................","................","................"],"gov":[".......kk.......","......kyyk......",".....kyyyyk.....","....kyyyyyyk....","...kkkkkkkkkk...","..kcccccccccck..","..kkkkkkkkkkkk..","...kc.kc.kc.kc..","...kc.kc.kc.kc..","...kc.kc.kc.kc..","...kc.kc.kc.kc..","..kkkkkkkkkkkk..",".kcccccccccccck.","kkkkkkkkkkkkkkkk","................","................"],"cash":["................","................","................","..kkkkkkkkkkkk..","..kgGgggggggGk..","..kgkggyyggkgk..","..kgGgggggggGk..",".kkkkkkkkkkkkkk.",".kgGgggggggggGk.",".kgkgggyygggkgk.","kkkkkkkkkkkkkkkk","kgGggggggggggGgk","kgkggggyyggggkgk","kgGggggggggggGgk","kkkkkkkkkkkkkkkk","................"],"boom":["................",".k..............",".k......yy......",".k.....y..y.....",".k....y....y....",".k...y......r...",".k..y........r..",".k.y..........r.",".ky............r",".k..............",".k..............",".k..............",".kkkkkkkkkkkkkkk","................","................","................"],"scales":["................",".......kk.......","......kyyk......",".kkkkkkyykkkkkk.","..k....yy....k..",".k.k...yy...k.k.","k...k..yy..k...k","kkkkk..yy..kkkkk",".kkk...yy...kkk.","......kyyk......",".....kyyyyk.....","....kkkkkkkk....","................","................","................","................"],"plane":["................","................","......kk........","......kuk.......",".......kuk......","kk.....kuuk.....","kuk..kkkuuukkkk.","kuuukkuuuuuuuuuk","kuk..kkkuuukkkk.","kk.....kuuk.....",".......kuk......","......kuk.......","......kk........","................","................","................"],"oven":["................","..kkkkkkkkkkkk..","..kxxxxxxxxxxk..","..kxkkkkkkkkxk..","..kxkrooorrkxk..","..kxkoyyyookxk..","..kxkrooorrkxk..","..kxkkkkkkkkxk..","..kxxxxxxxxxxk..","..kxkkxxxxkkxk..","..kxxxxxxxxxxk..","..kkkkkkkkkkkk..","...kk......kk...","................","................","................"],"cake":["................","................","................",".......kr.......",".......kyk......","...kkkkkkkkkk...","..kPPPPkPPPPPk..","..kwwwwkwwwwwk..","..kPPPPkPPPPPk..","..kttttkttttttk.","..kttttktttttk..","..kTTTTkTTTTTk..","..kkkkkkkkkkkk..","................","................","................"],"fist":["................","................","....kkkkkkk.....","...kskskskskk...","...kskskskssk...","..kkkkkkkkkssk..","..ksssssskssk...","..ksssssssssk...","..kssssssssk....","...ksssssssk....","...kkkkkkkkk....","....krrrrrk.....","....krrrrrk.....","....kkkkkkk.....","................","................"],"palm":["................","...gg...gg......","..gGGg.gGGg.....",".gg..gggg..gg...","......kdk.......",".....gkdkg......","....g.kdk.g.....","......kdk.......","......kdk.......","......kdk.......",".....kdddk......","....kroroork....","....koroorok....","hhhhhhhhhhhhhhhh","................","................"],"chicken":["................","......rr........",".....krrk.......","....kwwwwk......","...kwkwwwwk.....","..okwwwwwwk.....","...kwwwwwwkkk...","...kwwwwwwwwwk..","...kwwwwwwwwwwk.","....kwwwwwwwwk..",".....kkkkkkkk...","......ko.ko.....","......ko.ko.....",".....kkk.kkk....","................","................"],"fuel":["................","..kkkkkkkk......","..kccccccck.....","..kckkkkkck.kk..","..kcUUUUUck..kk.","..kcUUUUUck...k.","..kckkkkkck...k.","..kccccccck...k.","..kcrrrrrckkkkk.","..kcrcrcrck.....","..kccccccck.....","..kccccccck.....",".kkkkkkkkkkk....","................","................","................"],"hospital":["................","..kkkkkkkkkkkk..","..kccccccccccck.","..kccccrrccccck.","..kcccrrrrcccck.","..kccccrrccccck.","..kccccccccccck.","..kcUkcUkcUkcck.","..kckkckkckkcck.","..kccccccccccck.","..kcUkcddkcUkck.","..kckkcddkckkck.",".kkkkkkkkkkkkkkk","................","................","................"],"lecturer":["................","................","................","....kkkkkkkk....","...kddddddddk...","....dssssssd....","....kxkxxkxk....","....ksskkssk....",".....kssssk.....","....kpprrppk....","...kppprrpppk...","..ksppprppppsk..","..ksppppppppsk..","...knnnnnnnnk...","....knnkknnk....","....kkk..kkk...."],"marshall":["................","................","....cccccccc....","...cccccccccc...","...cckkkkkkkcc..","...cksssssskc...","...cksksskskc...","....ksskkssk....",".....cccccc.....","....keewweek....","...keeeeeeeek...","..kseeeeeeeesk..","..kseeeeeeeesk..","...kkkkkkkkkk...","....kkkkkkkk....","....kkk..kkk...."],"marx":["................","................","...xxxxxxxxxx...","..xxxxxxxxxxxx..","..xxkkkkkkkkxx..","..xxksssssskxx..","..xxksksskskxx..","..xxxxxkkxxxxx..","....xxxxxxxx....","....kxxxxxxk....","...kRRxxxxRRk...","..ksRRRRRRRRsk..","..ksRRRRRRRRsk..","...kkkkkkkkkk...","....kkkkkkkk....","....kkk..kkk...."],"hayek":["................","................","................","....dddddddd....","...kddddddddk...","....kssssssk....","....kskssksk....","....ksskkssk....",".....kkkkkk.....","....nccrrccn....","...knccwwccnk...","..kscccrrcccsk..","..ksccccccccsk..","...knnnnnnnnk...","....knnkknnk....","....kkk..kkk...."],"friedman":["................","................","................","....kkkkkkkk....","....kssssssk....","....xssssssx....","....kkwkkwkk....","....ksskkssk....",".....kssssk.....","....kuuyyuuk....","...kuuuyuuuuk...","..ksuuuuuuuusk..","..ksuuuuuuuusk..","...knnnnnnnnk...","....knnkknnk....","....kkk..kkk...."],"keynes":["................","................","................","....kkkkkkkk....","...kkkkkkkkkk...","....kssssssk....","....kskssksk....","....ksskkssk....",".....kkkkkk.....","....kxxwwxxk....","...kxxxuxxxxk...","..ksxxxuxxxxsk..","..ksxxxxxxxxsk..","...keeeeeeeek...","....keekkeek....","....kkk..kkk...."],"ricardo":["................","................","....dddddddd....","...dddddddddd...","...ddkkkkkkdd...","...dksssssskd...","...dksksskskd...","....ksskkssk....",".....kssssk.....","....khhwwhhk....","...khhhhhhhhk...","..kshhhhhhhhsk..","..kshhhhhhhhsk..","...knnnnnnnnk...","....knnkknnk....","....kkk..kkk...."]});
+const cache={};
+function url(name,scale=4){const key=name+scale;if(cache[key])return cache[key];const rows=S[name];if(!rows)return"";
+  const c=document.createElement("canvas");c.width=c.height=16*scale;const x=c.getContext("2d");
+  rows.forEach((row,yy)=>row.padEnd(16,".").slice(0,16).split("").forEach((ch,xx)=>{if(ch!=="."&&PAL[ch]){x.fillStyle=PAL[ch];x.fillRect(xx*scale,yy*scale,scale,scale)}}));
+  return cache[key]=c.toDataURL()}
+const $=id=>document.getElementById(id);
+const im=(s,alt="")=>s.split("+").map(n=>`<img class="px" data-s="${n}" alt="${alt}">`).join("");
+const cells=(n,c)=>`<div class="cells" style="--c:${c}" role="img" aria-label="${n} out of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
+function paint(root=document){root.querySelectorAll("img[data-s]").forEach(i=>{if(!i.src)i.src=url(i.dataset.s)})}
+
+/* ---------- DATA ---------- */
+const METERS=[["gov","Government role"],["mkt","Trust in markets"],["eq","Focus on equality"],["money","Focus on money"],["math","Uses maths"]];
+const SCHOOLS=[
+{id:"classical",name:"Classical",yrs:"1776 – 1870s",where:"Britain",sp:"smith",c1:"#8FD3FF",c2:"#3D93F0",fx:"Free markets & growth",
+ one:"Free markets and hard work make a nation rich. Government stays small.",
+ exp:["Free market","Economic growth","Free trade","Division of labour"],
+ q:"How does a nation become rich?",
+ founders:[["smith","Adam Smith","Wealth of Nations, 1776"],["ricardo","David Ricardo","Principles, 1817"],["","Thomas Malthus","Essay on Population, 1798"],["","J. S. Mill","Principles, 1848"]],
+ flow:[["worker+worker","Split the work"],["factory","Output shoots up"],["ship","Trade freely"],["house","The nation gets rich"]],
+ ideas:[["worker","Labour theory of value","A thing is worth the labour it took to make."],["hand","Invisible hand","Self-interest plus competition ends up helping everyone."],["factory","Say's Law","Supply creates its own demand, so gluts don't last."],["ship","Comparative advantage","Ricardo: specialise in what you're relatively best at, then trade."]],
+ m:{gov:2,mkt:5,eq:2,money:2,math:1},
+ govtxt:"Only 3 jobs: defence, justice, and public works such as roads and schools.",
+ tax:"Low, fair and clear. Smith's 4 canons of taxation.",value:"Labour, the cost of making it.",crisis:"They don't last. Markets adjust (Say's Law).",
+ my:["chip","Penang's Bayan Lepas Free Industrial Zone opened in 1972 and pulled in electronics firms with open trade. Today Malaysia is one of the world's big centres for chip testing and packaging. That's Smith's division of labour, spread across countries."],
+ crit:["The labour theory can't explain why a rare painting costs millions.","Say's Law looked wrong in the Great Depression, when gluts lasted for years.","Little to say about inequality."],
+ asg:["Video: re-film the pin factory as a roti canai stall.","Infographic: Smith's 3 duties of government vs Malaysia's budget.","Report: is Malaysia classical? Free trade zones vs subsidies."],
+ kw:["Laissez-faire","Invisible hand","Say's Law","Labour theory of value","Comparative advantage","Natural price"],
+ link:["../ch3/","Play Chapter 3: Adam Smith ▶"]},
+{id:"neoclassical",name:"Neoclassical",yrs:"1870s – today",where:"Britain, Austria, Switzerland",sp:"marshall",c1:"#7BF5A6",c2:"#25C773",fx:"Prices, supply & demand",
+ one:"Prices come from supply and demand at the margin. People and firms try to do the best they can.",
+ exp:["Supply & demand","Prices","Efficiency","Maths & graphs"],
+ q:"How are prices set, and are resources used efficiently?",
+ founders:[["","W. S. Jevons","Theory of Political Economy, 1871"],["","Léon Walras","Elements, 1874"],["marshall","Alfred Marshall","Principles of Economics, 1890"]],
+ flow:[["roti","1st roti: great. 5th: meh"],["sd","Demand meets supply"],["tag","Equilibrium price"],["tick","Resources used efficiently"]],
+ ideas:[["roti","Marginal utility","Each extra unit gives you less satisfaction. Value comes from usefulness and scarcity, not labour."],["diamond+drop","Diamond–water paradox solved","Water is vital but plentiful, so one more litre is worth little. Diamonds are rare, so one more is worth a lot."],["sd","Equilibrium","Marshall's scissors: supply and demand together set the price, like two blades."],["cross","Market failure","Pollution and other side effects aren't in the price. Pigou: tax them."]],
+ m:{gov:2,mkt:4,eq:2,money:2,math:5},
+ govtxt:"Let markets work, but step in to fix market failures.",
+ tax:"Taxes cause a deadweight loss, but tax the harmful things (a Pigou tax).",value:"Marginal utility and scarcity.",crisis:"Shocks; markets settle back to equilibrium.",
+ my:["durian","The sugar tax on sweet drinks (from July 2019) is a Pigou-style tax: it adds the health cost to the price. And every durian season, a flood of Musang King pushes prices down. That's a supply shift on the graph."],
+ crit:["Real people aren't always rational (behavioural economics).","Lots of maths, little history or power.","Assumes competition that's more perfect than real markets."],
+ asg:["Video: durian season price swings, drawn live on a supply-demand graph.","Infographic: the diamond–water paradox with Malaysian prices.","Report: is the sugar tax working?"],
+ kw:["Marginal utility","Equilibrium","Ceteris paribus","Elasticity","Opportunity cost","Deadweight loss"]},
+{id:"austrian",name:"Austrian",yrs:"1871 – today",where:"Vienna, Austria",sp:"hayek",c1:"#FFB54D",c2:"#FF7B22",fx:"Price signals, no planners",
+ one:"Value is in each person's mind. Prices are signals that no government planner can replace.",
+ exp:["Price signals","Free market","Business cycles","Against central planning"],
+ q:"How do millions of people coordinate without anyone in charge?",
+ founders:[["","Carl Menger","Principles of Economics, 1871"],["","Ludwig von Mises","Human Action, 1949"],["hayek","Friedrich Hayek","The Road to Serfdom, 1944 · Nobel 1974"]],
+ flow:[["chicken","Chicken gets scarce"],["tag","Price rises"],["eye","Signal: make more!"],["worker+worker","Farmers react, no planner needed"]],
+ ideas:[["student","Subjective value","Something is worth what you personally think it's worth."],["hand","Spontaneous order","Markets organise themselves, like a pasar malam nobody designs."],["gov+cross","The knowledge problem","No planner can know what millions of buyers and sellers know. Prices carry that knowledge."],["boom","Boom and bust","Cheap credit from the central bank fuels bad investments, then a bust."]],
+ m:{gov:1,mkt:5,eq:1,money:4,math:1},
+ govtxt:"As little as possible. No price controls, no central planning.",
+ tax:"Low. Taxes and controls bend the price signals.",value:"Subjective: what each person thinks it's worth.",crisis:"Interest rates held too low → a boom of bad investments → a bust.",
+ my:["chicken","In 2022 Malaysia had a ceiling price on chicken while feed costs rose. Supply fell and some shops ran short. The government ended the chicken price control and subsidy in November 2023. An Austrian would say the price was trying to signal scarcity, and the ceiling muted it."],
+ crit:["Hard to test, because it avoids data and maths.","Waiting for a deep slump to clear itself can mean years of unemployment.","Ignores how much markets can fail."],
+ asg:["Video: the 2022 chicken shortage, told as a price-control story.","Infographic: the boom-bust cycle in 4 panels.","Report: should Malaysia keep price controls?"],
+ kw:["Subjective value","Spontaneous order","Knowledge problem","Malinvestment","Price signals","Road to Serfdom"]},
+{id:"marxist",name:"Marxist",yrs:"1848 – today",where:"Germany & Britain",sp:"marx",c1:"#FF7A98",c2:"#EE3D66",fx:"Workers, class & inequality",
+ one:"Workers create the value, but owners keep the surplus. Class conflict drives history.",
+ exp:["Inequality","Workers & class","Exploitation","Crises of capitalism"],
+ q:"Who gets the wealth, and why is that unfair?",
+ founders:[["marx","Karl Marx","Das Kapital, Vol. 1, 1867"],["","Friedrich Engels","The Communist Manifesto (with Marx), 1848"]],
+ flow:[["worker","Worker makes RM200 of goods a day"],["cash","Gets paid RM80"],["towkay","Owner keeps RM120: surplus value"],["fist","Class conflict"]],
+ ideas:[["worker","Surplus value","Taken from the classical labour theory: the gap between what workers make and what they're paid."],["factory","Means of production","Whoever owns the factories and land holds the power."],["fist","Class struggle","History moves through conflict between classes: owners vs workers."],["boom","Built-in crises","Overproduction and a falling rate of profit (sound familiar from Smith?)."]],
+ m:{gov:5,mkt:1,eq:5,money:1,math:2},
+ govtxt:"Workers should own the means of production collectively.",
+ tax:"Heavy on the rich, and ideally no private ownership of capital.",value:"Labour, and the surplus goes to the owners.",crisis:"Built into capitalism: overproduction and falling profits.",
+ my:["palm","On an oil palm estate, the company owns the land and the mill, and much of the harvesting is done by low-paid migrant workers. A Marxist asks who owns, who works, and who keeps the surplus. The minimum wage (RM1,700 a month since February 2025) and debates on protecting gig riders are about that same balance."],
+ crit:["Planned economies like the USSR ended in shortages and collapse.","The labour theory of value struggles to explain real prices.","Ignores the role of entrepreneurs and risk."],
+ asg:["Video: a day with a food-delivery rider. Who keeps the surplus?","Infographic: surplus value in one plate of nasi lemak.","Report: does the minimum wage answer Marx's worry?"],
+ kw:["Surplus value","Exploitation","Bourgeoisie","Proletariat","Means of production","Alienation"],
+ extra:"Malaysian context: the Malayan Emergency (1948–1960) was fought against communist insurgents, so here Marx is studied as a theory of inequality and crisis, not as a party line."},
+{id:"chicago",name:"Chicago",yrs:"1950s – today",where:"University of Chicago, USA",sp:"friedman",c1:"#FFE27A",c2:"#FFB224",fx:"Money, inflation, small govt",
+ one:"Keep the money supply steady, free the markets, and keep government small.",
+ exp:["Money & inflation","Deregulation","Free market","Rational choice"],
+ q:"What causes inflation, and why do government fixes backfire?",
+ founders:[["friedman","Milton Friedman","Capitalism and Freedom, 1962 · Nobel 1976"],["","George Stigler","Nobel 1982"],["","Gary Becker","Nobel 1992"]],
+ flow:[["gov","Central bank creates too much money"],["cash","More money, same goods"],["tag","Prices rise: inflation"],["tick","Rule: grow money slowly and steadily"]],
+ ideas:[["cash","Monetarism","MV = PQ. Inflation comes from too much money chasing too few goods."],["gov+cross","Deregulate","Rules and controls often protect insiders and backfire."],["student","Rational choice","Becker used economics on everything: crime, family, education."],["coin","Cash, not controls","Help poor people with cash (a negative income tax) instead of fixing prices."]],
+ m:{gov:1,mkt:5,eq:1,money:5,math:4},
+ govtxt:"Small: steady money rules, no price controls, and cash help instead of subsidies.",
+ tax:"Low and simple. A negative income tax for the poor.",value:"Market prices (like the neoclassicals).",crisis:"Bad monetary policy: in the 1930s the US Fed let money shrink.",
+ my:["fuel","Malaysia has moved from fuel subsidies for everyone to targeted ones: diesel in the Peninsula from June 2024, and RON95 under BUDI95 from 30 September 2025, at RM1.99 a litre for eligible Malaysians. Cash aid like STR goes straight to households. Friedman's line: help people with cash and let prices be real."],
+ crit:["Deregulated finance helped cause the 2008 crisis.","Chile's “Chicago Boys” reforms ran under a dictatorship, with rising inequality.","Central banks found money-supply targets hard to use in practice."],
+ asg:["Video: why your teh tarik costs more. Money and inflation.","Infographic: blanket vs targeted subsidy.","Report: BUDI95 through Friedman's eyes."],
+ kw:["Monetarism","Quantity theory (MV = PQ)","Deregulation","Negative income tax","Rational expectations","Natural rate of unemployment"]},
+{id:"keynesian",name:"Keynesian",bonus:true,yrs:"1936 – today",where:"Cambridge, Britain",sp:"keynes",c1:"#CF9BFF",c2:"#9257F2",fx:"Fix slumps with spending",
+ one:"When spending falls, the economy can stay stuck. Government should spend to restart it.",
+ exp:["Recessions","Government spending","Unemployment","Aggregate demand"],
+ q:"Why do recessions drag on, and how do we end them fast?",
+ founders:[["keynes","John Maynard Keynes","The General Theory, 1936"]],
+ flow:[["cross","People stop spending"],["factory+cross","Firms cut jobs"],["gov","Government spends"],["bars","Multiplier: jobs come back"]],
+ ideas:[["cash","Aggregate demand","Total spending decides how much gets made, and how many get jobs."],["lock","Sticky wages","Wages don't fall fast, so unemployment can last for years."],["bars","The multiplier","RM1 of spending becomes someone's income, and they spend part of it (MPC). Your macro Keynesian cross!"],["coin","Paradox of thrift","If everyone saves at once, spending falls and everyone ends up poorer."]],
+ m:{gov:4,mkt:3,eq:3,money:3,math:3},
+ govtxt:"Active: spend and cut taxes in a slump, save in a boom.",
+ tax:"Cut taxes in a recession. Progressive taxes.",value:"Not its focus. Output depends on total spending.",crisis:"Not enough demand. “In the long run we are all dead”, so act now.",
+ my:["gov","March 2020, COVID-19: the PRIHATIN package (RM250 billion) gave cash aid, wage subsidies and loan moratoriums to keep money moving. Textbook Keynes."],
+ crit:["Deficits pile up into debt.","Spending can arrive late or be wasted.","Chicago economists blamed it for the 1970s stagflation (high inflation and unemployment together)."],
+ asg:["Not on the assignment list, but every other school argues with Keynes, so know him.","Use him as the “opponent” in your video or report."],
+ kw:["Aggregate demand","Multiplier","MPC / MPS","Fiscal policy","Liquidity trap","Paradox of thrift"]}
+];
+const BY=Object.fromEntries(SCHOOLS.map(s=>[s.id,s]));
+
+const TL=[["1776","smith","classical","Smith's Wealth of Nations. The classical school begins."],["1817","ricardo","classical","Ricardo: comparative advantage."],
+ ["1867","marx","marxist","Marx's Das Kapital (Manifesto 1848)."],["1871","roti","neoclassical","Menger and Jevons: the marginal revolution."],
+ ["1890","marshall","neoclassical","Marshall's Principles: supply-and-demand graphs."],["1936","keynes","keynesian","Keynes's General Theory, after the Great Depression."],
+ ["1944","hayek","austrian","Hayek's Road to Serfdom warns against planning."],["1962","friedman","chicago","Friedman's Capitalism and Freedom. Nobel in 1976."]];
+
+const PROBLEMS=[
+ {id:"chicken",sp:"chicken",title:"Chicken prices jump (2022)",scene:"Feed costs rise, there's a ceiling price on chicken, and some shops run short. What should happen?",
+  a:{classical:["Leave it. A high market price pulls in more farmers until the price settles at its natural level.","Let the market adjust."],
+     neoclassical:["Draw it: supply shifted left. A ceiling below the equilibrium price creates a shortage.","Map it on the graph."],
+     austrian:["The ceiling hides the signal. Remove it so farmers know to produce more.","Free the price."],
+     marxist:["Who profits? A few big firms control feed and farms. Small farmers and buyers both get squeezed.","Look at who owns."],
+     chicago:["No price controls. If poor families are hurt, give them cash directly.","Cash, not controls."],
+     keynesian:["This isn't a demand slump. Use targeted support only if it starts to hit household spending.","Not my fight, mostly."]}},
+ {id:"covid",sp:"hospital",title:"COVID recession (2020)",scene:"Lockdown. Shops shut, workers stay home, and spending collapses. What should the government do?",
+  a:{classical:["Wages and prices will adjust. Markets recover on their own.","Wait it out."],
+     neoclassical:["It's a supply and demand shock. Fix the specific failures, such as health and information.","Target the failure."],
+     austrian:["Don't bail out weak firms or flood the economy with credit. Let the bust clear out the mistakes.","No bailouts."],
+     marxist:["The crisis hit workers first: gig riders and factory workers had no safety net, while owners kept their assets.","Protect workers."],
+     chicago:["Keep money stable. Bank Negara cut the OPR to 1.75% in July 2020, so money didn't seize up as it did in the 1930s.","Steady money."],
+     keynesian:["Spend big now. PRIHATIN's cash aid and wage subsidies keep demand alive.","Spend, spend, spend."]}}
+];
+
+const QUOTES=[
+ ["Split the work into small tasks and output shoots up.","classical","Division of labour: Smith's pin factory."],
+ ["Your 5th roti canai gives you less joy than your 1st.","neoclassical","Diminishing marginal utility, the heart of the marginal revolution."],
+ ["Workers create the value, but the boss keeps the surplus.","marxist","Surplus value is Marx's key idea."],
+ ["Nobody knows enough to plan a whole economy. Let prices carry the information.","austrian","Hayek's knowledge problem."],
+ ["Inflation is always and everywhere a monetary phenomenon.","chicago","Milton Friedman's famous line."],
+ ["In a slump, the government should spend, even on building roads nobody asked for.","keynesian","Keynes: any spending restarts demand through the multiplier."],
+ ["Price is set where supply and demand meet, like two blades of scissors.","neoclassical","Marshall's scissors."],
+ ["Cheap loans from the central bank cause the boom, and then the bust.","austrian","Austrian business cycle theory."],
+ ["Give poor families cash instead of controlling prices.","chicago","Friedman's negative income tax."],
+ ["Each country should make what it's relatively best at, then trade.","classical","Ricardo's comparative advantage."],
+ ["The history of all society is a history of class struggle.","marxist","The opening idea of the Communist Manifesto (1848)."],
+ ["In the long run we are all dead.","keynesian","Keynes, arguing we shouldn't wait for markets to fix themselves."]
+];
+
+/* ---------- RENDER ---------- */
+$("stage").innerHTML=SCHOOLS.map((s,i)=>`<button type="button" data-go="${s.id}" class="${s.bonus?"bonus":""}" style="--c:${s.c2}" aria-label="Open the ${s.name} school"><img class="px ${["bob","bob2","bob3"][i%3]}" data-s="${s.sp}" alt=""><span>${s.name.toUpperCase()}</span></button>`).join("");
+$("tl").innerHTML=TL.map(([y,sp,id,w])=>`<div class="st"><div class="node" style="--c:${BY[id].c1}">${im(sp)}</div><div class="yr">${y}</div><div class="what">${w}</div></div>`).join("");
+$("pick").innerHTML=SCHOOLS.map(s=>`<button type="button" role="tab" id="tab-${s.id}" aria-controls="panel" aria-selected="false" data-id="${s.id}" style="--c1:${s.c1};--c2:${s.c2}"><div class="art">${s.bonus?'<span class="bon">BONUS</span>':""}${im(s.sp)}</div><div class="nm stroke">${s.name}</div><div class="fx">${s.fx}</div></button>`).join("");
+
+function panelHTML(s){
+  const flow=s.flow.map((f,i)=>`${i?'<b class="ar" aria-hidden="true">▶</b>':""}<figure><div class="ic">${im(f[0])}</div><figcaption>${f[1]}</figcaption></figure>`).join("");
+  return `<div class="ban" style="--c1:${s.c1};--c2:${s.c2}"><img class="px big" data-s="${s.sp}" alt=""><div>
+    <h3 class="stroke-lg">${s.name} school${s.bonus?" (bonus)":""}</h3><span class="yrs">${s.yrs} · ${s.where}</span><p class="one">${s.one}</p></div></div>
+  <div class="pbody">
+    <div><span class="lbl">WHAT IT'S EXPERT IN</span><div class="chips exp">${s.exp.map(e=>`<span>${e}</span>`).join("")}</div></div>
+    <div><span class="lbl">ITS BIG QUESTION</span><p class="q">“${s.q}”</p></div>
+    <div><span class="lbl">HOW IT WORKS</span><div class="pstrip" role="img" aria-label="${s.flow.map(f=>f[1]).join(", then ")}">${flow}</div></div>
+    <div><span class="lbl">4 BIG IDEAS</span><div class="ideas">${s.ideas.map(([sp,h,p])=>`<div class="idea"><div style="display:flex;flex:none">${im(sp)}</div><div><h4>${h}</h4><p>${p}</p></div></div>`).join("")}</div></div>
+    <div><span class="lbl">WHO'S WHO</span><div class="founders">${s.founders.map(([sp,n,b])=>`<div class="fd">${sp?im(sp):`<span class="no">${n[0]}</span>`}<div><b>${n}</b><br>${b}</div></div>`).join("")}</div></div>
+    <div><span class="lbl">WHERE IT STANDS (STUDY GUIDE, 1–5)</span><div class="meters">${METERS.map(([k,l])=>`<div class="meter"><span>${l}</span>${cells(s.m[k],s.c1)}</div>`).join("")}</div></div>
+    <div class="facts">
+      <div class="fact"><span class="lbl">GOVERNMENT SHOULD…</span>${s.govtxt}</div>
+      <div class="fact"><span class="lbl">ON TAX</span>${s.tax}</div>
+      <div class="fact"><span class="lbl">CRISES COME FROM</span>${s.crisis}</div>
+    </div>
+    <div class="duo">
+      <div class="ex local"><span class="tag">MALAYSIAN LENS</span><div class="lc">${im(s.my[0])}<p>${s.my[1]}</p></div>${s.extra?`<p style="margin-top:8px;font-size:14px;color:var(--mid)">${s.extra}</p>`:""}</div>
+      <div class="ex crit"><span class="tag">CRITICS SAY</span><ul>${s.crit.map(c=>`<li>${c}</li>`).join("")}</ul></div>
+    </div>
+    <div class="ex asg"><span class="tag">IF YOUR GROUP GETS ${s.name.toUpperCase()}</span><ul>${s.asg.map(a=>`<li>${a}</li>`).join("")}</ul>
+      <p style="margin-top:8px"><b>Words to use in your report:</b></p><div class="chips" style="margin-top:4px">${s.kw.map(k=>`<span>${k}</span>`).join("")}</div></div>
+    ${s.link?`<p><a class="slab go" href="${s.link[0]}">${s.link[1]}</a></p>`:""}
+  </div>`;
+}
+function openSchool(id,scroll,setHash=true){
+  const s=BY[id]||SCHOOLS[0];
+  document.querySelectorAll("#pick button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===s.id));
+  const p=$("panel");p.setAttribute("aria-labelledby","tab-"+s.id);p.innerHTML=panelHTML(s);paint(p);
+  if(setHash&&history.replaceState)history.replaceState(null,"","#"+s.id);
+  if(scroll)$("pick").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+$("pick").addEventListener("click",e=>{const b=e.target.closest("button");if(b)openSchool(b.dataset.id)});
+$("pick").addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft"].includes(e.key))return;const bs=[...document.querySelectorAll("#pick button")];
+  let i=bs.indexOf(document.activeElement);if(i<0)return;i=(i+(e.key==="ArrowRight"?1:-1)+bs.length)%bs.length;bs[i].focus();openSchool(bs[i].dataset.id)});
+$("stage").addEventListener("click",e=>{const b=e.target.closest("button");if(b)openSchool(b.dataset.go,true)});
+
+/* compare table */
+const ROWS=[["THE QUESTION",s=>`“${s.q}”`],["EXPERT IN",s=>s.exp.slice(0,2).join(" · ")],["VALUE COMES FROM",s=>s.value],["CRISES COME FROM",s=>s.crisis],["ON TAX",s=>s.tax],
+  ...METERS.map(([k,l])=>[l.toUpperCase(),s=>cells(s.m[k],s.c1)]),["MALAYSIA",s=>s.my[1].split(". ")[0]+"."]];
+$("cmp").innerHTML=`<thead><tr><th scope="col"><span class="sr" style="position:absolute;left:-9999px">Topic</span></th>${SCHOOLS.map(s=>`<th scope="col" style="--c1:${s.c1};--c2:${s.c2}">${im(s.sp)}${s.name}</th>`).join("")}</tr></thead>
+<tbody>${ROWS.map(([h,f])=>`<tr><th scope="row">${h}</th>${SCHOOLS.map(s=>`<td>${f(s)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+
+/* problems */
+$("ptabs").innerHTML=PROBLEMS.map((p,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-p="${p.id}">${im(p.sp)}${p.title}</button>`).join("");
+function openProblem(id){const p=PROBLEMS.find(x=>x.id===id);
+  document.querySelectorAll("#ptabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.p===id));
+  $("pbox").innerHTML=`<div class="card scene">${im(p.sp)}<div><div class="kicker" style="margin:0">THE SITUATION</div><p style="font-size:17px">${p.scene}</p></div></div>
+   <div class="answers">${SCHOOLS.map(s=>`<div class="ans"><div class="hd" style="--c1:${s.c1};--c2:${s.c2}">${im(s.sp)}${s.name}</div><p>${p.a[s.id][0]}</p><div class="say">“${p.a[s.id][1].toUpperCase()}”</div></div>`).join("")}</div>`;paint($("pbox"))}
+$("ptabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)openProblem(b.dataset.p)});
+
+/* game */
+const G={order:[],i:0,score:0};
+function best(){try{const v=localStorage.getItem("eq-schools-best");return v===null?null:+v}catch(e){return null}}
+function gStart(){G.order=QUOTES.map((_,i)=>i).sort(()=>Math.random()-.5);G.i=0;G.score=0;gShow()}
+function gShow(){
+  if(G.i>=G.order.length)return gEnd();
+  const [q]=QUOTES[G.order[G.i]];
+  $("gbox").innerHTML=`<div class="ghead"><span class="score">Line ${G.i+1} / ${QUOTES.length}</span><span class="score">Score ${G.score}${best()!==null?` · Best ${best()}`:""}</span></div>
+   <div class="qcard">“${q}”</div><div class="opts">${SCHOOLS.map(s=>`<button type="button" data-a="${s.id}" style="--c1:${s.c1};--c2:${s.c2}">${im(s.sp)}${s.name}</button>`).join("")}</div><div id="gfb"></div>`;
+  paint($("gbox"));$("gbox").querySelector(".opts button").focus({preventScroll:true});
+}
+$("gbox").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.next!==undefined){G.i++;return gShow()}
+  if(b.dataset.again!==undefined)return gStart();
+  if(!b.dataset.a)return;
+  const [,ans,why]=QUOTES[G.order[G.i]],ok=b.dataset.a===ans;if(ok)G.score++;
+  $("gbox").querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(x.dataset.a===ans)x.classList.add("right")});
+  if(!ok)b.classList.add("wrong");
+  $("gfb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Correct!":"Not quite. It's "+BY[ans].name+"."}</b> ${why}</div><p style="margin-top:12px"><button type="button" class="slab go" data-next>${G.i+1<QUOTES.length?"Next line ▶":"See my score ▶"}</button></p>`;
+  $("gfb").querySelector("button").focus({preventScroll:true});
+});
+function gEnd(){
+  const b=best();if(b===null||G.score>b){try{localStorage.setItem("eq-schools-best",G.score)}catch(e){}}
+  $("gbox").innerHTML=`<div class="gend"><img class="px" data-s="${G.score>=9?"star":"student"}" width="72" height="72" alt="" style="margin:0 auto"><div class="big">${G.score} / ${QUOTES.length}</div>
+   <p>${G.score>=10?"You can tell the schools apart. Ready for the assignment.":G.score>=7?"Nearly there. Re-read the compare table for the ones you missed.":"Open each school above once, then try again."}</p>
+   <p style="margin-top:14px"><button type="button" class="slab go" data-again>Play again ▶</button></p></div>`;paint($("gbox"));
+}
+
+paint();
+openSchool((location.hash||"").slice(1),false,false);
+if(BY[(location.hash||"").slice(1)])setTimeout(()=>$("pick").scrollIntoView(),50);
+openProblem("chicken");gStart();
+</script>
+</body>
+</html>
